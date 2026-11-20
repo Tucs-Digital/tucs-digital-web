@@ -1,0 +1,848 @@
+{
+  "browser": "157.0.8103.81",
+  "input": "Chrome instalado con ventana. Eventos de rueda enviados a la pestaña por CDP, sin emulación CSS ni scrollTo.",
+  "runs": {
+    "dev": {
+      "console": [],
+      "system": {
+        "url": "http://localhost:3000/",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": null,
+        "motion": "reduced",
+        "pins": [],
+        "words": 0,
+        "scroll": 0,
+        "theme": "dark",
+        "caption": null,
+        "studio": "static",
+        "stack": "static",
+        "panels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lenis": false,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "begin": {
+        "url": "http://localhost:3000/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 0,
+        "theme": "dark",
+        "caption": "01Desarrollo web",
+        "studio": "relative",
+        "stack": "static",
+        "panels": [
+          739,
+          739,
+          739,
+          739,
+          739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "registry": {
+        "version": "3.15.1",
+        "scrollTrigger": "3.15.1",
+        "triggers": [
+          {
+            "scene": "hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-stairs",
+            "live": true
+          },
+          {
+            "scene": "tucs-services",
+            "live": true
+          },
+          {
+            "scene": "home-section",
+            "live": true
+          },
+          {
+            "scene": "tucs-process",
+            "live": true
+          },
+          {
+            "scene": "tucs-contact",
+            "live": true
+          }
+        ]
+      },
+      "stairs": {
+        "url": "http://localhost:3000/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 595,
+        "theme": "dark",
+        "caption": "01Desarrollo web",
+        "studio": "fixed",
+        "stack": "static",
+        "panels": [
+          479,
+          634,
+          720,
+          739,
+          739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 11,
+          "lastDelta": 60,
+          "trusted": true
+        }
+      },
+      "stack": {
+        "url": "http://localhost:3000/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2280,
+        "theme": "dark",
+        "caption": "03Sistemas a medida",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 38,
+          "lastDelta": 60,
+          "trusted": true
+        }
+      },
+      "reverse": {
+        "url": "http://localhost:3000/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "dark",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 42,
+          "lastDelta": -60,
+          "trusted": true
+        }
+      },
+      "theme": {
+        "url": "http://localhost:3000/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "light",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 42,
+          "lastDelta": -60,
+          "trusted": true
+        }
+      },
+      "reload": {
+        "url": "http://localhost:3000/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "light",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "away": {
+        "url": "http://localhost:3000/servicios",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": null,
+        "motion": null,
+        "pins": [],
+        "words": 0,
+        "scroll": 0,
+        "theme": "light",
+        "caption": null,
+        "studio": "static",
+        "stack": "static",
+        "panels": [],
+        "lenis": false,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "registryAway": {
+        "version": "3.15.1",
+        "scrollTrigger": "3.15.1",
+        "triggers": []
+      },
+      "history": {
+        "url": "http://localhost:3000/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "light",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "registryBack": {
+        "version": "3.15.1",
+        "scrollTrigger": "3.15.1",
+        "triggers": [
+          {
+            "scene": "hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-stairs",
+            "live": true
+          },
+          {
+            "scene": "tucs-services",
+            "live": true
+          },
+          {
+            "scene": "home-section",
+            "live": true
+          },
+          {
+            "scene": "tucs-process",
+            "live": true
+          },
+          {
+            "scene": "tucs-contact",
+            "live": true
+          }
+        ]
+      },
+      "home": {
+        "url": "http://localhost:3000/",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": null,
+        "motion": "reduced",
+        "pins": [],
+        "words": 0,
+        "scroll": 0,
+        "theme": "light",
+        "caption": null,
+        "studio": "static",
+        "stack": "static",
+        "panels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lenis": false,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      }
+    },
+    "start": {
+      "console": [],
+      "system": {
+        "url": "http://localhost:3267/",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": null,
+        "motion": "reduced",
+        "pins": [],
+        "words": 0,
+        "scroll": 0,
+        "theme": "dark",
+        "caption": null,
+        "studio": "static",
+        "stack": "static",
+        "panels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lenis": false,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "begin": {
+        "url": "http://localhost:3267/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 0,
+        "theme": "dark",
+        "caption": "01Desarrollo web",
+        "studio": "relative",
+        "stack": "static",
+        "panels": [
+          739,
+          739,
+          739,
+          739,
+          739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "registry": {
+        "version": "3.15.1",
+        "scrollTrigger": "3.15.1",
+        "triggers": [
+          {
+            "scene": "hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-stairs",
+            "live": true
+          },
+          {
+            "scene": "tucs-services",
+            "live": true
+          },
+          {
+            "scene": "home-section",
+            "live": true
+          },
+          {
+            "scene": "tucs-process",
+            "live": true
+          },
+          {
+            "scene": "tucs-contact",
+            "live": true
+          }
+        ]
+      },
+      "stairs": {
+        "url": "http://localhost:3267/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 594,
+        "theme": "dark",
+        "caption": "01Desarrollo web",
+        "studio": "fixed",
+        "stack": "static",
+        "panels": [
+          488,
+          640,
+          723,
+          739,
+          739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 11,
+          "lastDelta": 60,
+          "trusted": true
+        }
+      },
+      "stack": {
+        "url": "http://localhost:3267/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2280,
+        "theme": "dark",
+        "caption": "03Sistemas a medida",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 38,
+          "lastDelta": 60,
+          "trusted": true
+        }
+      },
+      "reverse": {
+        "url": "http://localhost:3267/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "dark",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 42,
+          "lastDelta": -60,
+          "trusted": true
+        }
+      },
+      "theme": {
+        "url": "http://localhost:3267/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "light",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 42,
+          "lastDelta": -60,
+          "trusted": true
+        }
+      },
+      "reload": {
+        "url": "http://localhost:3267/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "light",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "away": {
+        "url": "http://localhost:3267/servicios",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": null,
+        "motion": null,
+        "pins": [],
+        "words": 0,
+        "scroll": 0,
+        "theme": "light",
+        "caption": null,
+        "studio": "static",
+        "stack": "static",
+        "panels": [],
+        "lenis": false,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "registryAway": {
+        "version": "3.15.1",
+        "scrollTrigger": "3.15.1",
+        "triggers": []
+      },
+      "history": {
+        "url": "http://localhost:3267/?motion=full",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": "desktop",
+        "motion": "ready",
+        "pins": [
+          "pin-spacer pin-spacer-tucs-stairs",
+          "pin-spacer pin-spacer-tucs-services"
+        ],
+        "words": 5,
+        "scroll": 2040,
+        "theme": "light",
+        "caption": "02Ecommerce",
+        "studio": "relative",
+        "stack": "fixed",
+        "panels": [
+          -739,
+          -739,
+          -739,
+          -739,
+          -739
+        ],
+        "lenis": true,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      },
+      "registryBack": {
+        "version": "3.15.1",
+        "scrollTrigger": "3.15.1",
+        "triggers": [
+          {
+            "scene": "hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-hero",
+            "live": true
+          },
+          {
+            "scene": "tucs-stairs",
+            "live": true
+          },
+          {
+            "scene": "tucs-services",
+            "live": true
+          },
+          {
+            "scene": "home-section",
+            "live": true
+          },
+          {
+            "scene": "tucs-process",
+            "live": true
+          },
+          {
+            "scene": "tucs-contact",
+            "live": true
+          }
+        ]
+      },
+      "home": {
+        "url": "http://localhost:3267/",
+        "dimensions": [
+          1424,
+          805
+        ],
+        "reduced": true,
+        "webdriver": false,
+        "hover": true,
+        "fine": true,
+        "mode": null,
+        "motion": "reduced",
+        "pins": [],
+        "words": 0,
+        "scroll": 0,
+        "theme": "light",
+        "caption": null,
+        "studio": "static",
+        "stack": "static",
+        "panels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lenis": false,
+        "wheel": {
+          "count": 0,
+          "lastDelta": 0,
+          "trusted": true
+        }
+      }
+    }
+  }
+}

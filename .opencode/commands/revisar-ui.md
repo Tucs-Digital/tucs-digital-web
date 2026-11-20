@@ -1,0 +1,1 @@
+Revisar fidelidad visual contra home_dark.png, home_light.png y panel_control.png, en desktop y mobile. Evaluar spacing, tipografía, contraste, temas, navegación, accesibilidad y efectos GSAP reales. No inventar contenido comercial. Reportar diferencias priorizadas y corregir solo las autorizadas. Verificar build al terminar.

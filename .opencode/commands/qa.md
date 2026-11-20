@@ -1,0 +1,1 @@
+Realizar QA de la fase actual: TypeScript, lint, build, pruebas, accesibilidad, dark/light/system, mobile, reduced motion, rendimiento y seguridad pertinente. No afirmar pruebas no ejecutadas. Registrar resultados y pendientes en docs/PROGRESS.md.

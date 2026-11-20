@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
+    }
+    function published() {
+      return resource.data.status == 'published';
+    }
+    function validBase(d) {
+      return d.status in ['draft', 'published', 'archived'] &&
+        d.updatedAt == request.time && d.createdAt is timestamp;
+    }
+    function validStamp() {
+      return (resource == null && request.resource.data.createdAt == request.time) ||
+        (resource != null && request.resource.data.createdAt == resource.data.createdAt);
+    }
+    function text(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+    function slug(id) {
+      return id.size() <= 100 && id.matches('[a-z0-9]+(-[a-z0-9]+)*');
+    }
+    function ordered(d) {
+      return d.sortOrder is int && d.sortOrder >= 0;
+    }
+    function validProject(d) {
+      return d.keys().hasOnly(['status','createdAt','updatedAt','title','summary','featured','sortOrder']) &&
+        validBase(d) && ordered(d) && text(d.title, 160) && text(d.summary, 2000) && d.featured is bool;
+    }
+    function validService(d) {
+      return d.keys().hasOnly(['status','createdAt','updatedAt','name','summary','sortOrder','priceMode','amountMinor','currency']) &&
+        validBase(d) && ordered(d) && text(d.name, 160) && text(d.summary, 2000) &&
+        ((d.priceMode == 'quote' && d.amountMinor == null && d.currency == null) ||
+         (d.priceMode in ['fixed','from'] && d.amountMinor is int && d.amountMinor >= 0 &&
+          d.currency is string && d.currency.matches('[A-Z]{3}')));
+    }
+    match /projects/{id} {
+      allow read: if published() || isAdmin();
+      allow create, update: if isAdmin() && slug(id) && validProject(request.resource.data) && validStamp();
+      allow delete: if isAdmin();
+    }
+    match /services/{id} {
+      allow read: if published() || isAdmin();
+      allow create, update: if isAdmin() && slug(id) && validService(request.resource.data) && validStamp();
+      allow delete: if isAdmin();
+    }
+    match /siteSettings/global {
+      allow get: if published() || isAdmin();
+      allow create, update: if isAdmin() &&
+        request.resource.data.keys().hasOnly(['status','createdAt','updatedAt','name','description']) &&
+        validBase(request.resource.data) && validStamp() &&
+        text(request.resource.data.name, 160) && text(request.resource.data.description, 2000);
+    }
+    // Registro de autorización fuera del alcance de todos los SDK de cliente.
+    // Incluye también subcolecciones, nuevas rutas y campos privados no modelados.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

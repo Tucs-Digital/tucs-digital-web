@@ -1,0 +1,1 @@
+Implementar SOLO la fase solicitada por el usuario, siguiendo AGENTS.md, el plan maestro y los docs relevantes. Primero presentar alcance, riesgos y archivos afectados. Si existe bloqueo Git o decisión pendiente, detenerse. Al terminar ejecutar lint, typecheck, build y pruebas pertinentes, documentar resultados en docs/PROGRESS.md y no avanzar sin autorización.

@@ -1,0 +1,15 @@
+export const catalogs = {
+  proyectos: { collection: "projects", label: "Proyectos", singular: "proyecto", path: "/admin/proyectos", titleKey: "title" },
+  servicios: { collection: "services", label: "Servicios", singular: "servicio", path: "/admin/servicios", titleKey: "name" },
+} as const;
+
+export type Catalog = keyof typeof catalogs;
+export function isCatalog(value: unknown): value is Catalog {
+  return value === "proyectos" || value === "servicios";
+}
+
+export const statusLabels = { draft: "Borrador", published: "Publicado", archived: "Archivado" } as const;
+export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function validSlug(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 100 && slugPattern.test(value);
+}
