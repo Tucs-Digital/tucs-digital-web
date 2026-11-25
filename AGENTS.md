@@ -2,8 +2,8 @@
 
 ## Prioridad y fuentes
 1. Preservar el trabajo y el historial existentes. Nunca borrar, restaurar, resetear, limpiar ni sobrescribir cambios sin consentimiento explícito.
-2. Leer `TUCS-Digital-OpenCode-Plan-Maestro.md`, este archivo y la documentación de `docs/` pertinente antes de implementar.
-3. Usar `home_dark.png`, `home_light.png` y `panel_control.png` como referencias visuales, no como fondos ni como fuente de datos comerciales.
+2. Leer este archivo y consultar el plan maestro y la documentación pertinente en `motion/proceso-revision-visual` antes de implementar. `main` conserva el código, las pruebas y los recursos usados en ejecución, no las referencias ni las evidencias de QA.
+3. Usar las capturas de la rama de trabajo como referencias visuales, no como fondos ni como fuente de datos comerciales.
 4. Si las instrucciones entran en conflicto, preguntar antes de tomar decisiones destructivas.
 
 ## Flujo de trabajo
@@ -13,14 +13,14 @@
 - Proponer plan y archivos afectados. Implementar solo la fase autorizada.
 - Después de editar: ejecutar lint, typecheck, build y pruebas pertinentes, reportando resultados reales y errores pendientes.
 - Nunca afirmar que una integración funciona sin credenciales ni pruebas.
-- Mantener `docs/PROGRESS.md` actualizado con tareas, decisiones, comandos y bloqueos.
+- Registrar tareas, decisiones, comandos y bloqueos en la documentación de la rama de trabajo. No incorporar esas evidencias al árbol de producción.
 
 ## Stack y calidad
 - Next.js App Router, React, TypeScript estricto, Tailwind CSS, CSS variables, GSAP/ScrollTrigger/SplitText, Lenis si es compatible; shadcn/ui para el CMS.
 - Firestore y Firebase Auth para contenido y acceso administrativo; Cloudflare R2 para medios; validación con Zod.
 - Server Components para contenido y SEO; Client Components solo para interacción y animaciones.
 - Nunca exponer credenciales privadas ni importar Firebase Admin SDK en el cliente.
-- Accesibilidad, rendimiento, responsive, teclado, reduced motion, prevención de layout shifts y contraste son requisitos.
+- Accesibilidad, rendimiento, responsive, teclado, prevención de layout shifts y contraste son requisitos.
 - Evitar dependencias adicionales sin justificar necesidad.
 
 ## Producto
@@ -29,6 +29,7 @@
 - CMS: contenido y orden de secciones, proyectos, servicios, precios, SEO, biblioteca multimedia, consultas, ajustes y publicación de borradores.
 - Nunca inventar clientes, precios, métricas, reseñas, teléfonos, correos o testimonios reales.
 - Las animaciones GSAP deben ser reales y vinculadas al scroll cuando corresponda, no simples fades decorativos.
+- Antes de ajustar animaciones de la home, consultar `docs/GSAP-PLAYBOOK.md` en `motion/proceso-revision-visual`. `prefers-reduced-motion` no elige ni modifica su coreografía; verificar `reduce` y `no-preference`.
 
 ## Definition of Done
 - Funcionalidad implementada y verificada; sin errores de TypeScript, lint ni build.

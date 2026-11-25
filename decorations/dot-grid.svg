@@ -1,3 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" fill="none">
-<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="#9463FA" opacity=".6"/></pattern><radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="m"><rect width="900" height="500" fill="url(#fade)"/></mask></defs><rect width="900" height="500" fill="url(#dots)" mask="url(#m)"/>
-</svg>

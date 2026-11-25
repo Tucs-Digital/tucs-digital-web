@@ -1,7 +1,0 @@
-# Cinematic Experience 2.0 — Tecnologías
-
-[Antes, grabado antes de editar](tecnologias_referencia_previa.webm) (13,32 s) · [Después: cinco acercamientos, salida y reversa](tecnologias_orbita_proceso_chrome.webm) (28,24 s). Ambos en Chrome instalado con ventana, viewport de 1424 × 805, salida de 1152 × 720 y entrada de rueda. Se conservó la preferencia del sistema; no se emuló movimiento. La captura nueva pasa por las cinco caras frontales aproximadamente entre 8 y 15 s, entrega la línea a Estrategia hacia 17 s y vuelve por las cinco en orden inverso. Las grabaciones muestran el mismo tramo con ritmos de rueda distintos, no fotogramas sincronizados.
-
-La sección pasó de fila editorial a una órbita en perspectiva: máscara por líneas en el título, retícula espacial, cinco acercamientos con giro y profundidad, y una línea SVG que alcanza el primer nodo del Proceso existente. A 1424 × 805 el recorrido mide 1489 px. Escalera y Servicios conservaron sus recorridos (419 y 1159 px en ese viewport); el pin de Tecnología empieza después de Servicios. A 390 × 844 se comprobó el recorrido vertical táctil sin desplazamiento horizontal.
-
-`technology-scene.ts` controla cámara, giro y progreso; el puntero sólo inclina las caras internas y desplaza la luz. El trazo de entrega arranca después de liberar el pin. `TechnologyLab` conserva herramientas, marcas, nombres y descripciones en una lista semántica. Sin JavaScript esa lista sigue visible. No se reescribieron las escenas previas ni la timeline de Proceso.
