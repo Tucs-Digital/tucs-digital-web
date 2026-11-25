@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { choose, setToggle } from "./form-ui";
 import AxeBuilder from "@axe-core/playwright";
 import { Firestore, Timestamp } from "firebase-admin/firestore";
 import { randomUUID } from "node:crypto";
@@ -43,20 +44,24 @@ test("Planes: catálogo mixto, precios vinculados y consulta al brief sin cambia
     await page.getByRole("link", { name: "Nuevo plan" }).click();
     await page.getByLabel("Nombre del plan").fill(title);
     await page.getByLabel("Slug").fill(slug);
-    await page.getByLabel("Servicio vinculado").selectOption(service);
+    await choose(page, "Servicio vinculado", "Comercio digital · QA");
     await page.getByLabel("Alcance del plan").fill("Implementación de prueba. No es una oferta comercial.");
-    await page.getByLabel("Qué incluye").fill("Catálogo inicial\nValidación del flujo de compra");
-    await page.getByLabel("Qué no incluye").fill("Operación del inventario");
-    await page.getByLabel("Modalidad de precio").selectOption(mode);
+    await page.getByRole("button", { name: "Agregar incluido" }).click();
+    await page.getByLabel("Qué incluye 1", { exact: true }).fill("Catálogo inicial");
+    await page.getByRole("button", { name: "Agregar incluido" }).click();
+    await page.getByLabel("Qué incluye 2", { exact: true }).fill("Validación del flujo de compra");
+    await page.getByRole("button", { name: "Agregar exclusión" }).click();
+    await page.getByLabel("Qué no incluye 1", { exact: true }).fill("Operación del inventario");
+    await choose(page, "Modalidad de precio", mode === "from" ? "Desde" : "Precio fijo");
     await page.getByLabel("Importe", { exact: false }).fill(amount);
     await page.getByLabel("Moneda (ISO)").fill(currency);
-    await page.getByLabel("Modalidad de precio").selectOption("quote");
+    await choose(page, "Modalidad de precio", "A cotizar");
     await expect(page.getByLabel("Importe", { exact: false })).toHaveCount(0);
-    await page.getByLabel("Modalidad de precio").selectOption(mode);
+    await choose(page, "Modalidad de precio", mode === "from" ? "Desde" : "Precio fijo");
     await expect(page.getByLabel("Importe", { exact: false })).toHaveValue(amount);
     await expect(page.getByRole("region", { name: "Vista previa interna" })).toContainText(currency);
     await page.getByLabel("Orden de presentación").fill(order);
-    await page.getByLabel("Mostrar también en la home").setChecked(featured);
+    await setToggle(page, "Mostrar también en la home", featured);
     await clickAndWait("Guardar borrador");
     await expect(page).toHaveURL(`/admin/planes/editar/${slug}`);
   }
@@ -139,7 +144,7 @@ test("Planes: catálogo mixto, precios vinculados y consulta al brief sin cambia
     await expect(homeCards().locator("h3")).toHaveText(["QA · Plan Esencial"]);
     await edit(first);
     await page.getByLabel("Nombre del plan").fill(revised);
-    await page.getByLabel("Modalidad de precio").selectOption("quote");
+    await choose(page, "Modalidad de precio", "A cotizar");
     await clickAndWait("Guardar borrador");
     await expect(page.getByText("Cambios sin publicar")).toBeVisible();
     await fresh(detail);

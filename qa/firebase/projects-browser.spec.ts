@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { choose, setToggle } from "./form-ui";
 import AxeBuilder from "@axe-core/playwright";
 import { Firestore } from "firebase-admin/firestore";
 import { randomUUID } from "node:crypto";
@@ -48,7 +49,7 @@ test("CMS: guardar, publicar, reordenar, republicar y archivar por navegador", a
     await page.getByLabel("Título del proyecto").fill(title);
     await page.getByLabel("Resumen").fill("Ficha de prueba del CMS. Contenido exclusivo del emulador.");
     await page.getByLabel("Orden de presentación").fill(String(sortOrder));
-    await page.getByLabel("Proyecto destacado").setChecked(featured);
+    await setToggle(page, "Proyecto destacado", featured);
   }
   async function send(button: string) {
     const response = page.waitForResponse(r => r.url() === full("/api/admin/catalog/proyectos") && r.request().method() === "POST");
@@ -100,7 +101,7 @@ test("CMS: guardar, publicar, reordenar, republicar y archivar por navegador", a
     await page.getByLabel("Título del proyecto").fill(revised);
     await page.getByLabel("Orden de presentación").fill("1");
     await page.getByLabel("Categoría").fill("Demo / Editorial");
-    await page.getByLabel("Portada", { exact: false }).selectOption("norte");
+    await choose(page, "Portada", "Estudio Norte · arquitectura");
     await page.getByLabel("Texto alternativo de la portada").fill("Ilustración de fachada en tonos arena.");
     await expect(page.getByRole("img", { name: "Ilustración de fachada en tonos arena." })).toBeVisible();
     await expect(page.getByRole("button", { name: "Archivar", exact: true })).toBeDisabled();

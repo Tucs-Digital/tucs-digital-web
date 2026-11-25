@@ -51,6 +51,12 @@
 .service-faq { max-width: 62ch; }
 .service-faq summary { min-height: 44px; padding: .7rem 0; cursor: pointer; font-weight: 710; border-top: 1px solid var(--tucs-border); }
 .service-faq details p { padding: .15rem 0 .9rem; overflow-wrap: anywhere; }
+.service-rich-copy { overflow-wrap: anywhere; }
+.service-rich-copy > * + * { margin-top: .6em; }
+.service-rich-copy ul, .service-rich-copy ol { padding-inline-start: 1.4rem; }
+.service-rich-copy ul { list-style: disc; }
+.service-rich-copy ol { list-style: decimal; }
+.service-rich-copy a { color: var(--tucs-primary); text-decoration: underline; }
 
 .service-landing { padding-block: clamp(2rem, 5.5vw, 5.5rem) clamp(3rem, 9vw, 8rem); }
 .service-back { margin-bottom: .9rem; }
@@ -69,6 +75,8 @@
     radial-gradient(ellipse at 90% 8%, color-mix(in srgb, var(--tucs-primary) 20%, transparent), transparent 55%),
     var(--tucs-surface);
 }
+.service-landing-hero[data-accent="false"] { background: var(--tucs-surface); }
+.service-landing-hero[data-art="false"] { grid-template-columns: minmax(0, 1fr); }
 .service-hero-copy { min-width: 0; overflow-wrap: anywhere; }
 .service-landing-hero h1 { max-width: 19ch; margin-top: 1.15rem; font-size: clamp(2.25rem, 5.5vw, 5rem); line-height: 1.03; }
 .service-landing-hero .section-lead { max-width: 50ch; margin-top: 1.1rem; }

@@ -46,7 +46,7 @@ export function ServiceImageEditor({ slug, enabled, media, uploading, onUploadin
       }
       const image = { id: result.id as string, alt: "" };
       onChange(kind === "cover" ? { ...media, cover: image } : { ...media, gallery: [...media.gallery, image] });
-      setFeedback("Imagen subida. Agregá su texto alternativo y guardá el borrador.");
+      setFeedback("Imagen subida. Ya podés guardar el borrador.");
     } catch {
       setError("No se pudo confirmar la subida. Revisá la conexión.");
     } finally { onUploading(false); }
@@ -62,26 +62,30 @@ export function ServiceImageEditor({ slug, enabled, media, uploading, onUploadin
   return <>
     <p className="cms-editor-side-note">JPG, PNG o WebP estáticos, hasta 3 MiB. Quitar una imagen de la ficha no borra el archivo de R2.</p>
     <div className="cms-media-uploads">
-      <label htmlFor={`${group}-cover`}><span><ImagePlus size={16} aria-hidden="true" />{media.cover ? "Cambiar portada" : "Subir portada"}</span></label>
-      <input id={`${group}-cover`} type="file" accept={serviceImageMime.join(",")} aria-label="Archivo de portada"
-        disabled={uploading} onChange={event => void upload(event, "cover")} />
-      {media.gallery.length < serviceGalleryLimit && <>
-        <label htmlFor={`${group}-gallery`}><span><ImagePlus size={16} aria-hidden="true" />Agregar a la galería</span></label>
-        <input id={`${group}-gallery`} type="file" accept={serviceImageMime.join(",")} aria-label="Archivo para galería"
+      <div className="cms-media-upload">
+        <input className="sr-only" id={`${group}-cover`} type="file" accept={serviceImageMime.join(",")} aria-label="Archivo de portada"
+          disabled={uploading} onChange={event => void upload(event, "cover")} />
+        <label className="cms-action-secondary" htmlFor={`${group}-cover`}><ImagePlus size={16} aria-hidden="true" />{media.cover ? "Cambiar portada" : "Subir portada"}</label>
+      </div>
+      {media.gallery.length < serviceGalleryLimit && <div className="cms-media-upload">
+        <input className="sr-only" id={`${group}-gallery`} type="file" accept={serviceImageMime.join(",")} aria-label="Archivo para galería"
           disabled={uploading} onChange={event => void upload(event, "gallery")} />
-      </>}
+        <label className="cms-action-secondary" htmlFor={`${group}-gallery`}><ImagePlus size={16} aria-hidden="true" />Agregar a la galería</label>
+      </div>}
     </div>
     {media.cover && <div className="cms-media-row">
       <ServiceImagePreview slug={service} image={media.cover} />
-      <label>Texto alternativo de la portada<Input required maxLength={180} value={media.cover.alt}
-        onChange={event => onChange({ ...media, cover: { id: media.cover!.id, alt: event.target.value } })} /></label>
+      <label>Texto alternativo de la portada<Input maxLength={180} value={media.cover.alt}
+        onChange={event => onChange({ ...media, cover: { id: media.cover!.id, alt: event.target.value } })} />
+        <small>Opcional · Describí la imagen si aporta información.</small></label>
       <button type="button" className="cms-action-secondary" aria-label="Quitar portada"
         onClick={() => onChange({ gallery: media.gallery })}><Trash2 size={16} aria-hidden="true" /></button>
     </div>}
     {media.gallery.map((image, i) => <div key={image.id} className="cms-media-row">
       <ServiceImagePreview slug={service} image={image} />
-      <label>Texto alternativo de la imagen {i + 1}<Input required maxLength={180} value={image.alt}
-        onChange={event => onChange({ ...media, gallery: media.gallery.map(row => row.id === image.id ? { ...row, alt: event.target.value } : row) })} /></label>
+      <label>Texto alternativo de la imagen {i + 1}<Input maxLength={180} value={image.alt}
+        onChange={event => onChange({ ...media, gallery: media.gallery.map(row => row.id === image.id ? { ...row, alt: event.target.value } : row) })} />
+        <small>Opcional · Describí la imagen si aporta información.</small></label>
       <div className="cms-media-actions">
         <button type="button" className="cms-action-secondary" aria-label={`Subir imagen ${i + 1} de posición`} disabled={i === 0}
           onClick={() => move(i, -1)}><ArrowUp size={16} aria-hidden="true" /></button>

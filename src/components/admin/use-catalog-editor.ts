@@ -17,15 +17,16 @@ const receipts: Record<Catalog, Record<Action, string>> = {
   planes: { save: "Borrador guardado.", publish: "Plan publicado.", archive: "Plan archivado." },
 };
 
-export function useCatalogEditor({ kind, entry, schema, initialTitle = "", initialSummary = "" }: {
-  kind: Catalog; entry?: EntryState; schema: ZodType; initialTitle?: string; initialSummary?: string;
+export function useCatalogEditor({ kind, entry, schema, initialTitle = "", initialSummary = "", fixedSlug, endpoint, messages }: {
+  kind: Catalog; entry?: EntryState; schema: ZodType; initialTitle?: string; initialSummary?: string; fixedSlug?: string;
+  endpoint?: string; messages?: Partial<Record<Action, string>>;
 }) {
   const router = useRouter();
   const { setUnsaved, notify } = useEditorFeedback();
   const [title, setTitle] = useState(initialTitle);
   const [summary, setSummary] = useState(initialSummary);
-  const [slug, setSlug] = useState(entry?.slug ?? "");
-  const [customSlug, setCustomSlug] = useState(!!entry);
+  const [slug, setSlug] = useState(entry?.slug ?? fixedSlug ?? "");
+  const [customSlug, setCustomSlug] = useState(!!entry || !!fixedSlug);
   const [submitting, setSubmitting] = useState(false);
   const [refreshing, startTransition] = useTransition();
   const [dirty, setDirty] = useState(false);
@@ -58,7 +59,7 @@ export function useCatalogEditor({ kind, entry, schema, initialTitle = "", initi
     if (!parsed.success) { setError(parsed.error.issues[0].message); return; }
     setSubmitting(true);
     try {
-      const response = await fetch(`/api/admin/catalog/${kind}`, {
+      const response = await fetch(endpoint ?? `/api/admin/catalog/${kind}`, {
         method: "POST", credentials: "same-origin", redirect: "error",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data),
       });
@@ -70,9 +71,9 @@ export function useCatalogEditor({ kind, entry, schema, initialTitle = "", initi
       }
       setDirty(false);
       setUnsaved(false);
-      notify(receipts[kind][action]);
+      notify(messages?.[action] ?? receipts[kind][action]);
       startTransition(() => {
-        if (!entry) router.replace(`${catalogs[kind].path}/editar/${slug}`);
+        if (!entry && !fixedSlug) router.replace(`${catalogs[kind].path}/editar/${slug}`);
         else router.refresh();
       });
     } catch {

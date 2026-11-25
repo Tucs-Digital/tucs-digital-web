@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { cache } from "react";
 import { validSlug } from "./catalogs";
 import { currentService } from "./services";
+import type { ServiceContent } from "./schema";
 import { editorialEnabled, getEditorialStore } from "./editorial";
 import { serviceDefaults } from "@/lib/content/service-defaults";
 import type { PublishedService, ServiceFeed } from "@/lib/content/services";
@@ -18,12 +19,16 @@ function published(row: DocumentSnapshot, featuredOnly = false): PublishedServic
   const data = currentService(row);
   if (!data || !validSlug(row.id)) throw new Error("Invalid service projection");
   if (featuredOnly && data.featured === false) return null;
-  return { id: row.id, title: data.name, text: data.summary, featured: data.featured,
+  return serviceView(row.id, data);
+}
+
+export function serviceView(id: string, data: ServiceContent): PublishedService {
+  return { id, title: data.name, text: data.summary, featured: data.featured, page: data.page,
     media: data.media,
-    icon: data.icon ?? serviceDefaults.find(item => item.id === row.id)?.icon ?? "strategy",
+    icon: data.icon ?? serviceDefaults.find(item => item.id === id)?.icon ?? "strategy",
     longDescription: data.longDescription, features: data.features, price: priceLabel(data),
     audience: data.audience, scope: data.scope, exclusions: data.exclusions, faq: data.faq,
-    briefArea: data.briefArea === null ? undefined : data.briefArea ?? serviceDefaults.find(item => item.id === row.id)?.id };
+    briefArea: data.briefArea === null ? undefined : data.briefArea ?? serviceDefaults.find(item => item.id === id)?.id };
 }
 
 async function withDeadline<T>(read: Promise<T>) {
@@ -58,7 +63,7 @@ export async function readPublishedService(slug: string): Promise<PublishedServi
   if (!editorialEnabled()) return serviceBaseline.find(item => item.id === slug) ?? null;
   try {
     const store = getEditorialStore();
-    const [row] = await withDeadline(store.getAll(store.collection("services").doc(slug), { fieldMask: fields }));
+    const [row] = await withDeadline(store.getAll(store.collection("services").doc(slug), { fieldMask: [...fields, "page"] }));
     return published(row);
   } catch {
     console.warn("[cms/services] Ficha pública no disponible.");

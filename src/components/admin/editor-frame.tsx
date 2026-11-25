@@ -25,7 +25,7 @@ export function EditorSlug({ editor }: { editor: EditorController }) {
 
 export function EditorFrame({ editor, children, onSave, archiveNote, media, previewDetail, publishBlocked = false, saveBlocked = false }: {
   editor: EditorController; children: ReactNode; onSave: (event: FormEvent<HTMLFormElement>) => void;
-  archiveNote: string; media?: ReactNode; previewDetail?: ReactNode; publishBlocked?: boolean; saveBlocked?: boolean;
+  archiveNote?: string; media?: ReactNode; previewDetail?: ReactNode; publishBlocked?: boolean; saveBlocked?: boolean;
 }) {
   const { kind, entry, busy, dirty, title, summary, error } = editor;
   const catalog = catalogs[kind];
@@ -74,7 +74,7 @@ export function EditorFrame({ editor, children, onSave, archiveNote, media, prev
           <p role="status">{busy ? "Aplicando cambios…" : dirty ? "Edición sin guardar" : entry ? "Ficha guardada" : "Nueva ficha"}</p>
         </div>
         <div className="cms-editor-buttons">
-          {entry && entry.status !== "archived" && <button type="button" className="cms-action-secondary"
+          {archiveNote && entry && entry.status !== "archived" && <button type="button" className="cms-action-secondary"
             disabled={busy || dirty} onClick={() => dialog.current?.showModal()}><Archive size={16} aria-hidden="true" />Archivar</button>}
           <button type="submit" className={canPublish && !dirty ? "cms-action-secondary" : "cms-action-primary"}
             disabled={busy || saveBlocked || (!!entry && !dirty)}><Save size={16} aria-hidden="true" />Guardar borrador</button>
@@ -84,7 +84,7 @@ export function EditorFrame({ editor, children, onSave, archiveNote, media, prev
         </div>
       </div>
     </div>
-    <dialog ref={dialog} className="cms-archive-dialog" aria-labelledby="cms-archive-title">
+    {archiveNote && <dialog ref={dialog} className="cms-archive-dialog" aria-labelledby="cms-archive-title">
       <h2 id="cms-archive-title">¿Archivar {catalog.singular}?</h2>
       <p>{archiveNote}</p>
       <div className="cms-editor-buttons">
@@ -92,6 +92,6 @@ export function EditorFrame({ editor, children, onSave, archiveNote, media, prev
         <button type="button" className="cms-action-primary" disabled={busy || dirty}
           onClick={() => { dialog.current?.close(); void editor.change("archive"); }}>Confirmar archivo</button>
       </div>
-    </dialog>
+    </dialog>}
   </form>;
 }

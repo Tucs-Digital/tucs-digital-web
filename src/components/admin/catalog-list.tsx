@@ -42,9 +42,11 @@ export function CatalogList({ kind, listing, status, cursor, editable }: {
   return <section className="cms-catalog" aria-labelledby="cms-catalog-title">
     <div className="cms-catalog-header">
       <div><p className="cms-kicker">Contenido</p><h1 id="cms-catalog-title">{meta.label}</h1><p>{subtitle}</p></div>
-      {editable && <Link href={create} className="cms-action-primary">
+      {editable && <div className="cms-editor-buttons">
+        {kind === "servicios" && <Link className="cms-action-secondary" href="/admin/servicios/catalogo">Editar página del catálogo</Link>}
+        <Link href={create} className="cms-action-primary">
         <Plus size={18} aria-hidden="true" />Nuevo {meta.singular}
-      </Link>}
+      </Link></div>}
     </div>
     <Card className="cms-catalog-surface">
       <div className="cms-catalog-tools">

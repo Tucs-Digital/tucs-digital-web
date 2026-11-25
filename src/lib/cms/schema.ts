@@ -3,6 +3,8 @@ import { slugPattern } from "./catalogs.ts";
 import { projectCovers } from "../content/project-covers.ts";
 import { serviceDefaults, type BriefArea } from "../content/service-defaults.ts";
 import { serviceMedia } from "../content/service-media.ts";
+import { editorialText } from "../content/service-rich-text.ts";
+import { servicePage } from "../content/service-page.ts";
 
 const text = (max: number) => z.string().trim().min(1, "Completá este campo.").max(max, `Máximo ${max} caracteres.`);
 const integer = z.number({ error: "Ingresá un número." }).int("Usá un número entero.").nonnegative("El valor mínimo es cero.");
@@ -29,11 +31,12 @@ export const serviceIcons = { web: "Desarrollo web", cart: "Comercio", layers: "
 const serviceBase = {
   name: text(160), summary: common.summary, sortOrder: common.sortOrder,
   icon: z.enum(serviceIconsToKeys()).optional(), featured: z.boolean().optional(),
-  longDescription: text(4000).optional(), features: bullets.optional(),
-  audience: text(500).optional(), scope: text(1600).optional(), exclusions: bullets.optional(),
-  faq: z.array(z.strictObject({ question: text(150), answer: text(750) })).max(6).optional(),
+  longDescription: editorialText(4000).optional(), features: bullets.optional(),
+  audience: text(500).optional(), scope: editorialText(1600).optional(), exclusions: bullets.optional(),
+  faq: z.array(z.strictObject({ question: text(150), answer: editorialText(750) })).max(6).optional(),
   briefArea: z.union([z.enum(serviceDefaults.map(x => x.id) as [BriefArea, ...BriefArea[]]), z.null()]).optional(),
   media: serviceMedia.optional(),
+  page: servicePage.optional(),
 };
 function serviceIconsToKeys() { return Object.keys(serviceIcons) as (keyof typeof serviceIcons)[]; }
 const quote = { priceMode: z.literal("quote"), amountMinor: z.null(), currency: z.null() };

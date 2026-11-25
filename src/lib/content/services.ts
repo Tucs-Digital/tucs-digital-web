@@ -5,15 +5,16 @@ export type PublishedService = {
   title: string;
   text: string;
   icon: NonNullable<ServiceContent["icon"]>;
-  longDescription?: string;
+  longDescription?: ServiceContent["longDescription"];
   features?: readonly string[];
   audience?: string;
-  scope?: string;
+  scope?: ServiceContent["scope"];
   exclusions?: ServiceContent["exclusions"];
   faq?: ServiceContent["faq"];
   briefArea?: NonNullable<ServiceContent["briefArea"]>;
   featured?: boolean;
   media?: ServiceContent["media"];
+  page?: ServiceContent["page"];
   price: string;
 };
 

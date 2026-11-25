@@ -1,5 +1,3 @@
-import type { PublishedPlan } from "./plans";
-
 export const servicesHeading = {
   label: "Servicios",
   title: "Qué podemos hacer",
@@ -16,12 +14,16 @@ export const tourism = {
   plansIntroPartial: "Compará las modalidades disponibles y revisá qué incluye cada plan para tu agencia.",
 } as const;
 
-const offerIds = new Set(["turismo-start", "turismo-medium", "turismo-pro"]);
-const offerTerms = "Pago único y sin costos mensuales, según la oferta publicada";
+export const tourismOfferDefaults = {
+  planSlugs: ["turismo-start", "turismo-medium", "turismo-pro"],
+  sharedTerm: "Pago único y sin costos mensuales, según la oferta publicada",
+} as const;
 
+// The home keeps its own copy and offer behavior independently of an individual ficha.
 export function tourismOfferIntro(plans: readonly PublishedPlan[]) {
-  // La bajada de la oferta completa no describe una selección parcial u otros planes.
-  return plans.length === offerIds.size && plans.every(plan =>
-    plan.serviceSlug === tourism.serviceId && offerIds.has(plan.id) && plan.inclusions.includes(offerTerms))
+  const ids = new Set<string>(tourismOfferDefaults.planSlugs);
+  return plans.length === ids.size && plans.every(plan =>
+    plan.serviceSlug === tourism.serviceId && ids.has(plan.id) && plan.inclusions.includes(tourismOfferDefaults.sharedTerm))
     ? tourism.plansIntro : tourism.plansIntroPartial;
 }
+import type { PublishedPlan } from "./plans";

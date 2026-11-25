@@ -20,7 +20,7 @@ export default async function EditEntry({ params }: PageProps<"/admin/[catalog]/
     return <section><EditorHeading kind={catalog} editing />
       <PlanForm key={`${slug}:${entry.version}`} entry={entry} services={services} /></section>;
   }
-  const entry = await readServiceEditor(slug);
+  const [entry, related] = await Promise.all([readServiceEditor(slug), planServiceOptions()]);
   return <section><EditorHeading kind={catalog} editing />
-    <ServiceForm key={`${slug}:${entry.version}`} entry={entry} imagesEnabled={serviceImageStorageAvailable()} /></section>;
+    <ServiceForm key={`${slug}:${entry.version}`} entry={entry} imagesEnabled={serviceImageStorageAvailable()} related={related} /></section>;
 }

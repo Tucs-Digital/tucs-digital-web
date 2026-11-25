@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { SelectField } from "@/components/ui/form-controls";
 import { minorToInput, parsePriceInput, priceLabel } from "@/lib/content/prices";
 
 type Price = Parameters<typeof priceLabel>[0];
@@ -21,12 +22,11 @@ export function usePriceFields(initial: Price | undefined, units: "major" | "min
   return { mode, setMode, currency, setCurrency, amount, setAmount, units, value, preview };
 }
 
-export function PriceFields({ price }: { price: ReturnType<typeof usePriceFields> }) {
+const modes = [{ value: "quote", label: "A cotizar" }, { value: "fixed", label: "Precio fijo" }, { value: "from", label: "Desde" }];
+export function PriceFields({ price, onChange }: { price: ReturnType<typeof usePriceFields>; onChange: () => void }) {
   return <>
-    <label>Modalidad de precio<select className="cms-input" name="priceMode" value={price.mode}
-      onChange={event => price.setMode(event.target.value as Price["priceMode"])}>
-      <option value="quote">A cotizar</option><option value="fixed">Precio fijo</option><option value="from">Desde</option>
-    </select></label>
+    <SelectField label="Modalidad de precio" options={modes} value={price.mode}
+      onValueChange={value => { price.setMode(value as Price["priceMode"]); onChange(); }} />
     {price.mode !== "quote" && <div className="cms-fields">
       <label>{price.units === "minor" ? "Importe en unidades menores" : "Importe"}
         <Input name="amount" inputMode={price.units === "major" ? "decimal" : "numeric"} maxLength={22} required

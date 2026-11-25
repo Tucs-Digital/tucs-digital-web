@@ -29,7 +29,7 @@ test("Imágenes de Servicios: el administrador sube una portada y galería priva
   const imageIds: string[] = [];
   const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 } });
   const visitor = await context.newPage();
-  const coverAlt = "Ilustración de prueba en violeta", firstAlt = "Ilustración de prueba en azul", secondAlt = "Ilustración de prueba en verde";
+  const coverAlt = "", firstAlt = "Ilustración de prueba en azul", secondAlt = "Ilustración de prueba en verde";
   // Rasgos y colores identificables para comprobar el orden, sin imágenes comerciales.
   async function sample(color: string) {
     const shape = Buffer.from(`<svg width="640" height="480"><circle cx="320" cy="240" r="148" fill="#f7f4ff"/><path d="M220 288l65-120 105 160z" fill="${color}"/></svg>`);
@@ -64,8 +64,8 @@ test("Imágenes de Servicios: el administrador sube una portada y galería priva
     await page.getByRole("navigation", { name: "Navegación administrativa" }).getByRole("link", { name: "Servicios" }).click();
     await page.getByRole("link", { name: "Nuevo servicio" }).click();
     await expect(page.getByText("Guardá la ficha como borrador para habilitar las subidas.")).toBeVisible();
-    await page.getByLabel("Nombre del servicio").fill(title);
-    await page.getByLabel("Slug", { exact: false }).fill(slug);
+    await page.getByRole("textbox", { name: "Nombre del servicio", exact: true }).fill(title);
+    await page.getByRole("textbox", { name: /^Slug\b/ }).fill(slug);
     await page.getByLabel("Resumen", { exact: true }).fill(summary);
     await submit("Guardar borrador");
     await expect(page).toHaveURL(`/admin/servicios/editar/${slug}`);
@@ -73,7 +73,6 @@ test("Imágenes de Servicios: el administrador sube una portada y galería priva
     expect((await page.request.post(uploadUrl, { headers, data: Buffer.from("<svg/>") })).status()).toBe(415);
     expect((await page.request.post(uploadUrl, { headers, data: Buffer.alloc(3 * 1024 * 1024 + 1) })).status()).toBe(413);
     const coverId = await sendImage("Archivo de portada", cover);
-    await page.getByLabel("Texto alternativo de la portada").fill(coverAlt);
     await sendImage("Archivo para galería", first);
     await page.getByLabel("Texto alternativo de la imagen 1").fill(firstAlt);
     const secondId = await sendImage("Archivo para galería", second);
@@ -105,7 +104,9 @@ test("Imágenes de Servicios: el administrador sube una portada y galería priva
     expect((await request.get(delivery(coverId))).status()).toBe(200);
     expect((await request.get(`/media/servicios/web/${coverId}`)).status()).toBe(404);
     await visitor.goto(`/servicios/${slug}`);
-    await expect(visitor.getByRole("img", { name: coverAlt })).toBeVisible();
+    const publicCover = visitor.locator(".service-hero-cover img");
+    await expect(publicCover).toBeVisible();
+    await expect(publicCover).toHaveAttribute("alt", "");
     const gallery = visitor.getByRole("region", { name: "Galería" });
     await expect(gallery.getByRole("img").first()).toHaveAttribute("alt", secondAlt);
     await expect(gallery.getByRole("img").last()).toHaveAttribute("alt", firstAlt);
@@ -119,7 +120,7 @@ test("Imágenes de Servicios: el administrador sube una portada y galería priva
       await visitor.screenshot({ path: resolve(evidence, "servicio_portada_y_galeria.png"), fullPage: true, caret: "initial" });
     }
     await visitor.setViewportSize({ width: 390, height: 844 });
-    await expect(visitor.getByRole("img", { name: coverAlt })).toBeVisible();
+    await expect(publicCover).toBeVisible();
     expect(await visitor.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
     await page.getByRole("button", { name: "Quitar imagen 1" }).click();
     await submit("Guardar borrador");

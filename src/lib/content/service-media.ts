@@ -7,7 +7,7 @@ export const serviceImageMime = ["image/jpeg", "image/png", "image/webp"] as con
 export const serviceImageId = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 export const serviceImage = z.strictObject({
   id: serviceImageId,
-  alt: z.string().trim().min(1, "Agregá el texto alternativo de cada imagen.").max(180),
+  alt: z.string().trim().max(180).default(""),
 });
 export const serviceMedia = z.strictObject({
   cover: serviceImage.optional(),

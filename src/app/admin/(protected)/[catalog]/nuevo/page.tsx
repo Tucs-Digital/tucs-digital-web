@@ -14,6 +14,6 @@ export default async function NewEntry({ params }: PageProps<"/admin/[catalog]/n
   const { catalog } = await params;
   if (!editorialEnabled() || !isCatalog(catalog)) notFound();
   return <section><EditorHeading kind={catalog} />
-    {catalog === "proyectos" ? <ProjectForm /> : catalog === "servicios" ? <ServiceForm imagesEnabled={serviceImageStorageAvailable()} />
+    {catalog === "proyectos" ? <ProjectForm /> : catalog === "servicios" ? <ServiceForm imagesEnabled={serviceImageStorageAvailable()} related={await planServiceOptions()} />
       : <PlanForm services={await planServiceOptions()} />}</section>;
 }

@@ -11,7 +11,15 @@
 .cms-login { max-width: 30rem; margin-inline: auto; }
 .cms-form { display: grid; gap: .65rem; }
 .cms-form label { font-weight: 700; }
-.cms-input { min-width: 0; width: 100%; padding: .7rem .85rem; margin-bottom: .6rem; border: 1px solid var(--tucs-muted); border-radius: .55rem; background: var(--tucs-bg); }
+.cms-input { min-width: 0; width: 100%; min-height: 44px; padding: .65rem .8rem; margin-bottom: .6rem; border: 1px solid color-mix(in srgb, var(--tucs-muted) 65%, var(--tucs-border)); border-radius: .625rem; background: var(--tucs-bg); color: var(--tucs-text); }
+.cms-input:is(:focus, [data-state="open"]), .cms-rich-field:has(.cms-rich-content:focus) {
+  border-color: transparent; outline: 2px solid var(--tucs-primary); outline-offset: -2px;
+}
+.cms-input[aria-invalid="true"], .cms-rich-field[data-invalid="true"] { border-color: var(--cms-field-error, #bd263d); }
+.cms-input[aria-invalid="true"]:focus, .cms-rich-field[data-invalid="true"]:has(.cms-rich-content:focus) { outline-color: var(--cms-field-error, #bd263d); }
+.cms-input:disabled, fieldset:disabled .cms-input { opacity: .65; cursor: not-allowed; }
+.cms-input[readonly] { color: var(--tucs-muted); }
+.cms-input::placeholder { color: var(--tucs-muted); opacity: 1; }
 .cms-primary, .cms-secondary { min-height: 44px; padding: .6rem 1.2rem; border-radius: .65rem; font-weight: 750; cursor: pointer; }
 .cms-primary { background: var(--action-fill); color: white; }
 .cms-secondary { border: 1px solid var(--tucs-muted); }
