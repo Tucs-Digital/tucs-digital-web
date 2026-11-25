@@ -45,7 +45,7 @@ test("ecosistema Turismo: menú de publicados, ficha, comparativa y consultas", 
     await expect(page.locator("#planes [data-plan-id] h3")).toHaveText(["Start", "Medium", "Pro"]);
 
     const nav = page.getByRole("navigation", { name: "Principal" });
-    await nav.getByLabel("Desplegar lista de servicios").click();
+    await nav.getByRole("button", { name: "Servicios", exact: true }).click();
     const menu = nav.getByRole("list", { name: "Servicios publicados" });
     await expect(menu.getByText("QA · Ficha privada")).toHaveCount(0);
     await menu.getByRole("link", { name: "Plataformas web para turismo" }).click();
@@ -73,7 +73,7 @@ test("ecosistema Turismo: menú de publicados, ficha, comparativa y consultas", 
       await mobile.goto("/servicios/turismo");
       await mobile.getByRole("button", { name: "Abrir menú" }).click();
       const mobileNav = mobile.getByRole("navigation", { name: "Principal" });
-      const toggle = mobileNav.getByLabel("Desplegar lista de servicios");
+      const toggle = mobileNav.getByRole("button", { name: "Servicios", exact: true });
       await toggle.click();
       await expect(mobileNav.getByRole("list", { name: "Servicios publicados" })).toBeVisible();
       await mobile.keyboard.press("Escape");

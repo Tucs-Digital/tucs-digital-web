@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { openServicesCatalog } from "./header-controls";
 
 const phone = { width: 390, height: 844 };
 
@@ -30,6 +33,50 @@ function pose(page: Page) {
 
 const stageOffsetFromHeader = (page: Page) => page.locator("#estudio").evaluate(el =>
   el.getBoundingClientRect().top - document.querySelector("header")!.getBoundingClientRect().bottom);
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`Estudio: el material cambia sin mover la escena (${reducedMotion})`, async ({ browser, baseURL }) => {
+    for (const compact of [false, true]) {
+      const context = await browser.newContext({ baseURL, viewport: compact ? phone : { width: 1440, height: 900 },
+        isMobile: compact, hasTouch: compact, reducedMotion });
+      try {
+        const page = await context.newPage();
+        await page.goto("/");
+        await expect(page.locator("[data-motion-state=ready]")).toHaveCount(1);
+        await page.evaluate(() => document.fonts.ready);
+        const { start, range } = await stage(page);
+        const first = page.locator(".studio-body-left defs radialGradient stop").first();
+        const volume = page.locator(".studio-volume");
+        const ambient = page.locator(".studio-ambient");
+        const target = start + range + (compact ? 105 : 135);
+        await at(page, target);
+        await expect(page.locator(".studio-body-left")).toBeVisible();
+        await expect(first).toHaveCSS("stop-color", "rgb(48, 39, 65)");
+        const dark = await ambient.evaluate(el => getComputedStyle(el).backgroundImage);
+        const position = await page.evaluate(() => scrollY);
+        const pose = await volume.evaluate(el => getComputedStyle(el).transform);
+        const switchBox = (await page.getByRole("switch", { name: "Tema claro" }).boundingBox())!;
+        const x = switchBox.x + switchBox.width / 2, y = switchBox.y + switchBox.height / 2;
+        if (compact) await page.touchscreen.tap(x, y);
+        else await page.mouse.click(x, y);
+        await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+        await expect(first).toHaveCSS("stop-color", "rgb(253, 251, 255)");
+        expect(await ambient.evaluate(el => getComputedStyle(el).backgroundImage)).not.toBe(dark);
+        expect(await page.evaluate(() => scrollY)).toBe(position);
+        await expect(volume).toHaveCSS("transform", pose);
+        const evidence = process.env.TUCS_HEADER_EVIDENCE;
+        if (evidence && reducedMotion === "no-preference") {
+          await mkdir(evidence, { recursive: true });
+          await page.screenshot({ path: resolve(evidence, `estudio_claro_${compact ? "movil" : "escritorio"}.png`) });
+        }
+        await at(page, start + range * .45);
+        await expect(page.locator(".studio-body-left")).toHaveCSS("visibility", "hidden");
+        await at(page, target);
+        await expect(volume).toHaveCSS("transform", pose);
+      } finally { await context.close(); }
+    }
+  });
+}
 
 test("Escalera: misma cubierta, cinco paños y secuencia en móvil y escritorio", async ({ browser, baseURL }) => {
   const samples: number[][] = [];
@@ -161,7 +208,7 @@ test("Escalera: ancla a Estudio sin JS y restauración del recorrido táctil con
       await page.touchscreen.tap(x + width / 2, y + height / 2);
     };
     await tapVisible(page.getByRole("button", { name: "Abrir menú" }));
-    await tapVisible(page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios" }));
+    await openServicesCatalog(page, tapVisible);
     await expect(page).toHaveURL("/servicios");
     await page.goBack();
     await expect.poll(async () => Math.abs(await stageOffsetFromHeader(page))).toBeLessThan(1);

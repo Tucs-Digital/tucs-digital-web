@@ -1,13 +1,19 @@
 import { expect, test } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { chooseTheme, openServicesCatalog } from "./header-controls";
 
-test("la preferencia persiste antes de hidratar y Sistema sigue al navegador", async ({ page }) => {
+test("el switch conserva el tema antes de hidratar e ignora el antiguo valor Sistema", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
   const html = page.locator("html");
-  const picker = page.getByRole("combobox", { name: "Tema de apariencia" });
+  const picker = page.getByRole("switch", { name: "Tema claro" });
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await picker.selectOption("light");
+  await picker.focus();
+  await picker.press("Space");
   await expect(html).toHaveAttribute("data-theme", "light");
+  await expect(picker).toHaveAttribute("aria-checked", "true");
+  await expect(picker.locator(".theme-switch-thumb")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 24, 0)");
   // La preferencia debe pintarse aun cuando los bundles de hidratación no lleguen.
   await page.route("**/_next/static/**/*.js", (route) => route.abort());
   await page.reload();
@@ -15,12 +21,25 @@ test("la preferencia persiste antes de hidratar y Sistema sigue al navegador", a
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(250, 248, 255)");
   await page.unroute("**/_next/static/**/*.js");
   await page.reload();
-  await expect(picker).toHaveValue("light");
-  await picker.selectOption("system");
-  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(picker).toHaveAttribute("aria-checked", "true");
+  await page.evaluate(() => localStorage.setItem("tucs-theme", "system"));
+  await page.reload();
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(html).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(() => localStorage.getItem("tucs-theme"))).toBeNull();
+  await expect(picker).toHaveAttribute("aria-checked", "false");
+});
+
+test("se puede cambiar el tema en la página aunque el navegador no permita guardarlo", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === localStorage && key === "tucs-theme") throw new DOMException("Storage disabled", "QuotaExceededError");
+      original.call(this, key, value);
+    };
+  });
+  await page.goto("/");
+  await chooseTheme(page, "light");
+  await chooseTheme(page, "dark");
 });
 
 test("menú móvil por teclado, cierre con Escape y navegación", async ({ page }) => {
@@ -39,7 +58,7 @@ test("menú móvil por teclado, cierre con Escape y navegación", async ({ page 
   await expect(nav).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await nav.getByRole("link", { name: "Servicios" }).click();
+  await openServicesCatalog(page);
   await expect(page).toHaveURL(/\/servicios$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Qué podemos hacer por tu negocio");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -49,19 +68,28 @@ test("Servicios conserva el enlace al catálogo y permite explorar fichas con te
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Principal" });
-  const toggle = nav.getByLabel("Desplegar lista de servicios");
+  const toggle = nav.getByRole("button", { name: "Servicios", exact: true });
   const list = nav.getByRole("list", { name: "Servicios publicados" });
-  await expect(nav.getByRole("link", { name: "Servicios", exact: true })).toHaveAttribute("href", "/servicios");
   await expect(list).toBeHidden();
   await toggle.focus();
   await page.keyboard.press("Enter");
   await expect(list.getByRole("link", { name: "Desarrollo web" })).toHaveAttribute("href", "/servicios/web");
+  await expect(nav.getByRole("link", { name: "Ver todos los servicios" })).toHaveAttribute("href", "/servicios");
   await page.keyboard.press("Tab");
   await expect(list.getByRole("link", { name: "Desarrollo web" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
   await expect(toggle).toBeFocused();
   await toggle.click();
+  if (process.env.TUCS_HEADER_EVIDENCE) {
+    const artifactDir = process.env.TUCS_HEADER_EVIDENCE;
+    await toggle.click();
+    await chooseTheme(page, "light");
+    await toggle.click();
+    await expect(list).toBeVisible();
+    await mkdir(artifactDir, { recursive: true });
+    await page.screenshot({ path: resolve(artifactDir, "servicios_nav_claro.png") });
+  }
   await page.getByRole("heading", { level: 1 }).click();
   await expect(list).toBeHidden();
 });
@@ -71,8 +99,8 @@ test("el catálogo y el desplegable nativo se pueden recorrer sin JavaScript", a
   try {
     const page = await context.newPage();
     await page.goto("/");
-    const fallback = page.getByRole("navigation", { name: "Navegación móvil" });
-    await fallback.getByLabel("Desplegar lista de servicios").click();
+    const fallback = page.getByRole("navigation", { name: "Navegación principal sin JavaScript" });
+    await fallback.getByText("Servicios", { exact: true }).click();
     await fallback.getByRole("link", { name: "Desarrollo web" }).click();
     await expect(page).toHaveURL("/servicios/web");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desarrollo web");
@@ -118,7 +146,7 @@ test("hero, logos y navegación caben en móvil, tablet y escritorio", async ({ 
     expect(layout, `layout a ${width} × ${height}`).toEqual({ overflow: 0, titleVisible: true });
     if (width === 390 || width === 1440) {
       for (const theme of ["dark", "light"]) {
-        await page.getByRole("combobox", { name: "Tema de apariencia" }).selectOption(theme);
+        await chooseTheme(page, theme as "dark" | "light");
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         await expect.poll(() => page.locator("header img").evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
         await expect.poll(() => page.locator(".hero-stage img").evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);

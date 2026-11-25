@@ -14,6 +14,7 @@ import { studioArchitecture } from "./studio-architecture";
 import { homeMotionPolicy } from "./home-motion-policy";
 import { compactViewport, flowBox, measureUnpinned, preserveReadingPosition, readSceneRanges, restoreScroll, syncNativeStages } from "./home-geometry";
 import { projectIndexScene } from "./project-index";
+import { scrollReturnEase, scrollReturnEvent, type ScrollReturn } from "./scroll-return";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 // One clock. Lenis uses milliseconds; GSAP's ticker supplies seconds.
@@ -84,9 +85,16 @@ export function mountHomeMotion(root: HTMLElement) {
     const tick = (time: number) => lenis.raf(time * 1000);
     const updateSize = () => lenis.resize();
     const off = lenis.on("scroll", ScrollTrigger.update);
+    const returnToTop = (event: Event) => {
+      const { duration, onComplete } = (event as CustomEvent<ScrollReturn>).detail;
+      event.preventDefault();
+      lenis.scrollTo(0, { duration, easing: gsap.parseEase(scrollReturnEase), onComplete });
+    };
     gsap.ticker.add(tick);
     ScrollTrigger.addEventListener("refresh", updateSize);
+    window.addEventListener(scrollReturnEvent, returnToTop);
     stopLenis = () => {
+      window.removeEventListener(scrollReturnEvent, returnToTop);
       ScrollTrigger.removeEventListener("refresh", updateSize);
       gsap.ticker.remove(tick); off(); lenis.destroy();
     };

@@ -1,0 +1,40 @@
+.site-footer { position: relative; }
+.footer-signal { position: absolute; inset: -1px 0 auto; height: 1px; pointer-events: none; z-index: 2; }
+.footer-signal i { position: absolute; inset: 0; transform-origin: left; }
+.footer-signal i:first-child { background: linear-gradient(90deg, transparent, var(--tucs-accent) 28%, transparent 76%); opacity: .78; }
+.footer-signal i:last-child {
+  inset: 2px min(10vw, 5rem) auto; height: 1px; transform-origin: right;
+  background: linear-gradient(90deg, transparent 42%, var(--tucs-primary) 78%, transparent); opacity: .4;
+}
+.footer-contacts a { --footer-link-accent: 0; position: relative; }
+.footer-contacts a::after {
+  position: absolute; inset: auto 0 .12rem; height: 2px; border-radius: 999px; pointer-events: none;
+  content: ""; background: var(--tucs-accent); transform-origin: left; transform: scaleX(var(--footer-link-accent));
+}
+.footer-contacts a:focus-visible { --footer-link-accent: 1; }
+.footer-brand-glyph {
+  width: 29px; height: 29px; display: block; flex: none; background-position: center; background-repeat: no-repeat; background-size: contain;
+}
+/* Unmodified glyphs from the Meta Brand Resource Center logo packs. */
+.footer-brand-whatsapp { background-image: url("/assets/brands/whatsapp.svg"); }
+.footer-brand-instagram { background-image: url("/assets/brands/instagram-white.svg"); }
+[data-theme="light"] .footer-brand-instagram { background-image: url("/assets/brands/instagram-black.svg"); }
+.footer-return {
+  gap: .64rem; flex: none; padding: .1rem .17rem .1rem .75rem; border: 1px solid var(--tucs-border); border-radius: 999px;
+  background: var(--tucs-surface); color: var(--tucs-text); font-size: .78rem; font-weight: 800;
+}
+.footer-return:is(:hover, :focus-visible) { border-color: var(--tucs-accent); }
+.footer-return:focus-visible { outline: 2px solid var(--tucs-accent); outline-offset: -2px; border-color: transparent; }
+.footer-return-medallion { display: grid; place-items: center; border-radius: 50%; color: var(--headline-ink); background: color-mix(in srgb, var(--tucs-primary) 12%, var(--tucs-surface)); }
+.footer-return-medallion svg { width: 36px; height: 36px; overflow: visible; }
+.footer-return-ring { stroke: currentColor; stroke-width: 1.35px; stroke-dasharray: 1; stroke-dashoffset: 1; rotate: -90deg; transform-origin: center; }
+.footer-return-arrow { stroke: currentColor; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
+.site-footer:not([data-footer-motion]) .footer-return:focus-visible .footer-return-ring { stroke-dashoffset: 0; }
+.header-return-trace {
+  position: absolute; inset: auto 0 -1px; height: 2px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--tucs-accent), transparent); transform-origin: center;
+}
+@media (max-width: 24rem) {
+  .footer-bottom { gap: .5rem; }
+  .footer-return { gap: .36rem; padding-inline-start: .56rem; }
+}

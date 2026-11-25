@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FolderOpen, House, Rocket, Tags } from "lucide-react";
+import { FolderOpen, House, Palette, Rocket, Tags } from "lucide-react";
 import { catalogs } from "@/lib/cms/catalogs";
 
 const links = [
@@ -26,5 +26,11 @@ export function CatalogNav({ editable }: { editable: boolean }) {
         </Link>;
       })}
     </div>
+    {editable && <div className="cms-nav-group" role="group" aria-labelledby="cms-nav-settings">
+      <p id="cms-nav-settings">Configuración</p>
+      <Link href="/admin/apariencia" aria-current={pathname === "/admin/apariencia" ? "page" : undefined}>
+        <Palette aria-hidden="true" size={18} />Apariencia
+      </Link>
+    </div>}
   </nav>;
 }

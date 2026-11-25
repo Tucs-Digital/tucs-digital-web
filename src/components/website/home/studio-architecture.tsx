@@ -27,20 +27,23 @@ function CarvedBody({ body }: { body: (typeof bodies)[number] }) {
         <path fill="#000" d={body.cut} />
       </mask>
       <radialGradient id={`${id}-metal`} cx={left ? ".84" : ".08"} cy={left ? ".26" : ".68"} r=".82">
-        <stop stopColor={left ? "#302741" : "#342942"} />
-        <stop offset=".35" stopColor={left ? "#1d1b2a" : "#201b2b"} />
-        <stop offset=".74" stopColor="#100f18" />
-        <stop offset="1" stopColor="#090910" />
+        <stop stopColor={left ? "var(--studio-metal-1a)" : "var(--studio-metal-1b)"} />
+        <stop offset=".35" stopColor={left ? "var(--studio-metal-2a)" : "var(--studio-metal-2b)"} />
+        <stop offset=".74" stopColor="var(--studio-metal-3)" />
+        <stop offset="1" stopColor="var(--studio-metal-4)" />
       </radialGradient>
       <linearGradient id={`${id}-shell`} x1={left ? "0" : "1"} x2={left ? "1" : "0"} y1="0" y2="1">
-        <stop stopColor="#15131e" /><stop offset=".43" stopColor="#0e0c15" /><stop offset=".76" stopColor="#171121" /><stop offset="1" stopColor="#0a0910" />
+        <stop stopColor="var(--studio-shell-1)" /><stop offset=".43" stopColor="var(--studio-shell-2)" />
+        <stop offset=".76" stopColor="var(--studio-shell-3)" /><stop offset="1" stopColor="var(--studio-shell-4)" />
       </linearGradient>
       <linearGradient id={`${id}-cutlight`} x1="100" x2="545" y1={left ? "129" : "336"} y2={left ? "365" : "100"} gradientUnits="userSpaceOnUse">
-        <stop stopColor="#6341a0" /><stop offset=".26" stopColor="#c29afa" />
-        <stop offset=".5" stopColor="#663b9b" /><stop offset=".74" stopColor="#ac7aeb" /><stop offset="1" stopColor="#442970" />
+        <stop stopColor="var(--studio-rim-1)" /><stop offset=".26" stopColor="var(--studio-rim-2)" />
+        <stop offset=".5" stopColor="var(--studio-rim-3)" /><stop offset=".74" stopColor="var(--studio-rim-4)" />
+        <stop offset="1" stopColor="var(--studio-rim-5)" />
       </linearGradient>
       <radialGradient id={`${id}-wash`} cx={left ? ".36" : ".65"} cy={left ? ".38" : ".57"} r={left ? ".26" : ".24"} gradientTransform={left ? "rotate(28 .36 .38) translate(0 -.25) scale(1 1.66)" : "rotate(-30 .65 .57) translate(0 -.32) scale(1 1.56)"}>
-        <stop stopColor={left ? "#9662d5" : "#8156bb"} stopOpacity=".55" /><stop offset="1" stopColor="#7b45b6" stopOpacity="0" />
+        <stop stopColor={left ? "var(--studio-wash-1)" : "var(--studio-wash-2)"} stopOpacity=".55" />
+        <stop offset="1" stopColor="var(--studio-wash-edge)" stopOpacity="0" />
       </radialGradient>
     </defs>
     <g mask={`url(#${id}-cut)`}>

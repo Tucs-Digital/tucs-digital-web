@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { chooseTheme } from "./header-controls";
 
 test("el plan precarga el brief sin perder el objetivo ni enviar datos", async ({ page }) => {
   await page.goto("/");
@@ -108,7 +109,7 @@ for (const [theme, width] of [["light", 390], ["dark", 1440]] as const) {
   test(`accesibilidad WCAG A/AA en la home: ${theme} a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await page.getByRole("combobox", { name: "Tema de apariencia" }).selectOption(theme);
+    await chooseTheme(page, theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     await page.locator("#preguntas summary").first().click();
     const { violations } = await new AxeBuilder({ page })

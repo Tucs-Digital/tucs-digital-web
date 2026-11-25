@@ -1,4 +1,4 @@
-:root{--tucs-bg:#08070e;--tucs-surface:#151020;--tucs-text:#f7f4ff;--tucs-muted:#b8afc9;--tucs-primary:#7734f6;--tucs-accent:#ad80ff;--tucs-border:rgba(173,128,255,.18)}
+:root,[data-theme="dark"]{--tucs-bg:#08070e;--tucs-surface:#151020;--tucs-text:#f7f4ff;--tucs-muted:#b8afc9;--tucs-primary:#7734f6;--tucs-accent:#ad80ff;--tucs-border:rgba(173,128,255,.18)}
 [data-theme="light"]{--tucs-bg:#faf8ff;--tucs-surface:#fff;--tucs-text:#19112c;--tucs-muted:#655d76;--tucs-primary:#7127df;--tucs-accent:#8a48eb;--tucs-border:rgba(92,53,160,.16)}
 .tucs-page{background:var(--tucs-bg);color:var(--tucs-text)}
 .tucs-glass{background:color-mix(in srgb,var(--tucs-surface) 85%,transparent);border:1px solid var(--tucs-border);backdrop-filter:blur(20px)}

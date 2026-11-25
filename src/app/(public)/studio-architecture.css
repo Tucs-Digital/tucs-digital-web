@@ -1,15 +1,29 @@
 .studio-space { min-height: clamp(12rem, 17vw, 16rem); }
 .section-studio .home-row { position: relative; }
 .studio-architecture {
+  --studio-metal-1a: #302741; --studio-metal-1b: #342942;
+  --studio-metal-2a: #1d1b2a; --studio-metal-2b: #201b2b; --studio-metal-3: #100f18; --studio-metal-4: #090910;
+  --studio-shell-1: #15131e; --studio-shell-2: #0e0c15; --studio-shell-3: #171121; --studio-shell-4: #0a0910;
+  --studio-rim-1: #6341a0; --studio-rim-2: #c29afa; --studio-rim-3: #663b9b; --studio-rim-4: #ac7aeb; --studio-rim-5: #442970;
+  --studio-wash-1: #9662d5; --studio-wash-2: #8156bb; --studio-wash-edge: #7b45b6;
+  --studio-ambient-fill: radial-gradient(ellipse at 51% 65%, #110b1c 0 17%, transparent 65%);
   position: absolute;
   inset: var(--studio-stage-top, 0px) 0 0 var(--studio-stage-left, 50%);
   overflow: clip;
   pointer-events: none;
 }
+[data-theme="light"] .studio-architecture {
+  --studio-metal-1a: #fdfbff; --studio-metal-1b: #faf5ff;
+  --studio-metal-2a: #e9e0f8; --studio-metal-2b: #e0d2f2; --studio-metal-3: #bba6d7; --studio-metal-4: #9d86be;
+  --studio-shell-1: #e3d7f0; --studio-shell-2: #ab96c8; --studio-shell-3: #977db7; --studio-shell-4: #ac95cb;
+  --studio-rim-1: #8255bd; --studio-rim-2: #f4ecff; --studio-rim-3: #8458bc; --studio-rim-4: #c9acef; --studio-rim-5: #6c479d;
+  --studio-wash-1: #ffffff; --studio-wash-2: #f0daff; --studio-wash-edge: #e8d3fb;
+  --studio-ambient-fill: radial-gradient(ellipse at 51% 58%, #8964ba38 0, #bea3e62a 31%, #d8caf21a 46%, transparent 67%);
+}
 .studio-ambient {
   position: absolute;
   inset: 2% 1% 4% 1%;
-  background: radial-gradient(ellipse at 51% 65%, #110b1c 0 17%, transparent 65%);
+  background: var(--studio-ambient-fill);
 }
 .studio-sculpture-drift {
   position: absolute;

@@ -1,0 +1,78 @@
+import { expect, test } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { chooseTheme } from "./header-controls";
+
+test("el footer usa los glifos oficiales y conserva los enlaces sin JavaScript", async ({ browser, baseURL, request }) => {
+  for (const file of ["whatsapp.svg", "instagram-black.svg", "instagram-white.svg"]) {
+    const asset = await request.get(`/assets/brands/${file}`);
+    expect(asset.ok()).toBe(true);
+    expect(asset.headers()["content-type"]).toContain("image/svg+xml");
+  }
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/contacto");
+    const channels = page.getByRole("contentinfo").getByRole("navigation", { name: "Canales de contacto" });
+    await expect(channels.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+    await expect(channels.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\//);
+    await expect(channels.locator('[data-brand="whatsapp"]')).toHaveCSS("background-image", /whatsapp\.svg/);
+    await expect(channels.locator('[data-brand="instagram"]')).toHaveCSS("background-image", /instagram-white\.svg/);
+    await page.getByRole("link", { name: "Volver arriba" }).click();
+    await expect(page).toHaveURL(/\/contacto#arriba$/);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  } finally { await context.close(); }
+});
+
+for (const compact of [false, true]) {
+  test(`trazo reversible y vuelta animada desde el footer en ${compact ? "móvil" : "escritorio"}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL, viewport: compact ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      isMobile: compact, hasTouch: compact, reducedMotion: compact ? "reduce" : "no-preference",
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto("/");
+      await expect(page.locator("[data-motion-state=ready]")).toHaveCount(1);
+      const footer = page.locator(".site-footer[data-footer-motion]");
+      const trace = footer.locator(".footer-signal i").last();
+      const move = (part: number) => page.evaluate(part => {
+        const bottom = document.documentElement.scrollHeight - innerHeight;
+        scrollTo({ top: part === 1 ? bottom : bottom - part, behavior: "instant" });
+      }, part);
+      await move(1);
+      await expect(trace).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+      await move(600);
+      await expect(trace).not.toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+      await move(1);
+      await expect(trace).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+      const link = footer.getByRole("link", { name: "Volver arriba" });
+      await expect(link).toBeInViewport();
+      const theme = compact ? "dark" : "light";
+      await chooseTheme(page, theme);
+      await expect(footer.locator('[data-brand="instagram"]')).toHaveCSS("background-image", compact ? /instagram-white/ : /instagram-black/);
+      if (!compact) {
+        await link.focus();
+        await page.keyboard.press("Shift+Tab");
+        await page.keyboard.press("Tab");
+        await expect(link).toBeFocused();
+        await expect(link.locator(".footer-return-ring")).toHaveCSS("stroke-dashoffset", "0px");
+      }
+      const artifactDir = process.env.TUCS_FOOTER_EVIDENCE;
+      if (artifactDir) {
+        await mkdir(artifactDir, { recursive: true });
+        await page.screenshot({ path: resolve(artifactDir, `footer_${compact ? "movil" : "escritorio"}.png`) });
+      }
+      const start = await page.evaluate(() => scrollY);
+      if (compact) {
+        const box = (await link.boundingBox())!;
+        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      } else await page.keyboard.press("Enter");
+      await expect.poll(() => page.evaluate(start => scrollY > 0 && scrollY < start - 150, start), { intervals: [15, 20, 40, 75] }).toBe(true);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+      await expect(page.getByRole("main")).toBeFocused();
+      await expect(page).toHaveURL(/\/#arriba$/);
+      await expect(page.locator(".site-header")).toBeInViewport();
+    } finally { await context.close(); }
+  });
+}

@@ -59,7 +59,7 @@ export function contactFinale(section: HTMLElement, desktop: boolean) {
         scale: desktop ? .87 : .96, transformPerspective: 1000, transformOrigin: "center top", duration: .70,
       }, .37);
 
-    gsap.timeline({ defaults: { ease: "sine.inOut" }, scrollTrigger: {
+    const outro = gsap.timeline({ defaults: { ease: "sine.inOut" }, scrollTrigger: {
       id: "tucs-footer-reveal", trigger: section, scrub: true,
       start: () => {
         const bottom = section.getBoundingClientRect().bottom + scrollY;
@@ -69,6 +69,8 @@ export function contactFinale(section: HTMLElement, desktop: boolean) {
     } }).to(world, { z: -480, yPercent: -42, rotationX: 49, rotationY: -24, scale: .86, duration: 1 }, 0)
       .to(aperture, { clipPath: "polygon(0 0, 100% 0, 100% 71%, 0 94%)", duration: 1 }, 0)
       .to(release, { clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)", duration: .88 }, .08);
+    const traces = footer.querySelectorAll(".footer-signal i");
+    if (traces.length) outro.fromTo(traces, { scaleX: 0 }, { scaleX: 1, duration: .66, stagger: .11, ease: "power2.out" }, .21);
     return cleanup;
   } catch (error) {
     cleanup();

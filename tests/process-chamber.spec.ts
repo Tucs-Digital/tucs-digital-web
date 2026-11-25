@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readSceneRange, sceneRange } from "./helpers/scene-range";
+import { openServicesCatalog } from "./header-controls";
 
 const phone = { width: 390, height: 844 };
 const chapters = ["Estrategia", "Diseño", "Desarrollo", "Lanzamiento"];
@@ -94,7 +95,7 @@ test("Proceso: gestos nativos, los tres ramales de salida y Atrás al mismo cap�
       await page.touchscreen.tap(x + width / 2, y + height / 2);
     };
     await tap(page.getByRole("button", { name: "Abrir menú" }));
-    await tap(page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios" }));
+    await openServicesCatalog(page, tap);
     await expect(page).toHaveURL("/servicios");
     await page.goBack();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(position, 0);
