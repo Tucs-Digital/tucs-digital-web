@@ -3,8 +3,7 @@ import { FieldPath, type DocumentSnapshot } from "firebase-admin/firestore";
 import { connection } from "next/server";
 import { validSlug } from "./catalogs";
 import { currentPlan } from "./plans";
-import { localCmsEnabled } from "@/lib/firebase/local-cms";
-import { getLocalEditorialStore } from "@/lib/firebase/local-editorial-store";
+import { editorialEnabled, getEditorialStore } from "./editorial";
 import { baselinePlanScope, planDefaults } from "@/lib/content/plan-defaults";
 import type { PlanFeed, PublishedPlan } from "@/lib/content/plans";
 import { priceLabel } from "@/lib/content/prices";
@@ -37,10 +36,10 @@ async function withDeadline<T>(read: Promise<T>) {
 export async function readPublishedPlans(serviceSlugs: readonly string[], featuredOnly = false): Promise<PlanFeed> {
   const visible = new Set(serviceSlugs);
   if (!visible.size) return { state: "ready", plans: [] };
-  if (!localCmsEnabled()) return { state: "ready", plans: baseline.filter(plan => visible.has(plan.serviceSlug)) };
   await connection();
+  if (!editorialEnabled()) return { state: "ready", plans: baseline.filter(plan => visible.has(plan.serviceSlug)) };
   try {
-    let query = getLocalEditorialStore().collection("plans").where("status", "==", "published");
+    let query = getEditorialStore().collection("plans").where("status", "==", "published");
     if (featuredOnly) query = query.where("featured", "==", true);
     if (!featuredOnly && visible.size === 1) query = query.where("serviceSlug", "==", serviceSlugs[0]);
     const rows = await withDeadline(query.orderBy("sortOrder").orderBy(FieldPath.documentId()).select(...fields).get());
@@ -58,10 +57,10 @@ export async function readPublishedPlans(serviceSlugs: readonly string[], featur
 
 export async function readPublishedPlan(slug: string, serviceSlugs: readonly string[]): Promise<PublishedPlan | null> {
   if (!validSlug(slug) || !serviceSlugs.length) return null;
-  if (!localCmsEnabled()) return baseline.find(plan => plan.id === slug && serviceSlugs.includes(plan.serviceSlug)) ?? null;
   await connection();
+  if (!editorialEnabled()) return baseline.find(plan => plan.id === slug && serviceSlugs.includes(plan.serviceSlug)) ?? null;
   try {
-    const db = getLocalEditorialStore();
+    const db = getEditorialStore();
     const [row] = await withDeadline(db.getAll(db.collection("plans").doc(slug), { fieldMask: fields }));
     return serviceSlugs.includes(row.get("serviceSlug")) ? published(row) : null;
   } catch {

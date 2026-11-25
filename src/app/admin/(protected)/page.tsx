@@ -4,7 +4,7 @@ import { Layers, BriefcaseBusiness, PencilLine, CircleCheck } from "lucide-react
 import { adminReadStore } from "@/lib/cms/read";
 import { countByStatus } from "@/lib/cms/overview";
 import { catalogs, statusLabels } from "@/lib/cms/catalogs";
-import { localCmsEnabled } from "@/lib/firebase/local-cms";
+import { editorialEnabled } from "@/lib/cms/editorial";
 
 async function getCounts() {
   const db = await adminReadStore();
@@ -38,7 +38,7 @@ export default async function Dashboard() {
                 <li key={status}><span>{statusLabels[status]}</span><b>{counts[kind][status]}</b></li>)}</ul>}
             <Link className="cms-link" href={catalogs[kind].path}>Gestionar {kind} →</Link>
           </Card>)}
-          {localCmsEnabled() && <Card><h3>Planes</h3><p className="cms-note">Precios y alcance vinculados a Servicios.</p>
+          {editorialEnabled() && <Card><h3>Planes</h3><p className="cms-note">Precios y alcance vinculados a Servicios.</p>
             <Link className="cms-link" href={catalogs.planes.path}>Gestionar planes →</Link></Card>}
         </div></>
       ) : <p role="status">No se pudieron consultar los recuentos. Recargá el panel para volver a intentar.</p>}

@@ -12,9 +12,9 @@ const links = [
   { ...catalogs.planes, icon: Tags },
 ] as const;
 
-export function CatalogNav({ local }: { local: boolean }) {
+export function CatalogNav({ editable }: { editable: boolean }) {
   const pathname = usePathname();
-  return <nav aria-label="Navegación administrativa" className="cms-nav">{links.filter(link => local || link.path !== catalogs.planes.path).map(({ label, path, icon: Icon }) => {
+  return <nav aria-label="Navegación administrativa" className="cms-nav">{links.filter(link => editable || link.path !== catalogs.planes.path).map(({ label, path, icon: Icon }) => {
     const exact = pathname === path;
     const active = exact || (path !== "/admin" && pathname.startsWith(`${path}/`));
     return <Link key={path} href={path} aria-current={active ? exact ? "page" : "location" : undefined}>

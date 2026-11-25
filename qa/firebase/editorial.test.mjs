@@ -4,11 +4,11 @@ import { Firestore } from "firebase-admin/firestore";
 import { assertFails, assertSucceeds, initializeTestEnvironment } from "@firebase/rules-unit-testing";
 import { collection, doc, getDoc, getDocs, orderBy, query, updateDoc, where, setLogLevel } from "firebase/firestore";
 import { editorialDraft, editorialVersion } from "../../src/lib/cms/store.ts";
-import { saveLocalService } from "../../src/lib/cms/services.ts";
-import { saveLocalPlan } from "../../src/lib/cms/plans.ts";
+import { saveService as saveLocalService } from "../../src/lib/cms/services.ts";
+import { savePlan as saveLocalPlan } from "../../src/lib/cms/plans.ts";
 import { parsePriceInput, priceLabel } from "../../src/lib/content/prices.ts";
 import { countByStatus } from "../../src/lib/cms/overview.ts";
-import { projectDraft, projectVersion, saveLocalProject } from "../../src/lib/cms/projects.ts";
+import { projectDraft, projectVersion, saveProject as saveLocalProject } from "../../src/lib/cms/projects.ts";
 
 const host = "127.0.0.1:8156", projectId = "demo-tucs-editorial";
 let db;

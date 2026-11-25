@@ -3,8 +3,7 @@ import { FieldPath, type DocumentSnapshot } from "firebase-admin/firestore";
 import { connection } from "next/server";
 import { validSlug } from "./catalogs";
 import { legacyProject } from "./projects";
-import { localCmsEnabled } from "@/lib/firebase/local-cms";
-import { getLocalEditorialStore } from "@/lib/firebase/local-editorial-store";
+import { editorialEnabled, getEditorialStore } from "./editorial";
 import type { ProjectFeed, PublishedProject } from "@/lib/content/projects";
 import { projectCovers } from "@/lib/content/project-covers";
 
@@ -31,11 +30,10 @@ async function withinDeadline<T>(read: Promise<T>) {
 }
 
 export async function readPublishedProjects(featuredOnly: boolean): Promise<ProjectFeed> {
-  // La entrega local no habilita lector remoto ni hace conexiones durante el build.
-  if (!localCmsEnabled()) return { state: "ready", projects: [] };
   await connection();
+  if (!editorialEnabled()) return { state: "ready", projects: [] };
   try {
-    let query = getLocalEditorialStore().collection("projects").where("status", "==", "published");
+    let query = getEditorialStore().collection("projects").where("status", "==", "published");
     if (featuredOnly) query = query.where("featured", "==", true);
     const rows = await withinDeadline(query.orderBy("sortOrder").orderBy(FieldPath.documentId()).select(...publicFields).get());
     return { state: "ready", projects: rows.docs.flatMap(row => {
@@ -50,10 +48,11 @@ export async function readPublishedProjects(featuredOnly: boolean): Promise<Proj
 }
 
 export async function readPublishedProject(slug: string): Promise<PublishedProject | "unavailable" | null> {
-  if (!validSlug(slug) || !localCmsEnabled()) return null;
+  if (!validSlug(slug)) return null;
   await connection();
+  if (!editorialEnabled()) return null;
   try {
-    const store = getLocalEditorialStore();
+    const store = getEditorialStore();
     const [row] = await withinDeadline(store.getAll(store.collection("projects").doc(slug), { fieldMask: publicFields }));
     return published(row);
   } catch {

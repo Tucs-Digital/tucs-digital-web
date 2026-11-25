@@ -3,8 +3,7 @@ import { FieldPath, type DocumentSnapshot } from "firebase-admin/firestore";
 import { connection } from "next/server";
 import { validSlug } from "./catalogs";
 import { currentService } from "./services";
-import { localCmsEnabled } from "@/lib/firebase/local-cms";
-import { getLocalEditorialStore } from "@/lib/firebase/local-editorial-store";
+import { editorialEnabled, getEditorialStore } from "./editorial";
 import { serviceDefaults } from "@/lib/content/service-defaults";
 import type { PublishedService, ServiceFeed } from "@/lib/content/services";
 import { priceLabel } from "@/lib/content/prices";
@@ -35,12 +34,11 @@ async function withDeadline<T>(read: Promise<T>) {
 }
 
 export async function readPublishedServices(featuredOnly: boolean): Promise<ServiceFeed> {
-  // Perfil sin CMS: presentación histórica sin conexión. Con el perfil local
-  // activo, no se sustituyen vacíos/retirados ni fallos con contenido anterior.
-  if (!localCmsEnabled()) return { state: "ready", services: serviceBaseline };
+  // El modo editorial nunca sustituye vacíos, archivados o fallos con la base estática.
   await connection();
+  if (!editorialEnabled()) return { state: "ready", services: serviceBaseline };
   try {
-    const rows = await withDeadline(getLocalEditorialStore().collection("services")
+    const rows = await withDeadline(getEditorialStore().collection("services")
       .where("status", "==", "published").orderBy("sortOrder").orderBy(FieldPath.documentId()).select(...fields).get());
     return { state: "ready", services: rows.docs.flatMap(row => {
       const item = published(row, featuredOnly);
@@ -54,10 +52,10 @@ export async function readPublishedServices(featuredOnly: boolean): Promise<Serv
 
 export async function readPublishedService(slug: string): Promise<PublishedService | "unavailable" | null> {
   if (!validSlug(slug)) return null;
-  if (!localCmsEnabled()) return serviceBaseline.find(item => item.id === slug) ?? null;
   await connection();
+  if (!editorialEnabled()) return serviceBaseline.find(item => item.id === slug) ?? null;
   try {
-    const store = getLocalEditorialStore();
+    const store = getEditorialStore();
     const [row] = await withDeadline(store.getAll(store.collection("services").doc(slug), { fieldMask: fields }));
     return published(row);
   } catch {

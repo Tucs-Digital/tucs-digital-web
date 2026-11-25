@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { requireAdminPage } from "@/lib/auth/admin-session";
 import { localCmsEnabled } from "@/lib/firebase/local-cms";
 import { getAdminFirestore } from "@/lib/firebase/admin";
+import { editorialEnabled, getEditorialStore } from "./editorial";
 import { catalogs, validSlug, type Catalog } from "./catalogs";
 import { editorialDraft, editorialVersion } from "./store";
 import { draftContent, legacyProject } from "./projects";
@@ -19,8 +20,9 @@ export async function adminReadStore() {
 }
 
 export async function readServiceEditor(slug: string) {
-  const db = await adminReadStore();
-  if (!localCmsEnabled() || !validSlug(slug)) notFound();
+  await requireAdminPage();
+  if (!editorialEnabled() || !validSlug(slug)) notFound();
+  const db = getEditorialStore();
   const ref = db.collection("services").doc(slug);
   const [service, draft] = await db.getAll(ref, editorialDraft(ref));
   if (!service.exists) notFound();
@@ -36,8 +38,9 @@ export async function readServiceEditor(slug: string) {
 }
 
 export async function readProjectEditor(slug: string) {
-  const db = await adminReadStore();
-  if (!localCmsEnabled() || !validSlug(slug)) notFound();
+  await requireAdminPage();
+  if (!editorialEnabled() || !validSlug(slug)) notFound();
+  const db = getEditorialStore();
   const ref = db.collection("projects").doc(slug);
   const [project, draft] = await db.getAll(ref, editorialDraft(ref));
   if (!project.exists) notFound();
@@ -57,8 +60,9 @@ export async function readProjectEditor(slug: string) {
 }
 
 export async function readPlanEditor(slug: string) {
-  if (!localCmsEnabled() || !validSlug(slug)) notFound();
-  const db = await adminReadStore();
+  await requireAdminPage();
+  if (!editorialEnabled() || !validSlug(slug)) notFound();
+  const db = getEditorialStore();
   const ref = db.collection("plans").doc(slug);
   const [plan, draft] = await db.getAll(ref, editorialDraft(ref));
   if (!plan.exists) notFound();
@@ -75,8 +79,9 @@ export async function readPlanEditor(slug: string) {
 }
 
 export async function planServiceOptions() {
-  if (!localCmsEnabled()) notFound();
-  const db = await adminReadStore();
+  await requireAdminPage();
+  if (!editorialEnabled()) notFound();
+  const db = getEditorialStore();
   const found = await db.collection("services").where("status", "==", "published")
     .orderBy("sortOrder").orderBy(FieldPath.documentId()).select("name").get();
   return found.docs.flatMap(d => {
@@ -86,10 +91,9 @@ export async function planServiceOptions() {
 }
 
 export async function listCatalog(kind: Catalog, cursor?: string) {
-  if (kind === "planes" && !localCmsEnabled()) {
-    await requireAdminPage();
-    notFound();
-  }
+  await requireAdminPage();
+  const editable = editorialEnabled();
+  if (kind === "planes" && !editable) notFound();
   const db = await adminReadStore();
   const meta = catalogs[kind];
   let query = db.collection(meta.collection).orderBy("sortOrder").orderBy(FieldPath.documentId());
@@ -100,7 +104,7 @@ export async function listCatalog(kind: Catalog, cursor?: string) {
   }
   const docs = (await query.select(meta.titleKey, "status", "sortOrder", ...(kind === "planes" ? ["serviceSlug"] : [])).limit(21).get()).docs;
   const page = docs.slice(0, 20);
-  const drafts = localCmsEnabled() && page.length > 0
+  const drafts = editable && page.length > 0
     ? await db.getAll(...page.map(d => editorialDraft(d.ref))) : [];
   const items = page.map((d, index) => {
     const status = String(d.get("status"));

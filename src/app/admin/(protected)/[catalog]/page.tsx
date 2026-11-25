@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { catalogs, isCatalog, statusLabels, validSlug } from "@/lib/cms/catalogs";
-import { localCmsEnabled } from "@/lib/firebase/local-cms";
+import { editorialEnabled } from "@/lib/cms/editorial";
 import { listCatalog } from "@/lib/cms/read";
 
 export default async function CatalogPage({ params, searchParams }: PageProps<"/admin/[catalog]">) {
@@ -12,7 +12,7 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
   if (Array.isArray(despues)) notFound();
   const { items, next } = await listCatalog(catalog, despues);
   const meta = catalogs[catalog];
-  const editable = localCmsEnabled();
+  const editable = editorialEnabled();
   return <section>
     <p className="cms-kicker">Catálogo editorial</p>
     <div className="cms-heading"><h1>{meta.label}</h1>{editable &&

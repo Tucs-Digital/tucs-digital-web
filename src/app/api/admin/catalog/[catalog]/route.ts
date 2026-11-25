@@ -2,13 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { sameOrigin } from "@/lib/auth/same-origin";
 import { AccessDenied, readAdminSession } from "@/lib/auth/admin-session";
-import { getLocalEditorialStore } from "@/lib/firebase/local-editorial-store";
-import { localCmsEnabled } from "@/lib/firebase/local-cms";
+import { editorialEnabled, getEditorialStore } from "@/lib/cms/editorial";
 import { isCatalog } from "@/lib/cms/catalogs";
 import { EditorialError } from "@/lib/cms/store";
-import { saveLocalProject } from "@/lib/cms/projects";
-import { saveLocalService } from "@/lib/cms/services";
-import { saveLocalPlan } from "@/lib/cms/plans";
+import { saveProject } from "@/lib/cms/projects";
+import { saveService } from "@/lib/cms/services";
+import { savePlan } from "@/lib/cms/plans";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store" };
@@ -19,18 +18,18 @@ export async function POST(req: NextRequest, context: RouteContext<"/api/admin/c
   let stage = "verificar sesión";
   try {
     const member = await readAdminSession();
-    if (!localCmsEnabled()) return fail(403, "La edición sólo está habilitada en el emulador local.");
+    if (!editorialEnabled()) return fail(403, "La edición no está habilitada en este entorno.");
     const { catalog } = await context.params;
     if (!isCatalog(catalog)) return fail(404, "Catálogo desconocido.");
     if (req.headers.get("content-type")?.split(";")[0] !== "application/json") return fail(415, "Se requiere JSON.");
     let body: unknown;
     try { body = await req.json(); } catch { return fail(400, "Contenido inválido."); }
-    stage = "abrir emulador";
-    const store = getLocalEditorialStore();
+    stage = "abrir catálogo";
+    const store = getEditorialStore();
     stage = "guardar ficha";
-    if (catalog === "proyectos") await saveLocalProject(store, member.uid, body);
-    else if (catalog === "servicios") await saveLocalService(store, member.uid, body);
-    else await saveLocalPlan(store, member.uid, body);
+    if (catalog === "proyectos") await saveProject(store, member.uid, body);
+    else if (catalog === "servicios") await saveService(store, member.uid, body);
+    else await savePlan(store, member.uid, body);
     return new NextResponse(null, { status: 204, headers });
   } catch (e) {
     if (e instanceof AccessDenied || e instanceof EditorialError) return fail(e.status, e.message);

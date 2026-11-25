@@ -30,7 +30,7 @@ type Editable = { sortOrder: number };
 type Change<T> = { slug: string; action: "save"; version: string | null; fields: T }
   | { slug: string; action: "publish" | "archive"; version: string };
 
-// Sólo para catálogos server-only. La API fija destino (loopback), colección y UID verificado.
+// Sólo para catálogos server-only. La API fija el destino, la colección y el UID verificado.
 export async function mutatePublication<T extends Editable>(db: Firestore, uid: string, collection: "projects" | "services" | "plans",
   change: Change<T>, content: ZodType<T>, projection: ZodType<T & { status: "draft" | "published" | "archived" }>,
   checkPublish?: (tx: Transaction, fields: T) => Promise<void>) {

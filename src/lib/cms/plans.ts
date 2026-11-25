@@ -7,7 +7,7 @@ import { EditorialError, mutatePublication, parseDraft, parseProjection } from "
 export const currentPlan = (doc: DocumentSnapshot) => parseProjection(doc, planFields);
 export const planDraftContent = (doc: DocumentSnapshot) => parseDraft(doc, planContent);
 
-export async function saveLocalPlan(db: Firestore, uid: string, body: unknown) {
+export async function savePlan(db: Firestore, uid: string, body: unknown) {
   const parsed = planChange.safeParse(body);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
