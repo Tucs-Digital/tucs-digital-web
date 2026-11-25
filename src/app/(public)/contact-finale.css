@@ -1,0 +1,101 @@
+.section-contact {
+  position: relative;
+  --finale-ink: color-mix(in srgb, var(--tucs-accent) 68%, var(--tucs-border));
+  --finale-mid: color-mix(in srgb, var(--tucs-primary) 25%, var(--tucs-bg));
+  --finale-night: color-mix(in srgb, var(--tucs-primary) 9%, var(--tucs-bg));
+}
+.finale-scenery { display: none; }
+.section-contact .home-row { position: relative; align-items: start; }
+.section-contact .section-heading h2 { max-width: 12ch; text-wrap: initial; }
+.section-contact .section-heading h2 em { display: inline-block; }
+.section-contact .section-heading p { max-width: 35ch; }
+.section-contact .home-row { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 4.5vw, 4.5rem); }
+.section-contact[data-finale] {
+  isolation: isolate; z-index: 1;
+  padding-block: clamp(3rem, 8vh, 5.25rem) clamp(3rem, 8vh, 5.5rem);
+}
+[data-finale] .home-row { z-index: 1; }
+[data-finale] .finale-scenery { display: block; position: absolute; inset: 0; pointer-events: none; }
+.finale-aperture {
+  position: absolute; inset: 0; overflow: clip;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--tucs-bg);
+}
+.finale-world {
+  position: absolute; inset: -23% -12%;
+  background: radial-gradient(ellipse at 12% 35%, var(--finale-mid), transparent 49%),
+    linear-gradient(125deg, var(--finale-night), transparent 52%);
+}
+.finale-fold {
+  position: absolute; inset: var(--finale-seed, 0px) 0 0; perspective: 1050px;
+  overflow: clip; contain: layout;
+}
+.finale-fold i {
+  position: absolute; inset: 0; transform-origin: right top;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(157deg, var(--finale-ink), var(--finale-mid) 31%, var(--finale-night) 77%, var(--tucs-bg));
+}
+.finale-release {
+  position: absolute; inset: 100% 0 auto; height: var(--finale-footer-height, 0px);
+  background: linear-gradient(165deg, var(--finale-night) 18%, var(--tucs-bg) 76%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.site-frame:has(.site-footer :focus-visible) .finale-release { visibility: hidden; }
+.section-contact .project-form { padding: 0; gap: clamp(.85rem, 1.35vw, 1.2rem); }
+.project-form-caption, .project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; }
+.project-form-caption { justify-content: space-between; border-bottom: 1px solid var(--tucs-border); padding-bottom: .65rem; }
+.project-form-caption span, .project-company span { color: var(--tucs-muted); font-size: var(--home-meta); }
+.project-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.section-contact .project-form label, .project-types legend { font-size: var(--home-control); font-weight: 690; }
+.section-contact .project-form label { display: block; margin: 0; }
+.project-form :is(input:not([type="radio"]), textarea) {
+  display: block; width: 100%; margin-top: .38rem; min-height: 3rem;
+  padding: .62rem .85rem; border: 1px solid var(--tucs-border); border-radius: .38rem;
+  background: var(--tucs-surface); color: var(--tucs-text);
+}
+.project-form input::placeholder { color: var(--tucs-muted); }
+.project-types { min-width: 0; }
+.project-types legend { margin-bottom: .48rem; }
+.project-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+.project-options label { grid-column: span 2; }
+.project-options label:nth-child(n + 4) { grid-column: span 3; }
+.project-option {
+  display: flex; align-items: center; gap: .45rem; min-height: 3rem; height: 100%;
+  padding: .52rem .66rem; border: 1px solid var(--tucs-border); border-radius: .38rem;
+  color: var(--tucs-text); background: var(--tucs-surface); font-size: var(--home-control); cursor: pointer;
+}
+.project-option .feature-icon { width: 1rem; height: 1rem; flex: none; color: var(--tucs-accent); }
+.project-check { margin-left: auto; opacity: 0; flex: none; }
+.project-options input:checked + .project-option { border-color: var(--tucs-accent); background: color-mix(in srgb, var(--tucs-accent) 16%, var(--tucs-surface)); }
+.project-options input:checked + .project-option .project-check { opacity: 1; }
+.project-options input:focus-visible + .project-option { outline: 2px solid var(--tucs-accent); outline-offset: 2px; }
+.project-option:hover { border-color: var(--tucs-accent); }
+.section-contact .project-actions button { margin: 0; }
+.project-download { display: inline-flex; align-items: center; gap: .38rem; color: var(--tucs-muted); font-size: .88rem; padding: .55rem; }
+.project-download:hover { color: var(--tucs-text); }
+.project-form [role="status"] { min-height: 1.35rem; }
+.project-option, .project-download { transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+/* Keyboard focus and native fragment navigation take priority over the camera. */
+[data-finale] .brief:is(:focus-within, :target),
+[data-finale][data-brief-engaged] .brief { transform: none !important; opacity: 1 !important; }
+
+@media (max-width: 56rem) {
+  .section-contact .home-row { grid-template-columns: minmax(0, 1fr); gap: var(--home-gap); }
+  .section-contact[data-finale] { padding-block: 3.2rem 3.6rem; }
+}
+@media (max-width: 36rem) {
+  .project-fields { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .project-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-options label, .project-options label:nth-child(n + 4) { grid-column: auto; }
+  .project-options label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 22rem) {
+  /* Give the title the full width; place status and type icons above its reading line. */
+  .project-option {
+    display: block; position: relative; padding: 1.55rem .55rem .45rem;
+    overflow-wrap: anywhere;
+  }
+  .project-option :is(.feature-icon, .project-check) { position: absolute; inset-block-start: .42rem; }
+  .project-option .feature-icon { inset-inline-start: .55rem; }
+  .project-option .project-check { inset-inline-end: .55rem; }
+}

@@ -1,0 +1,35 @@
+/* Keep the hitbox, outline and readable label in normal flow. */
+[data-cta-body] {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--cta-gap, .8rem);
+  min-width: 0; pointer-events: none;
+  transform: translate(var(--cta-x, 0px), var(--cta-y, 0px));
+  transition: transform .2s cubic-bezier(.22, .8, .29, 1);
+}
+[data-cta] > svg, [data-cta-body] > svg { flex-shrink: 0; transition: transform .2s ease; }
+[data-cta]:focus-visible > [data-cta-body] { transform: none; }
+[data-cta]:focus-visible:not(.action-solid) { text-decoration: underline; text-underline-offset: .26em; }
+[data-cta="soft"]:not(:has(svg)) { transition: text-decoration-color .18s ease, text-shadow .18s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  [data-cta="soft"]:hover:not(:disabled, .action-solid) {
+    text-decoration: underline; text-underline-offset: .26em;
+  }
+  [data-cta="soft"]:hover:not(:disabled):not(:has(svg)) {
+    text-decoration-color: var(--headline-ink);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--tucs-accent) 42%, transparent);
+  }
+  [data-cta]:hover:not(:disabled, :focus-visible) > svg,
+  [data-cta]:hover:not(:disabled, :focus-visible) > [data-cta-body] > svg {
+    transform: translate(3px, -2px);
+  }
+}
+[data-cta]:is(:active, [data-cta-pressed]):not(:disabled) > [data-cta-body] { transform: scale(.965); transition-duration: .08s; }
+[data-cta]:is(:active, [data-cta-pressed]):not(:disabled) > svg { transform: scale(.88); transition-duration: .08s; }
+/* Links without an icon still signal a press, without translating the link. */
+[data-cta="soft"]:is(:active, [data-cta-pressed]):not(:disabled, .action-solid) {
+  text-decoration: underline; text-decoration-color: var(--headline-ink); text-underline-offset: .18em;
+}
+
+@media (max-width: 43rem) {
+  .hero-actions [data-cta-body] { --cta-gap: .4rem; }
+}

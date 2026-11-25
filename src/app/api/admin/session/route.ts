@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sameOrigin } from "@/lib/auth/same-origin";
+import { qaCmsEnabled } from "@/lib/firebase/local-cms";
 import {
   AccessDenied, issueAdminSession, readAdminSession, secureCookie, sessionCookie, sessionTtlSeconds,
 } from "@/lib/auth/admin-session";
@@ -19,9 +20,11 @@ function failed(error: unknown) {
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return failed(new AccessDenied(403));
   const bearer = request.headers.get("authorization") ?? "";
-  const token = bearer.length <= 8192 && /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(bearer)?.[1];
-  if (!token) return failed(new AccessDenied(401));
   try {
+    // Only the guarded Auth Emulator uses JWTs with an empty signature segment.
+    const bearerPattern = qaCmsEnabled() ? /^Bearer ([\w-]+\.[\w-]+\.[\w-]*)$/ : /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/;
+    const token = bearer.length <= 8192 && bearerPattern.exec(bearer)?.[1];
+    if (!token) return failed(new AccessDenied(401));
     const session = await issueAdminSession(token);
     const response = new NextResponse(null, { status: 204, headers });
     response.cookies.set(sessionCookie, session, { ...options, maxAge: sessionTtlSeconds });

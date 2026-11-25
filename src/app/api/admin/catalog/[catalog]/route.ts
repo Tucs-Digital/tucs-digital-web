@@ -5,7 +5,10 @@ import { AccessDenied, readAdminSession } from "@/lib/auth/admin-session";
 import { getLocalEditorialStore } from "@/lib/firebase/local-editorial-store";
 import { localCmsEnabled } from "@/lib/firebase/local-cms";
 import { isCatalog } from "@/lib/cms/catalogs";
-import { EditorialError, saveLocalEntry } from "@/lib/cms/store";
+import { EditorialError } from "@/lib/cms/store";
+import { saveLocalProject } from "@/lib/cms/projects";
+import { saveLocalService } from "@/lib/cms/services";
+import { saveLocalPlan } from "@/lib/cms/plans";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store" };
@@ -25,7 +28,9 @@ export async function POST(req: NextRequest, context: RouteContext<"/api/admin/c
     stage = "abrir emulador";
     const store = getLocalEditorialStore();
     stage = "guardar ficha";
-    await saveLocalEntry(store, member.uid, catalog, body);
+    if (catalog === "proyectos") await saveLocalProject(store, member.uid, body);
+    else if (catalog === "servicios") await saveLocalService(store, member.uid, body);
+    else await saveLocalPlan(store, member.uid, body);
     return new NextResponse(null, { status: 204, headers });
   } catch (e) {
     if (e instanceof AccessDenied || e instanceof EditorialError) return fail(e.status, e.message);

@@ -69,7 +69,7 @@ export function Navbar() {
         <nav className="desktop-links" aria-label="Principal"><Navigation current={current} /></nav>
         <div className="header-actions">
           <ThemePicker />
-          <div className="header-cta"><ActionLink href="/contacto">Solicitar presupuesto</ActionLink></div>
+          <div className="header-cta"><ActionLink href="/contacto" motion="magnetic">Solicitar presupuesto</ActionLink></div>
           <MobileMenu key={current} current={current} />
         </div>
       </div>

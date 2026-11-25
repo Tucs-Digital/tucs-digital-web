@@ -1,0 +1,55 @@
+.studio-space { min-height: clamp(12rem, 17vw, 16rem); }
+.section-studio .home-row { position: relative; }
+.studio-architecture {
+  position: absolute;
+  inset: var(--studio-stage-top, 0px) 0 0 var(--studio-stage-left, 50%);
+  overflow: clip;
+  pointer-events: none;
+}
+.studio-ambient {
+  position: absolute;
+  inset: 2% 1% 4% 1%;
+  background: radial-gradient(ellipse at 51% 65%, #110b1c 0 17%, transparent 65%);
+}
+.studio-sculpture-drift {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.studio-camera {
+  width: min(90%, 650px);
+  aspect-ratio: 640 / 490;
+  perspective: 830px;
+  perspective-origin: 50% 61%;
+}
+.studio-volume {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 61%;
+}
+.studio-body {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.studio-body-left { transform-origin: 36% 51%; }
+.studio-body-right { transform-origin: 64% 51%; }
+.studio-grazing-light { opacity: .75; }
+
+@media (max-width: 43rem) {
+  .studio-architecture {
+    inset: var(--studio-stage-top, 56%) 0 0;
+    mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  }
+  .studio-camera {
+    width: min(106%, 435px);
+    perspective: 570px;
+    translate: 0 -7%;
+  }
+}

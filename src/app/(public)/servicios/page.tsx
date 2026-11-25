@@ -1,14 +1,17 @@
 import { SectionPage } from "@/components/website/section-page";
-import { services } from "@/lib/content/home";
+import { readPublishedServices } from "@/lib/cms/public-services";
+import { readPublishedPlans } from "@/lib/cms/public-plans";
+import { ServicesList } from "@/components/website/services-list";
+import "../services-editorial.css";
 
 export const metadata = { title: "Servicios" };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const feed = await readPublishedServices(false);
+  const plans = await readPublishedPlans(feed.services.map(service => service.id));
   return (
     <SectionPage title="Servicios" lead="Soluciones digitales a medida.">
-      <ul className="discipline-list" aria-label="Áreas de trabajo">
-        {services.map(({ id, title }) => <li key={id}>{title}</li>)}
-      </ul>
+      <ServicesList feed={feed} plans={plans} />
     </SectionPage>
   );
 }

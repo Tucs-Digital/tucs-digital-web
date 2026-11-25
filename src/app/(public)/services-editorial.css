@@ -1,0 +1,57 @@
+.service-card-cta, .service-all-link {
+  display: inline-flex; min-height: 44px; width: fit-content; align-items: center; gap: .45rem;
+  color: var(--tucs-text); font-size: .875rem; font-weight: 750; text-decoration: underline; text-underline-offset: .23em;
+}
+.feature-card .service-card-cta, .public-service-card .service-card-cta { margin-top: .6rem; }
+[data-stack] .feature-card .service-card-cta { display: none; }
+.section-services:not([data-stack]) .feature-grid:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
+.service-stack-actions, .service-detail-actions { display: flex; gap: .4rem 1.05rem; flex-wrap: wrap; }
+.service-summary, .stack-titles > span, .public-service-card, .service-detail { overflow-wrap: anywhere; }
+/* En la pila el resumen es un extracto; la ficha conserva el texto íntegro. */
+[data-stack] .service-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.service-message { color: var(--tucs-muted); margin-block: 1rem; }
+.public-service-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem; padding: 0; margin: clamp(1.6rem, 4vw, 3.5rem) 0 0;
+}
+.public-service-card {
+  list-style: none; min-width: 0; border-block-start: 1px solid var(--tucs-border);
+  padding: 1rem .4rem; color: var(--tucs-muted);
+}
+.public-service-card h3 { margin: .7rem 0 .3rem; color: var(--tucs-text); font-size: 1.25rem; font-weight: 740; }
+.public-service-price { color: var(--headline-ink); margin-block: .8rem .2rem; font-weight: 750; }
+.service-detail { max-width: 56ch; margin-top: 1.35rem; white-space: pre-line; }
+.service-detail > * + * { margin-top: 1.1rem; }
+.service-detail ul { padding-inline-start: 1.2rem; margin-block: .75rem; list-style: square; }
+.section-page:has(.service-detail) :is(h1, .section-lead) { overflow-wrap: anywhere; }
+.service-detail h2, .service-faq h2 { color: var(--tucs-text); font-size: 1.15rem; font-weight: 750; margin-bottom: .35rem; }
+.service-intro-actions, .service-direct-price { margin-top: 1.2rem; }
+.service-intro-actions { align-items: center; }
+.section-page .service-intro-actions .action { margin-top: 0; }
+.service-end-actions { margin-top: 1.75rem; }
+.service-plans, .service-faq { margin-top: clamp(1.75rem, 5vw, 4rem); }
+.service-plans, .service-plan { scroll-margin-top: 6.5rem; }
+.service-plans h2 { font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 740; letter-spacing: -.04em; }
+.service-plan-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .85rem; margin-top: .95rem; padding: 0;
+}
+.service-plan {
+  display: flex; flex-direction: column; align-items: start; gap: .65rem;
+  list-style: none; min-width: 0; overflow-wrap: anywhere; padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--tucs-border); border-radius: .7rem; background: var(--tucs-surface); color: var(--tucs-text);
+}
+.service-plan:target { border-color: var(--headline-ink); }
+.service-plan .plan-number { color: var(--tucs-muted); font-size: .8rem; font-weight: 700; letter-spacing: .11em; }
+.service-plan h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 740; line-height: 1.15; }
+.service-plan .service-plan-price { font-size: clamp(1.15rem, 2.4vw, 1.55rem); margin: 0 0 .3rem; }
+.service-plan .plan-scope, .service-faq details p { white-space: pre-line; color: var(--tucs-muted); }
+.service-plan h4 { font-weight: 720; }
+.service-plan ul { list-style: square; padding-inline-start: 1.15rem; }
+.service-plan .plan-consult { padding-top: .45rem; margin-top: auto; max-width: 100%; }
+.service-faq { max-width: 62ch; }
+.service-faq summary { min-height: 44px; padding: .7rem 0; cursor: pointer; font-weight: 710; border-top: 1px solid var(--tucs-border); }
+.service-faq details p { padding: .15rem 0 .9rem; overflow-wrap: anywhere; }
+@media (max-width: 43rem) {
+  .feature-card .service-card-cta { grid-column: 2; }
+}

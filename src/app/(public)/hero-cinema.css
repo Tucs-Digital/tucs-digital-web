@@ -1,0 +1,57 @@
+/* Keep the next scene's projected geometry behind the hero until its reveal. */
+.hero { z-index: 1; }
+
+/* The line mask never moves. Its overscan leaves the settled descenders and accent intact. */
+.hero-line {
+  clip-path: inset(-.10em -.09em -.14em);
+  perspective: 740px;
+}
+.hero-word { display: inline-block; transform-origin: 50% 80%; }
+.hero-copy:focus-within .hero-line { clip-path: none; }
+
+.hero-stage {
+  position: relative; isolation: isolate; align-self: stretch;
+  display: grid; place-items: center; min-width: 0;
+  perspective: 1000px; perspective-origin: 53% 47%;
+}
+.hero-art-scroll { width: min(100%, 35rem); }
+.hero-art-scroll, .hero-art-entry, .hero-art-float, .hero-art-tilt { transform-style: preserve-3d; }
+.hero-art-tilt { position: relative; }
+.hero-stage img { display: block; width: 100%; height: auto; }
+.hero-art-scroll, .hero-art-reflection, .stage-orbit, .hero-handoff { pointer-events: none; }
+.stage-orbit {
+  position: absolute; z-index: -1; width: 105%; aspect-ratio: 1.3; top: 2%; left: -2%;
+  border: 1px solid color-mix(in srgb, var(--tucs-accent) 70%, transparent); border-radius: 50%;
+  background: radial-gradient(ellipse at 54% -22%, var(--wash), transparent 65%);
+  box-shadow: 0 -8px 30px -17px var(--tucs-accent), inset 0 14px 25px -25px var(--tucs-accent);
+  transform: rotate(-22deg);
+  mask-image: linear-gradient(145deg, transparent 7%, black 34%, black 47%, transparent 68%);
+}
+.hero-stage::after {
+  content: ""; position: absolute; z-index: -1; inset: 65% 0 4%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--tucs-primary) 21%, transparent), transparent 67%);
+  pointer-events: none;
+}
+
+/* The WebP has one baked perspective. Light travels only inside the screen;
+   no second image, animated blur, or simulated back face. */
+.hero-art-reflection {
+  position: absolute; inset: 0; opacity: 0;
+  clip-path: polygon(45.6% 25.2%, 96.3% 5.1%, 85.3% 84.9%, 35.6% 84.8%);
+}
+.hero-art-reflection i {
+  position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(207 175 255 / .08) 46%, rgb(231 208 255 / .48) 53%, transparent 69%);
+}
+.hero-handoff {
+  position: absolute; inset: auto max(1.25rem, calc((100% - 84rem) / 2)) 0;
+  height: 2px; opacity: .24; transform-origin: right center;
+  background: linear-gradient(90deg, transparent 18%, var(--film-edge, var(--tucs-border)) 55%, var(--tucs-accent) 83%, transparent);
+}
+
+@media (max-width: 43rem) {
+  .hero-stage { width: min(100%, 25rem); justify-self: center; perspective: 730px; }
+  .stage-orbit { top: -8%; left: 12%; width: 90%; aspect-ratio: 1.1; }
+  .hero-stage::after { inset: 61% -5% -2%; }
+  .hero-handoff { transform-origin: 68% center; }
+}

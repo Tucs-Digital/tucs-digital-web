@@ -1,0 +1,81 @@
+.section-pricing {
+  --pricing-stock: color-mix(in srgb, var(--tucs-surface) 88%, var(--tucs-accent));
+  --pricing-seam: color-mix(in srgb, var(--tucs-accent) 29%, var(--tucs-border));
+  background: radial-gradient(ellipse at 70% 30%, var(--wash), transparent 64%);
+  overflow: clip;
+}
+.section-pricing .home-row > :first-child { position: relative; z-index: 1; }
+.pricing-assembly {
+  position: relative;
+  isolation: isolate;
+  perspective: 1050px;
+  perspective-origin: 62% 36%;
+}
+.pricing-bed, .plan-stock, .pricing-transfer {
+  position: absolute;
+  pointer-events: none;
+}
+.pricing-bed {
+  z-index: -2;
+  inset: -.55rem;
+  background: linear-gradient(126deg, var(--pricing-seam), var(--tucs-bg) 40%, var(--panel) 83%, var(--pricing-seam));
+  box-shadow: 0 28px 57px -33px var(--exhibit);
+  border-radius: .48rem;
+  transform-origin: 48% 0;
+}
+.pricing-assembly .plan-grid { gap: 1px; }
+.pricing-assembly .plan-grid[data-plan-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.pricing-assembly .plan-grid[data-plan-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pricing-assembly .plan-card {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(1.25rem, 2.25vw, 2.85rem);
+}
+.plan-detail-link {
+  display: inline-flex; align-items: center; min-height: 44px; width: fit-content;
+  font-size: .875rem; font-weight: 700; text-decoration: underline; text-underline-offset: .22em;
+}
+.brief-plan {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .8rem;
+  padding: .35rem .75rem; border-inline-start: 2px solid var(--headline-ink); background: var(--tucs-bg);
+}
+.brief-plan button { min-height: 44px; margin: 0; text-decoration: underline; font-size: .8125rem; }
+.plan-stock {
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(153deg, var(--pricing-stock), var(--tucs-surface) 69%);
+  box-shadow: inset 0 1px var(--pricing-seam);
+  transform-origin: 50% 12%;
+}
+.plan-card:nth-child(even) .plan-stock {
+  background: linear-gradient(153deg, var(--tucs-surface), var(--pricing-stock));
+}
+.plan-index { overflow: hidden; margin-bottom: clamp(.65rem, 1.1vw, 1rem); }
+.pricing-assembly .plan-card h3 { margin: 0; }
+.pricing-assembly .plan-card ul { border-color: var(--pricing-seam); }
+.pricing-assembly .plan-link { margin-top: .4rem; }
+.pricing-assembly .plan-heading + .plan-link { margin-top: auto; }
+.pricing-assembly .plan-link:focus-visible { outline-offset: .35rem; }
+.pricing-transfer {
+  bottom: -.6rem;
+  left: 0;
+  width: 100%;
+  height: .45rem;
+  opacity: 0;
+  border-radius: .14rem;
+  transform-origin: center top;
+  background: linear-gradient(177deg, var(--pricing-seam), var(--pricing-stock));
+}
+.pricing-assembly:focus-within :is(.plan-stock, .pricing-bed, .plan-index .micro, .quote) {
+  transform: none !important;
+}
+.pricing-assembly:focus-within .plan-stock { opacity: 1 !important; }
+
+@media (max-width: 43rem) {
+  .pricing-assembly { perspective: 720px; perspective-origin: 50% 35%; }
+  .pricing-bed { inset: -.3rem; }
+  .pricing-assembly .plan-grid { gap: 1px; }
+  .pricing-assembly .plan-grid[data-plan-count="2"] { grid-template-columns: minmax(0, 1fr); }
+  .pricing-transfer { bottom: -.35rem; }
+}

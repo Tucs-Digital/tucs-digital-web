@@ -1,72 +1,66 @@
 import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { homeMotionPolicy } from "./home-motion-policy";
 
 const headerHeight = () => document.querySelector("header")?.offsetHeight ?? 0;
 const pinStart = () => `top ${headerHeight()}px`;
-const fits = (el: HTMLElement) => el.offsetHeight <= innerHeight - headerHeight() + 3;
+const fits = (el: HTMLElement, height: number) => el.offsetHeight <= height - headerHeight() + 3;
 const entry = (el: Element) => ({
   trigger: el, start: "clamp(top 94%)", end: "clamp(center 64%)", scrub: true, invalidateOnRefresh: true,
 });
 
-export function heroScene(hero: HTMLElement, desktop: boolean) {
-  const title = hero.querySelector("h1")!;
-  const art = hero.querySelector(".hero-stage")!;
-  const split = SplitText.create(title, { type: "words", tag: "span", wordsClass: "hero-word", aria: "auto" });
-  const intro = gsap.timeline({ defaults: { ease: "power3.out" } })
-    .from(split.words, { yPercent: desktop ? 60 : 30, rotationX: -35, opacity: .2, duration: .62, stagger: .065 })
-    .from(hero.querySelector(".hero-description"), { y: 14, opacity: .6, duration: .45 }, .25)
-    .from(hero.querySelectorAll(".hero-actions a"), { y: 12, scale: .96, duration: .4, stagger: .08 }, .38);
-  const float = gsap.to(art.querySelector("img"), {
-    y: desktop ? -9 : -3, rotationZ: -.7, yoyo: true, repeat: 1, duration: 2.1, ease: "sine.inOut",
-  });
-  ScrollTrigger.create({ trigger: hero, onToggle: ({ isActive }) => float.paused(!isActive) });
-  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
-    id: "tucs-hero", trigger: hero, start: "top top", end: "bottom top", scrub: true,
-  } }).to(art, { yPercent: desktop ? 18 : 7, xPercent: desktop ? -9 : -3, rotationY: desktop ? -12 : 0, scale: desktop ? .83 : .94 }, 0)
-    .to(hero.querySelector(".hero-copy"), { yPercent: desktop ? -16 : -6, scale: .98, transformOrigin: "left center" }, 0)
-    .to(hero.querySelector(".stage-orbit"), { scale: 1.2, rotation: -17 }, 0);
-  // Back/forward navigation and anchor landings should never replay a hidden intro.
-  const finishIntro = () => intro.progress(1);
-  if (hero.getBoundingClientRect().bottom < headerHeight() || document.activeElement?.closest(".hero-actions")) finishIntro();
-  hero.addEventListener("focusin", finishIntro);
-  return () => { hero.removeEventListener("focusin", finishIntro); split.revert(); };
-}
+export const stairsFit = fits;
 
-export function stairsScene(section: HTMLElement, desktop: boolean) {
+export function stairsScene(section: HTMLElement, { desktop, stairRoom, height }: { desktop: boolean; stairRoom: boolean; height: () => number }) {
   const panels = section.querySelectorAll(".stair-curtain i");
   if (!panels.length) return;
-  const pin = desktop && fits(section);
+  const pin = (desktop || stairRoom) && fits(section, height());
   if (pin) section.dataset.stairPin = "";
   // The cover only changes when all five pieces of the panorama meet.
   const rise = .62, stagger = .095, joined = rise + stagger * (panels.length - 1);
   const tl = gsap.timeline({ scrollTrigger: {
-    id: "tucs-stairs", trigger: section, pin, start: pin ? pinStart : "top 82%",
-    end: pin ? () => `+=${Math.round(Math.min(innerHeight * .52, 470))}` : "bottom 60%", scrub: true, invalidateOnRefresh: true,
+    id: "tucs-stairs", trigger: section, pin, start: pin ? pinStart : desktop ? "top 82%" : "top 96%",
+    end: pin ? () => `+=${Math.round(desktop ? Math.min(height() * .52, 470) : homeMotionPolicy.compactTravel.stairs(height()))}` : desktop ? "bottom 60%" : "bottom 38%",
+    // Keep the touch stage in its containing block when the pin engages/releases.
+    ...(!desktop && pin && { pinType: "transform" as const }),
+    scrub: true, invalidateOnRefresh: true,
   } }).fromTo(panels, { yPercent: 101, y: 0 }, {
     yPercent: 0, stagger, duration: rise, ease: "power1.inOut",
   }).to(panels, { yPercent: -101, stagger: .08, duration: .7, ease: "power1.inOut" }, joined)
-    .from(section.querySelector(".plate-front"), { rotation: -12, scale: .955, duration: .74 }, joined + .14);
-  if (pin) {
+    .from(section.querySelector(".studio-sculpture-drift"), { rotation: -12, scale: .955, duration: .74 }, joined + .14);
+  if (pin || !desktop) {
     tl.to(section.querySelector(".stair-cover .shell"), { yPercent: -12, scale: .98, transformOrigin: "left", duration: joined, ease: "sine.inOut" }, 0)
       .set(section.querySelector(".stair-cover"), { autoAlpha: 0 }, joined)
       .from(section.querySelector(".section-heading"), { y: 16, duration: .78, ease: "power2.out" }, joined);
   }
 }
 
-export function servicesScene(section: HTMLElement, desktop: boolean) {
+export function servicesScene(section: HTMLElement, desktop: boolean, height: () => number) {
   const cards = Array.from(section.querySelectorAll<HTMLElement>(".feature-card"));
   if (!cards.length) return;
-  if (desktop && cards.length > 1) section.dataset.stack = "pinned";
-  if (!section.hasAttribute("data-stack") || !fits(section)) {
+  if (cards.length > 1) section.dataset.stack = "pinned";
+  if (!section.hasAttribute("data-stack") || !fits(section, height())) {
     delete section.dataset.stack;
-    for (const [i, card] of cards.entries()) gsap.from(card, {
-      x: i % 2 ? 8 : -8, y: 24, rotationX: 8, scale: .975, ease: "none", scrollTrigger: entry(card),
-    });
-    return;
+    const shortDeck = !desktop && cards.length > 1;
+    if (shortDeck) section.dataset.serviceDeck = "";
+    for (const [i, card] of cards.entries()) {
+      gsap.from(card, shortDeck ? {
+        xPercent: 5, yPercent: 12, z: -52, rotationX: 8, rotationY: -3, rotationZ: 2, scale: .96,
+        ease: "power2.out", scrollTrigger: { trigger: card, start: "clamp(top 99%)", end: "clamp(top 73%)", scrub: true },
+      } : { x: i % 2 ? 8 : -8, y: 24, rotationX: 8, scale: .975, ease: "none", scrollTrigger: entry(card) });
+    }
+    return () => { delete section.dataset.serviceDeck; };
   }
   const marks = [...section.querySelectorAll(".stack-marks i")];
   const titles = [...section.querySelectorAll(".stack-titles > span")];
+  const action = section.querySelector<HTMLAnchorElement>("[data-service-action]");
+  const targets = cards.map(card => card.querySelector<HTMLAnchorElement>(".service-card-cta"));
+  const syncAction = (index: number) => {
+    const target = targets[index];
+    if (!action || !target) return;
+    const href = target.getAttribute("href");
+    const label = target.getAttribute("aria-label");
+    if (href && label) { action.setAttribute("href", href); action.setAttribute("aria-label", label); }
+  };
   const handoffs = [0];
   let last = -1;
   const mark = (time: number) => {
@@ -78,12 +72,14 @@ export function servicesScene(section: HTMLElement, desktop: boolean) {
       el.classList.toggle("current", i === current);
     });
     titles.forEach((el, i) => el.classList.toggle("current", i === current));
+    syncAction(current);
     last = current;
   };
   mark(0);
   const tl = gsap.timeline({ scrollTrigger: {
     id: "tucs-services", trigger: section, start: pinStart, pin: true, scrub: true, invalidateOnRefresh: true,
-    end: () => `+=${(cards.length - 1) * Math.min(innerHeight * .36, 315)}`,
+    ...(!desktop && { pinType: "transform" as const }),
+    end: () => `+=${(cards.length - 1) * (desktop ? Math.min(height() * .36, 315) : homeMotionPolicy.compactTravel.serviceCard(height()))}`,
     // Refresh temporarily seeks to zero and restores with callbacks suppressed.
     // Sync the caption from the measured position even when there is no next wheel event.
     onRefresh: self => mark(self.progress * (self.animation?.duration() ?? 0)),
@@ -105,30 +101,22 @@ export function servicesScene(section: HTMLElement, desktop: boolean) {
     }
   });
   tl.eventCallback("onUpdate", () => mark(tl.time()));
-  return () => [...marks, ...titles].forEach(el => el.classList.remove("past", "current"));
+  return () => {
+    delete section.dataset.stack;
+    [...marks, ...titles].forEach(el => el.classList.remove("past", "current"));
+    syncAction(0);
+  };
 }
 
-export function pricingScene(section: HTMLElement, desktop: boolean) {
-  const cards = section.querySelectorAll(".plan-card");
-  if (!cards.length) return;
-  gsap.from(cards, {
-    transformPerspective: 1000, rotationY: (i) => desktop ? (i - (cards.length - 1) / 2) * 9 : 0,
-    y: (i) => 22 + i * 8, scale: .975, stagger: .14, ease: "power2.out", scrollTrigger: entry(section),
-  });
-}
-
-export function portfolioScene(section: HTMLElement, desktop: boolean) {
-  const windowEl = section.querySelector<HTMLElement>(".work-window");
-  const track = windowEl?.querySelector<HTMLElement>(".work-grid");
-  if (!desktop || !windowEl || !track || track.children.length < 2) return;
-  const travel = () => Math.max(0, track.scrollWidth - windowEl.clientWidth);
-  if (travel() < 2) return;
-  section.dataset.gallery = "";
-  if (!fits(section)) { delete section.dataset.gallery; return; }
-  gsap.to(track, { x: () => -travel(), ease: "none", scrollTrigger: {
-    id: "tucs-gallery", trigger: section, pin: true, start: pinStart, end: () => `+=${travel()}`,
-    scrub: true, invalidateOnRefresh: true,
-  } });
+export function servicesStackFits(section: HTMLElement, height: number) {
+  if (!section.hasAttribute("data-service-deck")) return fits(section, height);
+  // Measure the shared deck layout, not the height of the accessibility fallback.
+  delete section.dataset.serviceDeck;
+  section.dataset.stack = "pinned";
+  const canPin = fits(section, height);
+  delete section.dataset.stack;
+  section.dataset.serviceDeck = "";
+  return canPin;
 }
 
 export function processScene(section: HTMLElement, narrow: boolean) {
@@ -148,18 +136,4 @@ export function processScene(section: HTMLElement, narrow: boolean) {
   sequence.fromTo(section.querySelector(".process-rail i"), { [axis]: 0 }, { [axis]: 1, duration: 1, ease: "none" }, 0)
     .from(steps.map(step => step.querySelector("svg")), { y: 6, scale: .84, stagger: { amount: .78 }, duration: .22 }, 0);
   return () => steps.forEach(step => step.classList.remove("step-lit"));
-}
-
-export function contactScene(section: HTMLElement) {
-  const form = section.querySelector("form");
-  if (!form) return;
-  const tl = gsap.timeline({ defaults: { ease: "power2.out" }, scrollTrigger: {
-    id: "tucs-contact", ...entry(section),
-  } }).from(section.querySelector(".section-heading"), { y: 35, scale: .97, transformOrigin: "left bottom" }, 0)
-    .from(form, { y: 42, rotationX: 6, transformOrigin: "center bottom" }, .12)
-    .from(form.querySelectorAll("label,select,textarea,button"), { y: 8, stagger: .06 }, .21);
-  // A direct anchor or keyboard focus wins over the reveal.
-  const settle = () => { tl.scrollTrigger?.kill(false); tl.progress(1); };
-  form.addEventListener("focusin", settle, { once: true });
-  return () => form.removeEventListener("focusin", settle);
 }

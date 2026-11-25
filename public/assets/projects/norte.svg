@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#98a5a2"/><stop offset="1" stop-color="#e8ddc1"/></linearGradient>
+    <linearGradient id="facade" x2="1" y2=".5"><stop stop-color="#c9b795"/><stop offset="1" stop-color="#eee3ce"/></linearGradient>
+    <pattern id="joints" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M0 0H21" fill="none" stroke="#5d5448" stroke-opacity=".3"/></pattern>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="#e6e1d6" d="M0 0h1440v900H0z"/>
+  <path fill="url(#sky)" d="M495 0h945v900H495z"/>
+  <path fill="#b6aa8c" d="M495 740l945-155v315H495z"/>
+  <path fill="url(#facade)" d="M595 360l845-243v440l-845 158z"/>
+  <path fill="#63594a" d="M595 360l244 71 601-196v-118z"/>
+  <path fill="#cec0a1" d="M839 431l601-196v395l-601 83z"/>
+  <path fill="#212926" d="M890 444l419-131v306l-419 63z"/>
+  <path fill="#48524b" d="M905 461l390-122v260l-390 65z"/>
+  <path fill="#212624" d="M1001 428l9-3v223l-9 2zm98-30 9-3v235l-9 2zm105-33 9-2v248l-9 1z"/>
+  <path fill="#eee6cd" d="M587 679l853-126v32L587 711z"/>
+  <path fill="#827461" d="M588 711l852-126v27L588 735z"/>
+  <path fill="url(#joints)" d="M595 360l244 71v282L595 679z"/>
+  <path fill="#403a31" fill-opacity=".23" d="M839 713l601-83v91l-601 123z"/>
+  <path fill="#736958" d="M495 866l945-141v175H495z"/>
+  <path fill="#fff" fill-opacity=".12" d="M495 0h945v900H495z" filter="url(#paper)" style="mix-blend-mode:multiply"/>
+  <g fill="#232823">
+    <path d="M72 90h342v1H72zM72 794h342v1H72z"/>
+    <text x="72" y="133" font-family="monospace" font-size="17" letter-spacing="4">ESTUDIO / NORTE</text>
+    <text x="72" y="395" font-family="Georgia,serif" font-size="106" letter-spacing="-8">Materia</text>
+    <text x="72" y="495" font-family="Georgia,serif" font-style="italic" font-size="103" letter-spacing="-8">y luz.</text>
+    <text x="72" y="751" font-family="monospace" font-size="14" letter-spacing="3">CONCEPTO / DEMO</text>
+  </g>
+</svg>

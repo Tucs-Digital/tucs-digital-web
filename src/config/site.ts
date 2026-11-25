@@ -1,9 +1,16 @@
 import type { Route } from "next";
 
 export const site = {
-  name: "TUCS Digital",
+  name: "Tucs Digital",
   discipline: "Agencia de desarrollo web",
   description: "Diseñamos, desarrollamos y escalamos soluciones digitales a medida.",
+} as const;
+
+// Datos públicos autorizados. El 9 corresponde sólo al enlace móvil de WhatsApp.
+export const contact = {
+  whatsapp: "https://wa.me/5491144713445",
+  phone: { href: "tel:+541144713445", label: "11 4471-3445" },
+  instagram: { href: "https://www.instagram.com/tucsdigital/", label: "@tucsdigital" },
 } as const;
 
 export const navigation = [

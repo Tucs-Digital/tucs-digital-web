@@ -11,9 +11,10 @@ export const dynamic = "force-dynamic";
 
 export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
   await requireAdminPage();
+  const local = localCmsEnabled();
   return <Workspace
-    sidebar={<><Brand /><p className="cms-kicker">Espacio editorial</p><CatalogNav /></>}
-    header={<><span className="cms-badge">{localCmsEnabled() ? "Emulador local" : "Solo lectura"}</span>
+    sidebar={<><Brand /><p className="cms-kicker">Espacio editorial</p><CatalogNav local={local} /></>}
+    header={<><span className="cms-badge">{local ? "Emulador local" : "Solo lectura"}</span>
       <Link href="/">Ver sitio ↗</Link><LogoutButton /></>}>
     {children}
   </Workspace>;
