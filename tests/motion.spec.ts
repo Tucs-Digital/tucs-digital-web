@@ -260,7 +260,7 @@ test("SplitText, escalera reversible y pila: el pin libera el contenido siguient
   const reverse = await panels();
   reverse.forEach((value, i) => expect(Math.abs(value - state[i])).toBeLessThan(4));
   await expect(page.locator(".pin-spacer-tucs-gallery")).toHaveCount(0);
-  await page.getByRole("navigation", { name: "Principal" }).getByText("Servicios").click();
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios", exact: true }).click();
   await expect(page).toHaveURL(/\/servicios$/);
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
@@ -347,7 +347,7 @@ test("la raíz activa las escenas: rueda, recarga y regreso a la posición fijad
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(target, 0);
   await expect(caption).toContainText("Sistemas a medida");
-  await page.getByRole("navigation", { name: "Principal" }).getByText("Servicios").click();
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios", exact: true }).click();
   await expect(page).toHaveURL(/\/servicios$/);
   await page.goBack();
   await expect(page.locator("#servicios")).toHaveCSS("position", "fixed");

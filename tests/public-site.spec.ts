@@ -41,8 +41,42 @@ test("menú móvil por teclado, cierre con Escape y navegación", async ({ page 
   await trigger.click();
   await nav.getByRole("link", { name: "Servicios" }).click();
   await expect(page).toHaveURL(/\/servicios$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Servicios");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Qué podemos hacer por tu negocio");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
+});
+
+test("Servicios conserva el enlace al catálogo y permite explorar fichas con teclado", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Principal" });
+  const toggle = nav.getByLabel("Desplegar lista de servicios");
+  const list = nav.getByRole("list", { name: "Servicios publicados" });
+  await expect(nav.getByRole("link", { name: "Servicios", exact: true })).toHaveAttribute("href", "/servicios");
+  await expect(list).toBeHidden();
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(list.getByRole("link", { name: "Desarrollo web" })).toHaveAttribute("href", "/servicios/web");
+  await page.keyboard.press("Tab");
+  await expect(list.getByRole("link", { name: "Desarrollo web" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await page.getByRole("heading", { level: 1 }).click();
+  await expect(list).toBeHidden();
+});
+
+test("el catálogo y el desplegable nativo se pueden recorrer sin JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    const fallback = page.getByRole("navigation", { name: "Navegación móvil" });
+    await fallback.getByLabel("Desplegar lista de servicios").click();
+    await fallback.getByRole("link", { name: "Desarrollo web" }).click();
+    await expect(page).toHaveURL("/servicios/web");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desarrollo web");
+  } finally { await context.close(); }
 });
 
 test("navegación de escritorio y destinos de los CTA", async ({ page }) => {

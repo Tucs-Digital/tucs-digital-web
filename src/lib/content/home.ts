@@ -1,5 +1,6 @@
 import { site } from "@/config/site";
 import { serviceDefaults } from "./service-defaults";
+import { servicesHeading } from "./tourism";
 
 // Documento editorial local y serializable. El orden del array es el orden de lectura.
 // La capa de presentación no depende del origen de estos datos ni de una librería de motion.
@@ -39,9 +40,7 @@ const sections: HomeSection[] = [
     label: "El estudio", title: "Soluciones digitales", accent: "de punta a punta.",
     text: "Tucs Digital reúne estrategia, diseño y desarrollo. Partimos de lo que necesitás resolver y lo traducimos en una experiencia que se puede usar, mantener y hacer crecer.",
   } },
-  { kind: "services", id: "servicios", enabled: true, content: {
-    label: "Servicios", title: "¿Qué podemos", accent: "desarrollar?",
-  } },
+  { kind: "services", id: "servicios", enabled: true, content: servicesHeading },
   { kind: "pricing", id: "planes", enabled: true, content: {
     label: "Planes y precios", title: "Elegí un punto", accent: "de partida.",
     text: "Compará las modalidades y revisá qué incluye cada plan antes de preparar tu brief.",

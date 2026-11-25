@@ -6,6 +6,7 @@ import { readPublishedProjects } from "@/lib/cms/public-projects";
 import { readPublishedServices } from "@/lib/cms/public-services";
 import { readPublishedPlan, readPublishedPlans } from "@/lib/cms/public-plans";
 import type { BriefPlan, PlanFeed } from "@/lib/content/plans";
+import { tourism, tourismOfferIntro } from "@/lib/content/tourism";
 import "lenis/dist/lenis.css";
 import "./home.css";
 import "./motion.css";
@@ -22,8 +23,10 @@ import "./services-editorial.css";
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [{ plan }, projects, serviceFeed] = await Promise.all([searchParams, readPublishedProjects(true), readPublishedServices(false)]);
   const serviceSlugs = serviceFeed.services.map(service => service.id);
+  const tourismPublished = serviceSlugs.includes(tourism.serviceId);
+  const pricingServices = tourismPublished ? [tourism.serviceId] : serviceSlugs;
   const [plans, selected] = await Promise.all([
-    serviceFeed.state === "ready" ? readPublishedPlans(serviceSlugs, true) : { state: "unavailable", plans: [] } satisfies PlanFeed,
+    serviceFeed.state === "ready" ? readPublishedPlans(pricingServices, true) : { state: "unavailable", plans: [] } satisfies PlanFeed,
     typeof plan === "string" ? readPublishedPlan(plan, serviceSlugs) : null,
   ]);
   const visible = new Map(serviceFeed.services.map(service => [service.id, service]));
@@ -35,7 +38,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
     ? { state: "ready", services: serviceFeed.services.filter(service => service.featured !== false) } as const
     : serviceFeed;
   return <BriefSelection key={initialPlan?.id} initialPlan={initialPlan}><CinematicHome>{getHomeSections().map((section, index) => {
-    const content = <Section key={section.id} section={section} index={index} projects={projects}
+    const displaySection = section.kind === "pricing" && tourismPublished ? {
+      ...section, content: { ...section.content, title: "Planes para", accent: "agencias de viajes", text: tourismOfferIntro(plans.plans) },
+    } : section;
+    const content = <Section key={section.id} section={displaySection} index={index} projects={projects}
       serviceFeed={highlights} plans={plans} planServices={visible} />;
     return section.kind === "technology" || section.kind === "process" || section.kind === "benefits"
       ? <div key={section.id} className="scene-rail" data-scene-rail={section.kind}>{content}</div> : content;

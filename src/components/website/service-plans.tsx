@@ -1,12 +1,15 @@
 import { ActionLink } from "./action-link";
 import type { PlanFeed } from "@/lib/content/plans";
 
-export function ServicePlans({ feed, directPrice }: { feed: PlanFeed; directPrice: string }) {
+export function ServicePlans({ feed, directPrice, title = "Planes para este servicio", intro, label = "Modalidades" }: {
+  feed: PlanFeed; directPrice: string; title?: string; intro?: string; label?: string;
+}) {
   if (feed.state === "unavailable") return <p className="service-message">No pudimos cargar los planes. Podés consultar por el servicio.</p>;
   if (!feed.plans.length) return <p className="public-service-price service-direct-price">{directPrice}</p>;
   return <section id="planes-del-servicio" className="service-plans" aria-labelledby="service-plans-title">
-    <p className="eyebrow">MODALIDADES</p>
-    <h2 id="service-plans-title">Planes para este servicio</h2>
+    <p className="eyebrow">{label}</p>
+    <h2 id="service-plans-title">{title}</h2>
+    {intro && <p className="service-plan-intro">{intro}</p>}
     <ul className="service-plan-grid" role="list">
       {feed.plans.map((plan, i) => <li key={plan.id} id={`plan-${plan.id}`} className="service-plan" data-plan-id={plan.id}>
         <p className="plan-number" aria-hidden="true">{String(i + 1).padStart(2, "0")} / PLAN</p>

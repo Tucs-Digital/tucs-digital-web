@@ -1,0 +1,66 @@
+.service-nav { position: relative; display: flex; align-items: center; }
+.service-nav-menu > summary {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  border-radius: .65rem;
+  color: var(--tucs-muted);
+  cursor: pointer;
+  list-style: none;
+}
+.service-nav-menu > summary::-webkit-details-marker { display: none; }
+.service-nav-menu > summary:hover, .service-nav-menu[open] > summary {
+  color: var(--tucs-text);
+  background: color-mix(in srgb, var(--tucs-primary) 12%, var(--tucs-bg));
+}
+.service-nav-menu[open] > summary svg { rotate: 180deg; }
+.service-nav-popover {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + .45rem);
+  inset-inline-start: -.65rem;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - var(--header-height) - 1rem);
+  overflow: auto;
+  padding: .6rem;
+  border: 1px solid var(--tucs-border);
+  border-radius: 1rem;
+  background: var(--tucs-surface);
+  box-shadow: 0 18px 42px #10092133;
+}
+.service-nav-popover > p {
+  padding: .45rem .65rem;
+  color: var(--tucs-muted);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.service-nav-list a {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: .5rem;
+  padding: .42rem .65rem;
+  border-radius: .6rem;
+  overflow-wrap: anywhere;
+}
+.service-nav-list a svg { color: var(--tucs-primary); flex: none; }
+.service-nav-list a:hover, .service-nav-list a[aria-current] { background: var(--tucs-bg); color: var(--tucs-text); }
+.service-nav-list a[aria-current]::after { content: none; }
+
+@media (max-width: 55.999rem) {
+  .mobile-links { max-height: calc(100dvh - var(--header-height)); overflow: auto; }
+  :is(.mobile-links, .nojs-links) .service-nav { display: block; }
+  .nojs-links .service-nav { flex-basis: 100%; }
+  :is(.mobile-links, .nojs-links) .service-nav > a { padding-inline-end: 3.25rem; }
+  .service-nav-menu > summary { position: absolute; inset-block-start: 0; inset-inline-end: .25rem; }
+  .service-nav-popover {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: .2rem .25rem .6rem .6rem;
+    box-shadow: none;
+  }
+}

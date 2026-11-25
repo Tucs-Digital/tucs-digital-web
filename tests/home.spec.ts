@@ -34,10 +34,10 @@ test("lectura completa sin JavaScript, FAQ por teclado y estados editoriales", a
   await expect(page.getByRole("main").getByRole("region")).toHaveCount(10);
   await expect(page.locator("#proyectos").getByText("No hay proyectos destacados por ahora.")).toBeVisible();
   await expect(page.getByText("A cotizar", { exact: true })).toHaveCount(3);
-  const item = page.locator("summary").first();
+  const item = page.locator("#preguntas summary").first();
   await item.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("details[open] p")).toContainText("fecha objetivo");
+  await expect(page.locator("#preguntas details[open] p")).toContainText("fecha objetivo");
   await expect(page.getByRole("button", { name: "Descargar resumen" })).toBeDisabled();
   await context.close();
 });
@@ -110,7 +110,7 @@ for (const [theme, width] of [["light", 390], ["dark", 1440]] as const) {
     await page.goto("/");
     await page.getByRole("combobox", { name: "Tema de apariencia" }).selectOption(theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-    await page.locator("summary").first().click();
+    await page.locator("#preguntas summary").first().click();
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(violations.map(({ id, nodes }) => ({ id, selectors: nodes.map(n => n.target) }))).toEqual([]);

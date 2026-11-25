@@ -1,6 +1,7 @@
 import "server-only";
 import { FieldPath, type DocumentSnapshot } from "firebase-admin/firestore";
 import { connection } from "next/server";
+import { cache } from "react";
 import { validSlug } from "./catalogs";
 import { currentService } from "./services";
 import { editorialEnabled, getEditorialStore } from "./editorial";
@@ -33,10 +34,10 @@ async function withDeadline<T>(read: Promise<T>) {
   } finally { clearTimeout(timer); }
 }
 
-export async function readPublishedServices(featuredOnly: boolean): Promise<ServiceFeed> {
+export const readPublishedServices = cache(async function (featuredOnly: boolean): Promise<ServiceFeed> {
   // El modo editorial nunca sustituye vacíos, archivados o fallos con la base estática.
-  await connection();
   if (!editorialEnabled()) return { state: "ready", services: serviceBaseline };
+  await connection();
   try {
     const rows = await withDeadline(getEditorialStore().collection("services")
       .where("status", "==", "published").orderBy("sortOrder").orderBy(FieldPath.documentId()).select(...fields).get());
@@ -48,7 +49,7 @@ export async function readPublishedServices(featuredOnly: boolean): Promise<Serv
     console.warn("[cms/services] Catálogo publicado no disponible.");
     return { state: "unavailable", services: [] };
   }
-}
+});
 
 export async function readPublishedService(slug: string): Promise<PublishedService | "unavailable" | null> {
   if (!validSlug(slug)) return null;
