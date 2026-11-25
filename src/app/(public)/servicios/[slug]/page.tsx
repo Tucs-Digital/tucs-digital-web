@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowUpRight, Compass } from "lucide-react";
 import { ActionContent, ActionLink } from "@/components/website/action-link";
@@ -9,6 +10,7 @@ import { readPublishedService, readPublishedServices } from "@/lib/cms/public-se
 import { readPublishedPlans } from "@/lib/cms/public-plans";
 import { ServicePlans } from "@/components/website/service-plans";
 import { tourism, tourismOfferIntro } from "@/lib/content/tourism";
+import { serviceImagePath } from "@/lib/content/service-media";
 import "../../services-editorial.css";
 
 const read = cache(readPublishedService);
@@ -37,7 +39,7 @@ export default async function ServicePage({ params }: PageProps<"/servicios/[slu
     <Link href="/servicios" className="service-all-link service-back" prefetch={false}>
       <ArrowLeft size={16} aria-hidden="true" />Volver a Servicios
     </Link>
-    <header className="service-landing-hero" data-tourism={featured}>
+    <header className="service-landing-hero" data-tourism={featured} data-cover={!!service.media?.cover}>
       <div className="service-hero-copy">
         <p className="eyebrow">{featured ? service.title : "Servicios · TUCS Digital"}</p>
         <h1 id="service-title">{featured ? tourism.heading : service.title}</h1>
@@ -51,9 +53,12 @@ export default async function ServicePage({ params }: PageProps<"/servicios/[slu
           </ActionLink>
         </div>
       </div>
-      <div className="service-hero-mark" aria-hidden="true">
+      {service.media?.cover ? <div className="service-hero-cover">
+        <Image src={serviceImagePath(service.id, service.media.cover.id)} alt={service.media.cover.alt}
+          width={800} height={600} loading="eager" unoptimized />
+      </div> : <div className="service-hero-mark" aria-hidden="true">
         {featured ? <Compass strokeWidth={1} /> : <FeatureIcon icon={service.icon} />}
-      </div>
+      </div>}
     </header>
     {!!detail && <div className="service-detail">
       {!featured && service.longDescription && <p>{service.longDescription}</p>}
@@ -64,6 +69,12 @@ export default async function ServicePage({ params }: PageProps<"/servicios/[slu
       {!!service.exclusions?.length && <div><h2>Qué queda fuera</h2>
         <ul>{service.exclusions.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
     </div>}
+    {!!service.media?.gallery.length && <section className="service-gallery" aria-labelledby="service-gallery-title">
+      <h2 id="service-gallery-title">Galería</h2>
+      <ul role="list">{service.media.gallery.map(image => <li key={image.id}>
+        <Image src={serviceImagePath(service.id, image.id)} alt={image.alt} width={640} height={480} unoptimized />
+      </li>)}</ul>
+    </section>}
     <ServicePlans feed={plans} directPrice={service.price}
       title={featured ? tourism.plansTitle : undefined} label={featured ? tourism.offerLabel : undefined}
       intro={featured ? tourismOfferIntro(plans.plans) : undefined} />

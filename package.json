@@ -26,10 +26,13 @@
     "test:firestore": "npx --yes firebase-tools@15.37.0 emulators:exec --only firestore --project demo-tucs-local \"node --test qa/firebase/rules.test.mjs\""
   },
   "overrides": {
-    "@firebase/firestore": { "@grpc/grpc-js": "1.13.7" }
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.13.7"
+    }
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.0.0",
+    "aws4fetch": "^1.0.20",
     "client-only": "^0.0.1",
     "firebase": "^12.19.0",
     "firebase-admin": "^14.5.1",
@@ -41,6 +44,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -85,6 +85,20 @@
   color: var(--headline-ink);
 }
 .service-hero-mark svg { width: 56%; height: auto; margin: 0; }
+.service-hero-cover {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--tucs-border);
+  border-radius: 1rem;
+  background: var(--tucs-bg);
+}
+.service-hero-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.service-gallery { margin-top: clamp(2rem, 5vw, 4rem); }
+.service-gallery h2 { font-size: clamp(1.35rem, 3vw, 2.1rem); font-weight: 750; letter-spacing: -.035em; }
+.service-gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin-top: .75rem; }
+.service-gallery li { min-width: 0; aspect-ratio: 4 / 3; border: 1px solid var(--tucs-border); border-radius: .85rem; overflow: hidden; background: var(--tucs-surface); }
+.service-gallery img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .service-plan-intro { max-width: 65ch; margin: .55rem 0 1.25rem; color: var(--tucs-muted); }
 .service-related { margin-top: clamp(2.25rem, 6vw, 5rem); padding-top: 1.1rem; border-top: 1px solid var(--tucs-border); }
 .service-related > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; }

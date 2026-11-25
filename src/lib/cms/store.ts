@@ -33,7 +33,7 @@ type Change<T> = { slug: string; action: "save"; version: string | null; fields:
 // Sólo para catálogos server-only. La API fija el destino, la colección y el UID verificado.
 export async function mutatePublication<T extends Editable>(db: Firestore, uid: string, collection: "projects" | "services" | "plans",
   change: Change<T>, content: ZodType<T>, projection: ZodType<T & { status: "draft" | "published" | "archived" }>,
-  checkPublish?: (tx: Transaction, fields: T) => Promise<void>) {
+  checkPublish?: (tx: Transaction, fields: T) => Promise<void>, checkSave?: (tx: Transaction, fields: T) => Promise<void>) {
   const ref = db.collection(collection).doc(change.slug);
   const draftRef = editorialDraft(ref);
   const now = () => FieldValue.serverTimestamp();
@@ -52,6 +52,7 @@ export async function mutatePublication<T extends Editable>(db: Firestore, uid: 
       throw new EditorialError(409, "La ficha previa requiere revisión antes de migrarse.");
     }
     if (change.action === "save") {
+      await checkSave?.(tx, change.fields);
       if (!current.exists) {
         tx.create(ref, { status: "draft", sortOrder: change.fields.sortOrder, createdAt: now(), updatedAt: now() });
       } else if (shell && status === "draft") {

@@ -6,7 +6,7 @@ const outage = process.env.TUCS_PROJECTS_OUTAGE === "1";
 
 export default defineConfig({
   testDir: ".",
-  testMatch: ["dashboard-browser.spec.ts", "projects-browser.spec.ts", "services-browser.spec.ts", "plans-browser.spec.ts", "tourism-browser.spec.ts"],
+  testMatch: ["dashboard-browser.spec.ts", "projects-browser.spec.ts", "services-browser.spec.ts", "plans-browser.spec.ts", "tourism-browser.spec.ts", "service-media-browser.spec.ts"],
   grep: outage ? /sin Firestore/ : undefined,
   grepInvert: outage ? undefined : /sin Firestore/,
   outputDir: "../../.cache/projects-e2e-results",
@@ -14,7 +14,7 @@ export default defineConfig({
   workers: 1,
   timeout: 150_000,
   expect: { timeout: 12_000 },
-  webServer: {
+  webServer: [{
     command: "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3277",
     cwd: "../..",
     url: `${baseURL}/admin/login`,
@@ -32,6 +32,12 @@ export default defineConfig({
       FIREBASE_CLIENT_EMAIL: "",
       FIREBASE_PRIVATE_KEY: "",
       RESEND_API_KEY: "",
+      TUCS_QA_SERVICE_MEDIA: "1",
     },
-  },
+  }, {
+    command: "node qa/firebase/r2-fixture.mjs",
+    cwd: "../..",
+    url: "http://127.0.0.1:3281/ready",
+    reuseExistingServer: false,
+  }],
 });

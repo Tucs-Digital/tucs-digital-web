@@ -2,6 +2,7 @@ import { z } from "zod";
 import { slugPattern } from "./catalogs.ts";
 import { projectCovers } from "../content/project-covers.ts";
 import { serviceDefaults, type BriefArea } from "../content/service-defaults.ts";
+import { serviceMedia } from "../content/service-media.ts";
 
 const text = (max: number) => z.string().trim().min(1, "Completá este campo.").max(max, `Máximo ${max} caracteres.`);
 const integer = z.number({ error: "Ingresá un número." }).int("Usá un número entero.").nonnegative("El valor mínimo es cero.");
@@ -32,6 +33,7 @@ const serviceBase = {
   audience: text(500).optional(), scope: text(1600).optional(), exclusions: bullets.optional(),
   faq: z.array(z.strictObject({ question: text(150), answer: text(750) })).max(6).optional(),
   briefArea: z.union([z.enum(serviceDefaults.map(x => x.id) as [BriefArea, ...BriefArea[]]), z.null()]).optional(),
+  media: serviceMedia.optional(),
 };
 function serviceIconsToKeys() { return Object.keys(serviceIcons) as (keyof typeof serviceIcons)[]; }
 const quote = { priceMode: z.literal("quote"), amountMinor: z.null(), currency: z.null() };

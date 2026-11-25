@@ -5,16 +5,20 @@ import { useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { serviceChange, serviceIcons, type ServiceContent } from "@/lib/cms/schema";
 import { serviceDefaults } from "@/lib/content/service-defaults";
+import type { ServiceMedia } from "@/lib/content/service-media";
 import { EditorFrame, EditorSection, EditorSlug } from "./editor-frame";
 import { PriceFields, usePriceFields } from "./price-fields";
 import { useCatalogEditor, type EditorEntry } from "./use-catalog-editor";
+import { ServiceImageEditor, ServiceImagePreview } from "./service-image-editor";
 
-export function ServiceForm({ entry }: { entry?: EditorEntry<ServiceContent> }) {
+export function ServiceForm({ entry, imagesEnabled }: { entry?: EditorEntry<ServiceContent>; imagesEnabled: boolean }) {
   const service = entry?.fields;
   const editor = useCatalogEditor({ kind: "servicios", entry, schema: serviceChange,
     initialTitle: service?.name, initialSummary: service?.summary });
   const price = usePriceFields(service, "minor");
   const [faq, setFaq] = useState(service?.faq ?? []);
+  const [media, setMedia] = useState<ServiceMedia>(service?.media ?? { gallery: [] });
+  const [uploading, setUploading] = useState(false);
   const changeFaq = (next: typeof faq) => { setFaq(next); editor.markDirty(); };
 
   function save(e: FormEvent<HTMLFormElement>) {
@@ -35,11 +39,13 @@ export function ServiceForm({ entry }: { entry?: EditorEntry<ServiceContent> }) 
       ...(icon ? { icon } : {}), ...(longDescription ? { longDescription } : {}), ...(features.length ? { features } : {}),
       ...(audience ? { audience } : {}), ...(scope ? { scope } : {}), ...(exclusions.length ? { exclusions } : {}),
       ...(faq.length ? { faq } : {}), briefArea: form.get("briefArea") || null,
+      ...(media.cover || media.gallery.length ? { media } : {}),
       ...price.value,
     });
   }
-  return <EditorFrame editor={editor} onSave={save}
+  return <EditorFrame editor={{ ...editor, busy: editor.busy || uploading }} onSave={save}
     archiveNote="El servicio y sus planes dejarán de mostrarse. Si volvés a publicar el servicio, sus planes aún publicados volverán a mostrarse."
+    media={entry && media.cover && imagesEnabled && <ServiceImagePreview slug={entry.slug} image={media.cover} className="cms-preview-image" />}
     previewDetail={<p className="cms-preview-detail">{price.preview}</p>}>
     <EditorSection title="Presentación" hint="Explicá en una frase qué problema resuelve este servicio.">
       <label>Nombre del servicio
@@ -48,6 +54,10 @@ export function ServiceForm({ entry }: { entry?: EditorEntry<ServiceContent> }) 
       <label>Resumen<textarea className="cms-input" name="summary" required maxLength={2000} rows={3}
         value={editor.summary} onChange={event => editor.setSummary(event.target.value)} /></label>
       <EditorSlug editor={editor} />
+    </EditorSection>
+    <EditorSection title="Imágenes del servicio" hint="Una portada y hasta cuatro imágenes de galería, visibles sólo al publicar.">
+      <ServiceImageEditor slug={entry?.slug} enabled={imagesEnabled} media={media} uploading={uploading}
+        onUploading={setUploading} onChange={value => { setMedia(value); editor.markDirty(); }} />
     </EditorSection>
     <EditorSection title="Detalle del servicio" hint="Ampliá sólo lo que ayude a entender la propuesta. Estos campos son opcionales.">
       <label>Descripción ampliada <small>Opcional · para la ficha de servicio</small>

@@ -1,13 +1,13 @@
 import "server-only";
 import { FieldPath, type Firestore } from "firebase-admin/firestore";
-import { projectCovers } from "../content/project-covers";
+import { projectCovers } from "../content/project-covers.ts";
 import type { PublicationStatus } from "../firebase/collections";
-import { catalogs, validSlug, type Catalog } from "./catalogs";
-import { legacyProject } from "./projects";
+import { catalogs, validSlug, type Catalog } from "./catalogs.ts";
+import { legacyProject } from "./projects.ts";
 
 export type StatusCounts = Record<PublicationStatus | "total", number>;
 
-async function countByStatus(db: Firestore, collection: typeof catalogs[Catalog]["collection"]): Promise<StatusCounts> {
+export async function countByStatus(db: Firestore, collection: typeof catalogs[Catalog]["collection"]): Promise<StatusCounts> {
   const count = async (status: PublicationStatus) => (await db.collection(collection).where("status", "==", status).count().get()).data().count;
   const [draft, published, archived] = await Promise.all([count("draft"), count("published"), count("archived")]);
   return { draft, published, archived, total: draft + published + archived };

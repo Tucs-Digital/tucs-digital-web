@@ -5,6 +5,7 @@ import { ServiceForm } from "@/components/admin/catalog-form";
 import { ProjectForm } from "@/components/admin/project-form";
 import { PlanForm } from "@/components/admin/plan-form";
 import { EditorHeading } from "@/components/admin/editor-heading";
+import { serviceImageStorageAvailable } from "@/lib/r2/service-storage";
 
 export default async function EditEntry({ params }: PageProps<"/admin/[catalog]/editar/[slug]">) {
   const { catalog, slug } = await params;
@@ -21,5 +22,5 @@ export default async function EditEntry({ params }: PageProps<"/admin/[catalog]/
   }
   const entry = await readServiceEditor(slug);
   return <section><EditorHeading kind={catalog} editing />
-    <ServiceForm key={`${slug}:${entry.version}`} entry={entry} /></section>;
+    <ServiceForm key={`${slug}:${entry.version}`} entry={entry} imagesEnabled={serviceImageStorageAvailable()} /></section>;
 }

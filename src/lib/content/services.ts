@@ -13,6 +13,7 @@ export type PublishedService = {
   faq?: ServiceContent["faq"];
   briefArea?: NonNullable<ServiceContent["briefArea"]>;
   featured?: boolean;
+  media?: ServiceContent["media"];
   price: string;
 };
 

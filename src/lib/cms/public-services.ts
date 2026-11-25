@@ -11,7 +11,7 @@ import { priceLabel } from "@/lib/content/prices";
 
 export const serviceBaseline: readonly PublishedService[] = serviceDefaults.map(item => ({ ...item, price: "A cotizar", briefArea: item.id }));
 const fields = ["name", "summary", "sortOrder", "priceMode", "amountMinor", "currency", "icon", "featured", "longDescription", "features",
-  "audience", "scope", "exclusions", "faq", "briefArea", "status"];
+  "audience", "scope", "exclusions", "faq", "briefArea", "status", "media"];
 
 function published(row: DocumentSnapshot, featuredOnly = false): PublishedService | null {
   if (!row.exists || row.get("status") !== "published") return null;
@@ -19,6 +19,7 @@ function published(row: DocumentSnapshot, featuredOnly = false): PublishedServic
   if (!data || !validSlug(row.id)) throw new Error("Invalid service projection");
   if (featuredOnly && data.featured === false) return null;
   return { id: row.id, title: data.name, text: data.summary, featured: data.featured,
+    media: data.media,
     icon: data.icon ?? serviceDefaults.find(item => item.id === row.id)?.icon ?? "strategy",
     longDescription: data.longDescription, features: data.features, price: priceLabel(data),
     audience: data.audience, scope: data.scope, exclusions: data.exclusions, faq: data.faq,
