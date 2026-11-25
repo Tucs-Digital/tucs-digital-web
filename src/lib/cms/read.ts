@@ -5,7 +5,9 @@ import { requireAdminPage } from "@/lib/auth/admin-session";
 import { localCmsEnabled } from "@/lib/firebase/local-cms";
 import { getAdminFirestore } from "@/lib/firebase/admin";
 import { editorialEnabled, getEditorialStore } from "./editorial";
-import { catalogs, validSlug, type Catalog } from "./catalogs";
+import { projectCovers } from "@/lib/content/project-covers";
+import { catalogs, isCatalogStatus, validSlug, type Catalog, type CatalogStatus } from "./catalogs";
+import { projectContent } from "./schema";
 import { editorialDraft, editorialVersion } from "./store";
 import { draftContent, legacyProject } from "./projects";
 import { currentService, serviceDraftContent } from "./services";
@@ -90,33 +92,47 @@ export async function planServiceOptions() {
   });
 }
 
-export async function listCatalog(kind: Catalog, cursor?: string) {
+export async function listCatalog(kind: Catalog, { cursor, status }: { cursor?: string; status?: CatalogStatus } = {}) {
   await requireAdminPage();
   const editable = editorialEnabled();
   if (kind === "planes" && !editable) notFound();
   const db = await adminReadStore();
   const meta = catalogs[kind];
   let query = db.collection(meta.collection).orderBy("sortOrder").orderBy(FieldPath.documentId());
+  if (status) query = query.where("status", "==", status);
   if (cursor !== undefined) {
     const [pos, id, extra] = cursor.split(":");
     if (!/^\d+$/.test(pos) || !Number.isSafeInteger(Number(pos)) || !validSlug(id) || extra !== undefined) notFound();
     query = query.startAfter(Number(pos), id);
   }
-  const docs = (await query.select(meta.titleKey, "status", "sortOrder", ...(kind === "planes" ? ["serviceSlug"] : [])).limit(21).get()).docs;
+  const extras = kind === "planes" ? ["serviceSlug"] : kind === "proyectos" ? ["cover"] : [];
+  const docs = (await query.select(meta.titleKey, "status", "sortOrder", ...extras).limit(21).get()).docs;
   const page = docs.slice(0, 20);
   const drafts = editable && page.length > 0
     ? await db.getAll(...page.map(d => editorialDraft(d.ref))) : [];
   const items = page.map((d, index) => {
-    const status = String(d.get("status"));
+    const current = d.get("status");
+    const status = isCatalogStatus(current) ? current : null;
     const draft = drafts[index];
     const serviceSlug = kind === "planes" ? draft?.get("serviceSlug") ?? d.get("serviceSlug") : undefined;
+    const cover = kind === "proyectos" ? projectContent.shape.cover.safeParse(
+      draft?.exists ? draft.get("cover") : d.get("cover"),
+    ) : null;
+    const coverSrc = cover?.success && cover.data ? projectCovers[cover.data.id].src : undefined;
+    const publishedTitle = d.get(meta.titleKey);
+    const draftTitle = draft?.get(meta.titleKey);
+    const title = status === "published" ? publishedTitle : draftTitle ?? publishedTitle;
     return {
       id: d.id,
-      title: String((status === "published" ? d.get(meta.titleKey) : draft?.get(meta.titleKey) ?? d.get(meta.titleKey)) ?? d.id),
+      title: typeof title === "string" && title.trim() ? title : d.id,
       status, order: Number(d.get("sortOrder")), pending: status === "published" && !!draft?.exists,
       serviceSlug: validSlug(serviceSlug) ? serviceSlug : undefined,
+      draftTitle: status === "published" && typeof draftTitle === "string" && draftTitle !== publishedTitle ? draftTitle : undefined,
+      coverSrc,
     };
   });
   const last = items.at(-1);
   return { items, next: last && docs.length > 20 ? `${last.order}:${last.id}` : null };
 }
+
+export type CatalogListing = Awaited<ReturnType<typeof listCatalog>>;

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { Firestore } from "firebase-admin/firestore";
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
@@ -58,8 +59,10 @@ test("CMS: guardar, publicar, reordenar, republicar y archivar por navegador", a
   async function create(title: string, slug: string, order: number, featured: boolean) {
     await page.getByRole("link", { name: "Nuevo proyecto" }).click();
     await fill(title, order, featured);
+    await expect(page.getByRole("region", { name: "Vista previa interna" })).toContainText(title);
     await send("Guardar borrador");
     await expect(page).toHaveURL(`/admin/proyectos/editar/${slug}`);
+    await expect(page.getByRole("status").filter({ hasText: "Borrador guardado." })).toBeVisible();
     await expect(page.getByRole("button", { name: "Publicar", exact: true })).toBeEnabled();
   }
   const edit = (slug: string) => page.goto(full(`/admin/proyectos/editar/${slug}`));
@@ -99,6 +102,13 @@ test("CMS: guardar, publicar, reordenar, republicar y archivar por navegador", a
     await page.getByLabel("Categoría").fill("Demo / Editorial");
     await page.getByLabel("Portada", { exact: false }).selectOption("norte");
     await page.getByLabel("Texto alternativo de la portada").fill("Ilustración de fachada en tonos arena.");
+    await expect(page.getByRole("img", { name: "Ilustración de fachada en tonos arena." })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Archivar", exact: true })).toBeDisabled();
+    await Promise.all([
+      page.waitForEvent("dialog").then(async dialog => { expect(dialog.type()).toBe("confirm"); await dialog.dismiss(); }),
+      page.getByRole("link", { name: "Volver al catálogo" }).click(),
+    ]);
+    await expect(page.getByLabel("Título del proyecto")).toHaveValue(revised);
     await send("Guardar borrador");
     await expect(page.getByRole("button", { name: "Republicar" })).toBeEnabled();
     await expect(page.getByText("Cambios sin publicar")).toBeVisible();
@@ -127,6 +137,20 @@ test("CMS: guardar, publicar, reordenar, republicar y archivar por navegador", a
 
     await page.getByRole("link", { name: "Volver al catálogo" }).click();
     await expect(page.getByRole("link", { name: `Editar ${revised}` })).toBeVisible();
+    const filter = page.getByRole("navigation", { name: "Filtrar por estado" });
+    await filter.getByRole("link", { name: "Publicados" }).click();
+    await expect(page).toHaveURL("/admin/proyectos?estado=published");
+    const search = page.getByRole("searchbox", { name: "Buscar en esta página" });
+    await search.fill("tállér");
+    await expect(page.getByRole("list", { name: "Proyectos" }).getByRole("listitem")).toHaveCount(1);
+    await expect(page.getByRole("link", { name: `Editar ${revised}` })).toBeVisible();
+    await search.fill("sin-coincidencias-qa");
+    await expect(page.getByRole("heading", { name: "No encontramos coincidencias" })).toBeVisible();
+    await page.getByRole("search").getByRole("button", { name: "Limpiar búsqueda" }).click();
+    await expect(search).toHaveValue("");
+    await expect(search).toBeFocused();
+    expect((await new AxeBuilder({ page }).include(".cms-catalog")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
     await capture(page, "proyectos_panel_catalogo.png");
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     try {
@@ -147,6 +171,36 @@ test("CMS: guardar, publicar, reordenar, republicar y archivar por navegador", a
     await show("/#proyectos", []);
     await show("/proyectos", []);
     await expect(visitor.getByText("Todavía no hay proyectos publicados.", { exact: false })).toBeVisible();
+
+    // Paginación real sin dejar fichas de prueba en el resto de la suite.
+    const paging = new Firestore({ projectId, host, ssl: false });
+    const sample = randomUUID().slice(0, 8);
+    const rows = Array.from({ length: 21 }, (_, index) => paging.doc(`projects/qa-paginacion-${sample}-${index}`));
+    let inserted = false;
+    try {
+      const batch = paging.batch();
+      rows.forEach((ref, index) => batch.create(ref, { title: `QA · Página ${index + 1}`, status: "published", sortOrder: index }));
+      await batch.commit();
+      inserted = true;
+      await page.goto("/admin/proyectos?estado=published");
+      const list = page.getByRole("list", { name: "Proyectos" });
+      await expect(list.getByRole("listitem")).toHaveCount(20);
+      await page.getByRole("link", { name: "Siguiente página" }).click();
+      await expect(page).toHaveURL(url => url.searchParams.get("estado") === "published" && url.searchParams.has("despues"));
+      await expect(list.getByRole("listitem")).toHaveCount(1);
+      await expect(list.getByRole("link", { name: "Editar QA · Página 21" })).toBeVisible();
+      await page.getByRole("link", { name: "Primera página" }).click();
+      await expect(page).toHaveURL("/admin/proyectos?estado=published");
+      await expect(list.getByRole("listitem")).toHaveCount(20);
+    } finally {
+      try {
+        if (inserted) {
+          const batch = paging.batch();
+          rows.forEach(ref => batch.delete(ref));
+          await batch.commit();
+        }
+      } finally { await paging.terminate(); }
+    }
   } finally { await publicContext.close(); }
 });
 

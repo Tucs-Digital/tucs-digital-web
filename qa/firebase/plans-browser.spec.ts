@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { Firestore, Timestamp } from "firebase-admin/firestore";
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
@@ -49,6 +50,11 @@ test("Planes: catálogo mixto, precios vinculados y consulta al brief sin cambia
     await page.getByLabel("Modalidad de precio").selectOption(mode);
     await page.getByLabel("Importe", { exact: false }).fill(amount);
     await page.getByLabel("Moneda (ISO)").fill(currency);
+    await page.getByLabel("Modalidad de precio").selectOption("quote");
+    await expect(page.getByLabel("Importe", { exact: false })).toHaveCount(0);
+    await page.getByLabel("Modalidad de precio").selectOption(mode);
+    await expect(page.getByLabel("Importe", { exact: false })).toHaveValue(amount);
+    await expect(page.getByRole("region", { name: "Vista previa interna" })).toContainText(currency);
     await page.getByLabel("Orden de presentación").fill(order);
     await page.getByLabel("Mostrar también en la home").setChecked(featured);
     await clickAndWait("Guardar borrador");
@@ -110,6 +116,25 @@ test("Planes: catálogo mixto, precios vinculados y consulta al brief sin cambia
       await page.screenshot({ path: resolve(evidence, "planes_editor_publicado.png"), fullPage: true });
       await visitor.screenshot({ path: resolve(evidence, "planes_por_servicio.png"), fullPage: true });
     }
+    const phone = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true,
+      hasTouch: true, storageState: await page.context().storageState() });
+    try {
+      const mobile = await phone.newPage();
+      await mobile.goto(`/admin/planes/editar/${second}`);
+      await expect(mobile.getByRole("heading", { name: "Editar plan" })).toBeVisible();
+      expect(await mobile.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+      await mobile.getByRole("link", { name: "Ver vista previa" }).click();
+      await expect(mobile).toHaveURL(/#cms-editor-preview$/);
+      await expect(mobile.getByRole("region", { name: "Vista previa interna" })).toContainText("USD");
+      await mobile.getByRole("link", { name: "Volver a los campos" }).click();
+      await expect(mobile).toHaveURL(/#cms-editor-fields$/);
+      expect((await new AxeBuilder({ page: mobile }).include(".cms-editor-workbench")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
+      if (evidence) {
+        await mobile.evaluate(() => window.scrollTo(0, 0));
+        await mobile.screenshot({ path: resolve(evidence, "planes_editor_movil.png"), fullPage: true, caret: "initial" });
+      }
+    } finally { await phone.close(); }
     await fresh("/#planes");
     await expect(homeCards().locator("h3")).toHaveText(["QA · Plan Esencial"]);
     await edit(first);
@@ -120,7 +145,7 @@ test("Planes: catálogo mixto, precios vinculados y consulta al brief sin cambia
     await fresh(detail);
     await expect(detailCards().last()).toContainText("Desde ARS 12.500,50");
     await clickAndWait("Republicar");
-    await expect(page.getByText(revised, { exact: true })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "Versión pública:" })).toContainText(revised);
     await fresh(detail);
     await expect(detailCards().last()).toContainText(revised);
     await expect(detailCards().last()).toContainText("A cotizar");

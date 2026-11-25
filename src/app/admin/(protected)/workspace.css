@@ -106,7 +106,7 @@
   position: relative;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: .55rem;
+  gap: .4rem;
   margin-top: auto;
   padding: .45rem .35rem .45rem .62rem;
   border: 1px solid var(--tucs-border);
@@ -125,7 +125,7 @@
   color: white;
 }
 .cms-account strong, .cms-account small { display: block; overflow-wrap: anywhere; }
-.cms-account strong { font-size: .78rem; font-weight: 800; }
+.cms-account strong { font-size: .74rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cms-account small { color: var(--tucs-muted); font-size: .68rem; }
 .cms-logout .cms-icon-button { background: transparent; border-color: transparent; box-shadow: none; }
 .cms-logout .cms-icon-button:hover { background: var(--cms-soft); }

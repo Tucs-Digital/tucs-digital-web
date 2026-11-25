@@ -7,6 +7,7 @@ import { CatalogNav } from "@/components/admin/catalog-nav";
 import { editorialMode } from "@/lib/cms/editorial";
 import { Workspace } from "@/components/admin/workspace";
 import "./workspace.css";
+import "./catalog.css";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

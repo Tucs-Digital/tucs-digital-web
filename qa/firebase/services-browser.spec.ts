@@ -63,6 +63,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await page.getByLabel("Modalidad de precio").selectOption("from");
     await page.getByLabel("Importe en unidades menores").fill("125000");
     await page.getByLabel("Moneda (ISO)").fill("ARS");
+    await expect(page.getByRole("region", { name: "Vista previa interna" })).toContainText(/Desde ARS\s+1\.250,00/);
     await send("Guardar borrador");
     await expect(page).toHaveURL(`/admin/servicios/editar/${slug}`);
     expect((await refresh(detail))?.status()).toBe(404);
@@ -95,7 +96,10 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await page.getByLabel("Mostrar también en la home").uncheck();
     await send("Guardar borrador");
     await expect(page.getByRole("status").filter({ hasText: "Versión pública:" })).toContainText("Cambios sin publicar");
-    if (evidence) await page.screenshot({ path: resolve(evidence, "servicios_borrador_privado.png") });
+    if (evidence) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: resolve(evidence, "servicios_borrador_privado.png") });
+    }
     await refresh("/#servicios");
     await expect(homepageCard().getByRole("heading")).toHaveText(name);
     await send("Republicar");
@@ -105,11 +109,19 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await refresh("/servicios");
     await expect(catalogCard().getByRole("heading")).toHaveText(revised);
     await page.getByRole("button", { name: "Archivar", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "¿Archivar servicio?" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await page.getByRole("button", { name: "Archivar", exact: true }).click();
     await send("Confirmar archivo");
     await expect(page.getByRole("status").filter({ hasText: "Estado:" })).toContainText("Archivado");
     expect((await refresh(detail))?.status()).toBe(404);
     await refresh("/servicios");
     await expect(catalogCard()).toHaveCount(0);
+    await page.getByRole("link", { name: "Volver al catálogo" }).click();
+    await page.getByRole("link", { name: "Archivados", exact: true }).click();
+    await expect(page).toHaveURL("/admin/servicios?estado=archived");
+    await expect(page.getByRole("link", { name: `Editar ${revised}` })).toBeVisible();
 
     await refresh("/#brief");
     await expect(visitor.getByRole("radio", { name: "Ecommerce" })).not.toBeChecked();
