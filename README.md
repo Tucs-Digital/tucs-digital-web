@@ -34,7 +34,7 @@ npm run test:e2e
 - `src/app/(public)`: rutas `/`, `/servicios`, `/proyectos`, `/nosotros`, `/contacto` y layout público compartido.
 - `src/components/website`: marca, navegación, selector de tema, footer, hero, enlaces y plantilla de página.
 - `src/components/website/home/`: presentación por tipo de sección, tarjetas, preguntas y brief descargable. `src/lib/content/home.ts` contiene el documento editorial tipado: orden, visibilidad y contenido.
-- `src/components/animations/`: carga diferida de GSAP, SplitText y ScrollTrigger, escenas acotadas por sección y sincronización de Lenis con el ticker de GSAP. El HTML inicial se puede leer sin animaciones. `prefers-reduced-motion` conserva el layout editorial; pantallas táctiles o compactas usan scroll nativo sin pins. El portfolio sólo fija su galería si hay al menos dos fichas y desborde medible.
+- `src/components/animations/`: carga diferida de GSAP, SplitText y ScrollTrigger y sincronización de Lenis. Las escenas de la home se montan con ambas preferencias de movimiento del sistema; pantallas táctiles o compactas conservan sus variantes animadas con scroll nativo. El HTML inicial se puede leer sin JavaScript. Ver [política y QA de movimiento](docs/GSAP-PLAYBOOK.md#política-de-movimiento-de-la-home).
 - `src/config/site.ts`: identidad y navegación común. `src/app/globals.css` reutiliza los tokens originales de `styles/theme.css`.
 - `public/assets`: logos PNG, órbitas y `brand/laptop-editorial.webp`, un recorte 2D del equipo de `references/visual-reference.png`, con máscara alfa. Los mockups no se sirven como páginas ni fondos. Manrope se sirve localmente.
 - `tests/`: navegación, teclado, tema, responsive, lectura sin JavaScript, generación del brief y auditorías automáticas con axe.

@@ -1,0 +1,107 @@
+[
+  {
+    "width": 320,
+    "height": 700,
+    "preference": "no-preference",
+    "pin": 0,
+    "sample": [
+      24,
+      7,
+      0,
+      24
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "preference": "reduce",
+    "pin": 0,
+    "sample": [
+      24,
+      5,
+      0,
+      24
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "preference": "no-preference",
+    "pin": 0,
+    "sample": [
+      24,
+      5,
+      0,
+      24
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "preference": "no-preference",
+    "pin": 0,
+    "sample": [
+      24,
+      6,
+      0,
+      24
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "preference": "no-preference",
+    "pin": 0,
+    "sample": [
+      24,
+      13,
+      0,
+      24
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "preference": "no-preference",
+    "pin": 1152,
+    "sample": [
+      "/servicios/web",
+      "/servicios/ecommerce",
+      "/servicios/sistemas",
+      "/servicios/automatizacion",
+      "/servicios/consultoria",
+      "/servicios/ecommerce",
+      "/servicios/web"
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "preference": "reduce",
+    "pin": 1260,
+    "sample": [
+      "/servicios/web",
+      "/servicios/ecommerce",
+      "/servicios/sistemas",
+      "/servicios/automatizacion",
+      "/servicios/consultoria",
+      "/servicios/ecommerce",
+      "/servicios/web"
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "preference": "no-preference",
+    "pin": 1260,
+    "sample": [
+      "/servicios/web",
+      "/servicios/ecommerce",
+      "/servicios/sistemas",
+      "/servicios/automatizacion",
+      "/servicios/consultoria",
+      "/servicios/ecommerce",
+      "/servicios/web"
+    ]
+  }
+]

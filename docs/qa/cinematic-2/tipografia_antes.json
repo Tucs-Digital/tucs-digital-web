@@ -1,0 +1,256 @@
+{
+  "390": {
+    "width": 390,
+    "cls": 0,
+    "headings": [
+      {
+        "id": "inicio",
+        "text": "Desarrollo web que impulsa negocios.",
+        "font": "42.4px",
+        "weight": "750",
+        "line": "41.976px",
+        "tracking": "-2.756px",
+        "width": 350,
+        "margin": "13.6px",
+        "align": "start"
+      },
+      {
+        "id": "estudio",
+        "text": "Soluciones digitales de punta a punta.",
+        "font": "34.4px",
+        "weight": "720",
+        "line": "36.464px",
+        "tracking": "-1.892px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "servicios",
+        "text": "¿Qué podemos desarrollar?",
+        "font": "34.4px",
+        "weight": "720",
+        "line": "36.464px",
+        "tracking": "-1.892px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "planes",
+        "text": "Elegí un punto de partida.",
+        "font": "34.4px",
+        "weight": "720",
+        "line": "36.464px",
+        "tracking": "-1.892px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "proyectos",
+        "text": "Archivo de proyectos.",
+        "font": "34.4px",
+        "weight": "720",
+        "line": "36.464px",
+        "tracking": "-1.892px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "tecnologias",
+        "text": "Las herramientas del sitio.",
+        "font": "34.4px",
+        "weight": "720",
+        "line": "36.464px",
+        "tracking": "-1.892px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "proceso",
+        "text": "De la idea al lanzamiento.",
+        "font": "34.4px",
+        "weight": "720",
+        "line": "36.464px",
+        "tracking": "-1.892px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "enfoque",
+        "text": "Lo que guía cada decisión.",
+        "font": "34.4px",
+        "weight": "720",
+        "line": "36.464px",
+        "tracking": "-1.892px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "preguntas",
+        "text": "Antes de empezar.",
+        "font": "48px",
+        "weight": "720",
+        "line": "49.92px",
+        "tracking": "-3.6px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "contacto",
+        "text": "Contanos tu proyecto.",
+        "font": "48px",
+        "weight": "720",
+        "line": "45.12px",
+        "tracking": "-3.792px",
+        "width": 350,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "footer",
+        "text": "Agencia de desarrollo web",
+        "font": "12.8px",
+        "weight": "500",
+        "line": "20.48px",
+        "tracking": "normal",
+        "width": 0,
+        "margin": "0px",
+        "align": "start"
+      }
+    ]
+  },
+  "1424": {
+    "width": 1424,
+    "cls": 0.0002989194146231302,
+    "headings": [
+      {
+        "id": "inicio",
+        "text": "Desarrollo web que impulsa negocios.",
+        "font": "67.64px",
+        "weight": "750",
+        "line": "66.9636px",
+        "tracking": "-4.3966px",
+        "width": 604,
+        "margin": "18.4px",
+        "align": "start"
+      },
+      {
+        "id": "estudio",
+        "text": "Soluciones digitales de punta a punta.",
+        "font": "46.992px",
+        "weight": "720",
+        "line": "49.8115px",
+        "tracking": "-2.58456px",
+        "width": 598,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "servicios",
+        "text": "¿Qué podemos desarrollar?",
+        "font": "46.992px",
+        "weight": "720",
+        "line": "49.8115px",
+        "tracking": "-2.58456px",
+        "width": 373,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "planes",
+        "text": "Elegí un punto de partida.",
+        "font": "46.992px",
+        "weight": "720",
+        "line": "49.8115px",
+        "tracking": "-2.58456px",
+        "width": 740,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "proyectos",
+        "text": "Archivo de proyectos.",
+        "font": "46.992px",
+        "weight": "720",
+        "line": "49.8115px",
+        "tracking": "-2.58456px",
+        "width": 526,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "tecnologias",
+        "text": "Las herramientas del sitio.",
+        "font": "71.2px",
+        "weight": "720",
+        "line": "69.776px",
+        "tracking": "-4.628px",
+        "width": 411,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "proceso",
+        "text": "De la idea al lanzamiento.",
+        "font": "66.928px",
+        "weight": "720",
+        "line": "66.2587px",
+        "tracking": "-4.01568px",
+        "width": 365,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "enfoque",
+        "text": "Lo que guía cada decisión.",
+        "font": "71.2px",
+        "weight": "720",
+        "line": "71.2px",
+        "tracking": "-3.916px",
+        "width": 1282,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "preguntas",
+        "text": "Antes de empezar.",
+        "font": "91.136px",
+        "weight": "720",
+        "line": "94.7814px",
+        "tracking": "-6.8352px",
+        "width": 526,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "contacto",
+        "text": "Contanos tu proyecto.",
+        "font": "96.12px",
+        "weight": "720",
+        "line": "90.3528px",
+        "tracking": "-7.59348px",
+        "width": 520,
+        "margin": "14.4px",
+        "align": "start"
+      },
+      {
+        "id": "footer",
+        "text": "Agencia de desarrollo web",
+        "font": "12.8px",
+        "weight": "500",
+        "line": "20.48px",
+        "tracking": "normal",
+        "width": 157,
+        "margin": "0px",
+        "align": "start"
+      }
+    ]
+  }
+}

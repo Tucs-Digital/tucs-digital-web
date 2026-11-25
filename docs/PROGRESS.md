@@ -1,5 +1,214 @@
 # Seguimiento de implementación
 
+## 2026-11-25 — Entrega a GitHub
+
+- Publicación del trabajo autorizada en la rama `motion/proceso-revision-visual`, sin integrar en `main` ni desplegar. El commit `9713475` reúne la aplicación, la configuración de ejemplo y las pruebas; la documentación y sus evidencias de QA se versionan por separado.
+- `.env.local`, credenciales, registros, compilaciones y resultados de ejecución quedan fuera de Git. Se conservan como evidencia las capturas y grabaciones de `docs/qa/`, incluida la auditoría manual.
+
+## 2026-11-25 — Escenas 05–07: fijación nativa y abanico móvil
+
+- [Auditoría manual y corrección](qa/cinematic-3/scroll-nativo-05-07.md). Checkpoint de 391 archivos verificados, historial y parches, sin `.env.local`. El video del usuario se mantuvo intacto.
+- Tecnologías, Proceso y Diferenciadores usan un escenario sticky nativo en compacto; GSAP anima sus capas internas, sin posicionar el escenario. En la 07, el abanico sustituye a la pila visible en el video: centro adelantado, alas inclinadas y tres poses de lectura de texto completo. Se conservan escritorio, orden, anclas y relevos.
+- Chromium, Firefox y WebKit: recorrido reversible en viewport compacto; Chromium adicionalmente con gestos táctiles emulados. Validación física pendiente. Sin CMS, Contacto ni despliegue.
+- QA: lint, typecheck, build y `git diff --check` correctos; **65/65 E2E**, **3/3** repeticiones de giro/lectura de 07 y **4 pasadas / 2 omitidas por CDP** en la prueba dirigida con tres motores. La vista local del puerto 3000 también mostró los tres escenarios nativos y el abanico.
+
+## 2026-11-25 — Corrección del scroll táctil sin rediseño
+
+- Checkpoint autorizado de 385 archivos verificados, historial y parches, sin `.env.local`; misma rama y sin commits ni despliegue.
+- Se centralizó el recálculo con `100svh`, se conserva el avance activo y se sincroniza el medidor de Proceso. Las cinco fijaciones móviles exigen un 18 % menos de recorrido en las dos alturas medidas, sin cambiar las poses ni el recorrido de escritorio.
+- QA: `npm run lint`, `npm run typecheck`, `npm run build`, `git diff --check` y `npm run test:e2e -- --workers=1`: **63/63**. Las pruebas focalizadas de altura, orientación y restauración pasaron dos veces (**10/10**).
+- [Diagnóstico comparado y dos videos](qa/cinematic-3/scroll-movil-verificacion.md): recorrido completo y reversa a 390 × 844 y 320 × 700, repetición del cambio de altura, rotación, Atrás y paridad de preferencias. Validación en Chromium/Chrome con touch emulado; pendiente Android y iOS físicos. No se tocó el CMS, Firebase real ni el envío de Contacto.
+
+## 2026-11-24 — Auditoría de navegación móvil, sin cambios de diseño
+
+- [Video y diagnóstico de la home](qa/cinematic-3/auditoria-scroll-movil.md). Scroll nativo hasta el footer y reversa con altura fija. Se reprodujo salto de capítulo y desfase del medidor al cambiar la altura visible, además de una permanencia prolongada en escenas fijas. No se implementaron correcciones ni se desplegó.
+
+## 2026-11-24 — Paridad móvil · Diferenciadores
+
+- Proceso de desarrollo aprobado. Checkpoint de 374 archivos verificados, historial y parches, sin `.env.local`.
+- Diferenciadores comparte el abanico 3D, la luz y los tres trazos de salida con escritorio. En teléfono los planos se escalonan para conservar el texto; el scroll táctil sigue siendo nativo. Los ramales llegan desde Proceso y la escena libera FAQ sin tocar su acordeón.
+- QA: lint, typecheck, build, **60/60 E2E** y **6/6** repeticiones de Diferenciadores. Validación de unión de los ramales, reversa, FAQ por teclado, reflow y contraste claro/oscuro.
+- [Alcance y verificación](qa/cinematic-3/diferenciadores-paridad.md). Es la última escena del lote solicitado. Planes, CMS, Contacto y despliegue quedan fuera.
+
+## 2026-11-24 — Paridad móvil · Proceso de desarrollo
+
+- Tecnologías aprobado. Checkpoint de 367 archivos verificados, historial y parches, sin `.env.local`.
+- Proceso comparte con escritorio cuatro capítulos, cámara, compuertas, ruta, medidor y los tres ramales de salida. Encuadre vertical con scroll táctil nativo; en alturas bajas conserva la cámara sin fijar. El trazo de Tecnologías llega al nodo real de entrada.
+- QA: lint, typecheck, build y **57/57 E2E** en la repetición completa. Rotación, reversa, Atrás, legibilidad, contraste claro/oscuro y traza comparativa; gestos táctiles emulados.
+- [Alcance y verificación](qa/cinematic-3/proceso-paridad.md). Diferenciadores queda para su propia entrega. Sin CMS, Firebase real ni despliegue.
+
+## 2026-11-24 — Paridad móvil · Tecnologías
+
+- Paridad móvil de Servicios aprobada. Checkpoint de 360 archivos verificados, sin `.env.local`, con historial y parches.
+- Tecnologías comparte con escritorio la órbita, los cinco acercamientos, el contador y la señal SVG. Fijación por geometría y scroll nativo; en alturas bajas se conserva la órbita en flujo. No se modificaron Proceso, Diferenciadores, CMS ni despliegue.
+- QA: lint, typecheck, build, **54/54 E2E** y **6/6** repeticiones de Tecnologías. Pruebas de encuadre, reversa táctil, paridad de poses, contraste y alineación de la señal con el carril de Proceso.
+- [Alcance y revisión](qa/cinematic-3/tecnologias-paridad.md). Proceso de desarrollo queda como siguiente fase.
+
+## 2026-11-24 — Paridad móvil · Servicios
+
+- Primera fase del lote Servicios → Tecnologías → Proceso → Diferenciadores. Checkpoint autorizado de 353 archivos, historial y parches, sin `.env.local`.
+- Pila 3D de escritorio compartida con móvil. Geometría vertical, scroll táctil nativo, indicador y CTA sincronizados en ambos sentidos, retorno desde ficha y alternativa en flujo para pantallas bajas. No se modificaron CMS, Planes, las otras escenas ni el despliegue.
+- QA: lint, typecheck, build, **51/51 E2E**, **6/6** repeticiones de Servicios y **3/3** con emuladores aislados. Touch emulado con reversa, teclado, ancla, vista sin JS y contraste claro/oscuro.
+- [Alcance y verificación](qa/cinematic-3/servicios-paridad.md). Tecnologías queda para la próxima revisión.
+
+## 2026-11-24 — D2 · Paridad de la Escalera
+
+- El recuadro de D2 fue rechazado. Nueva dirección: mismo diseño, estructura y secuencia de escritorio también en móvil, con revisión móvil primero. Checkpoint autorizado de 350 archivos, historial y parches, sin `.env.local`.
+- La Escalera comparte cubierta, cinco paños y timeline con el recorrido desktop. Con altura suficiente se sostiene por `transform` en touch sin interceptar el scroll; en pantallas bajas mantiene la secuencia en flujo. Hero, CTA, escultura de Vacío TUCS y recorrido desktop preservados.
+- QA: lint, typecheck, build, **48/48 E2E** y **6/6** repeticiones de Escalera. Chrome: touch emulado, reversa y Atrás, cambios de tamaño, paridad de preferencias, claro/oscuro y traza sin saltos en la muestra móvil.
+- [Alcance y evidencias](qa/cinematic-3/escalera-paridad.md). No se inició la revisión de Servicios ni se desplegó.
+
+## 2026-11-24 — Cinematic Experience 3.0: D2 · Escalera móvil
+
+- D1 y ajustes de CTA aprobados. Checkpoint de 339 archivos verificados en `Temp/opencode/tucs-escalera-d2-20261124-153653`, con historial y parches, sin `.env.local`.
+- Ventana compacta de cinco paños en flujo, con entrada en profundidad, exposición conjunta, salida ascendente y reversa. Hero, Vacío TUCS y Escalera desktop preservados. Sin Firebase real, despliegue ni cambios al formulario.
+- [Alcance y verificación](qa/cinematic-3/escalera-d2.md). Servicios y Planes móviles quedan para su propia entrega.
+- QA: lint, typecheck, build, **48/48 E2E** y **6/6** repeticiones de D2. Chrome: 11 tamaños más paisaje, teclado/anclas, paridad de preferencias, reflow y touch emulado.
+
+## 2026-11-24 — D1 · Ajuste del Hero, CTA y contacto
+
+- Checkpoint autorizado `Temp/opencode/tucs-hero-cta-20261124-152010`: 329 archivos verificados, historial y parches, sin `.env.local`.
+- Notebook con más giro en mouse, también sobre ambos CTA del Hero. Magnetismo selectivo de CTA principales y respuesta ligera de acciones secundarias sin mover el hitbox. WhatsApp, llamadas e Instagram centralizados; acceso directo desde Contacto y footer. Destinos del Hero y envío del brief sin cambios.
+- [Alcance y QA](qa/cinematic-3/hero-cta.md). Sin Firebase real, despliegue ni cambios a Escalera o Vacío TUCS.
+- Verificación: lint, typecheck, build, **45/45 E2E**, **3/3** de navegador con emuladores y **2/2** repeticiones táctiles. Evidencia en oscuro desktop y claro móvil, con foco, hitbox fijo, scroll nativo y destinos comprobados.
+
+## 2026-11-24 — Cinematic Experience 3.0: D1 · Hero 2.0
+
+- C2 aprobada. Checkpoint `Temp/opencode/tucs-hero-d1-20261124-150342`: 319 archivos verificados, historial y parches; se excluyó `.env.local`.
+- Hero 2.0: máscaras por línea, sincronía titular–notebook, profundidad por scroll y respuesta a puntero/toque en capas independientes. Se conservan titular, CTA, Escalera y Vacío TUCS. [Implementación y QA](qa/cinematic-3/hero-d1.md).
+- Verificación: lint, typecheck, build, **42/42 E2E** y **6/6** repeticiones específicas. Capturas y grabaciones en escritorio y touch; foco, paridad de movimiento, lectura sin JS, responsive y contraste comprobados en Chrome.
+- Sin cambios a Contacto ni Firebase real. Escalera móvil, el resto del CMS y producción quedan para sus siguientes fases.
+
+## 2026-11-23 — Cinematic Experience 3.0: C2 · Servicios, planes y precios
+
+- C2 autorizada sobre `motion/proceso-revision-visual`. Checkpoint previo `Temp/opencode/tucs-planes-c2-20261123-134522`: 303 archivos verificados, historial y parches; sin `.env.local`, commits ni pushes.
+- `/admin/planes` ofrece borrador, publicar/republicar y archivar. Los precios se editan por plan y aparecen en la ficha de su servicio; la home conserva el ensamble y muestra hasta tres destacados. El servicio puede detallar público, alcance, exclusiones, FAQ y área del brief. Envío de Contacto y coreografía GSAP sin cambios.
+- Se migraron sólo las tres modalidades vigentes y sin importes al emulador. [Flujo, prueba y alcance](qa/cinematic-3/planes-c2.md). Firebase real, despliegue y Hero 2.0 fuera de C2.
+- QA: lint, typecheck, build, 39 E2E generales, 8 editoriales, 3 del perfil local y 4 casos de navegador aislado. Capturas y grabación en el informe. Planes y su ficha se revisaron en Chrome con ambas preferencias de movimiento.
+
+## 2026-11-23 — Cinematic Experience 3.0: C1 · Servicios desde el CMS
+
+- B2 aceptada. C1 mantiene la pila de Servicios y su relevo hacia Planes; conecta Home, `/servicios` y `/servicios/[slug]` a publicaciones del emulador. Borrador privado separado, portada visual intacta y CTA sincronizado con la tarjeta activa; Planes y envío del brief sin cambios.
+- Se migraron los cinco servicios vigentes sin importes al catálogo vacío local. [Alcance y QA](qa/cinematic-3/servicios-c1.md). Checkpoint local con 286 archivos verificados, bundle Git y parches en `Temp/opencode/tucs-servicios-c1-20261123-112001`. Sin Firebase real, commits ni pushes.
+- Pasaron lint, typecheck, build, **39/39 E2E** generales, **6/6** pruebas editoriales, **3/3** del perfil local y **3/3** en navegador aislado (publicación de Proyectos, publicación de Servicios y caída de Firestore).
+
+## 2026-11-23 — Cinematic Experience 3.0: B2 · Project Index / 00
+
+- B1 quedó aprobada como integración editorial. La lista provisional se reemplazó por la escena Project Index / 00 con máscaras, cámara y transferencia de señal, preservando el orden y las escenas vecinas. Visual pendiente de aprobación; Hero 2.0 y Servicios/Planes no se iniciaron.
+- Categoría, portada con texto alternativo y enlace HTTPS confirmado en el mismo CMS. Detalle público en `/proyectos/[slug]` y CTA hacia `/#brief`, sin tocar el envío. Demos propios actualizados sólo en el emulador; no se cargaron sitios externos ficticios ni se activó Firebase real.
+- Checkpoint previo `Temp/opencode/tucs-project-index-b2-20261123-095734`: 269 archivos verificados con SHA-256, historial, parches y copia de los cuatro demos. Sin commits ni pushes.
+- Verificación final: lint, typecheck, build y **39/39 E2E** generales; **6/6** pruebas editoriales, **3/3** del perfil local y **2/2** de navegador aislado. [Grabaciones, capturas y poses medidas](qa/cinematic-3/proyectos-b2.md) del relevo Planes → Proyectos → Tecnologías en ambos perfiles de entrada.
+
+## 2026-11-22 — Cinematic Experience 3.0: B1 · Proyectos dinámicos
+
+- Portfolio Gateway rechazado y desactivado, con sus fuentes y evidencias preservadas. Project Index / 00 seleccionado sólo como concepto; B2 visual pendiente de revisión. Hero 2.0 no iniciado.
+- [Contrato de publicación, transición y QA](qa/cinematic-3/proyectos-b1.md): ficha pública y borrador en subdocumentos separados; guardar, publicar/republicar y archivar explícitos. SSR a petición en `/` y `/proyectos` sólo con emulador, sin dependencia de medios ni rutas de detalle inexistentes. Se conserva el ancla del relevo de Planes.
+- Respaldo previo verificado: `Temp/opencode/tucs-proyectos-b1-20261122-180854`, 254 archivos, bundle Git y parches; sin `.env.local`. Se conserva `motion/proceso-revision-visual`; sin commits ni pushes.
+- La instancia local de desarrollo no tenía proyectos ni membresías admin activas. No se inicia sesión real ni se crea una membresía sin UID aprobado; las pruebas de navegador usan Auth y Firestore emulados en una instancia aislada.
+- Verificación final: lint, typecheck, build y **39/39 E2E** generales; **5/5** pruebas editoriales y de reglas, **3/3** del perfil local y **2/2** de navegador (recorrido completo y caída de Firestore). Perfil híbrido activo en `127.0.0.1:3000`: `/` y `/proyectos` devuelven HTTP 200 sin caché y el panel anónimo redirige al login.
+
+## 2026-11-21 — Cinematic Experience 3.0: Etapa 1
+
+- Etapa 0 aprobada. Se corrigió la etiqueta 320 × 700 de su CSV; el `innerWidth` previo era 328 por desborde. Sin cambios visuales retroactivos.
+- [Portfolio Gateway](qa/cinematic-3/etapa-1.md): cubierta lateral en escritorio y vertical en móvil, con cámara, máscara, umbral editorial y relevo Planes → Tecnologías sin reescribir las escenas vecinas. Cero trabajos en la home local; uno y varios verificados sólo con fixtures (Flip + scrub en escritorio, carrusel nativo en touch).
+- Respaldo de 244 archivos con SHA-256 y bundle Git verificado. Chrome con recorrido de rueda y touch, rápido y lento, ida y reversa. Lint, typecheck, build y **42/42 E2E** de esa entrega histórica. El diseño fue rechazado después; no se avanzó con Hero 2.0.
+
+## 2026-11-21 — Cinematic Experience 3.0: Etapa 0
+
+- [Master Plan aprobado](CINEMATIC-EXPERIENCE-3.md) incorporado al proyecto. Se formalizaron los roles tipográficos sin reescalar las escenas; Contacto a 320 px pasa de 8 a 0 px de desborde, sólo con CSS.
+- Respaldo `Temp/opencode/tucs-ce30-etapa0-20261121-142550`: 236 archivos verificados con SHA-256, historial Git y parches. Rama y HEAD preservados, sin commits ni pushes. No se inició Portfolio Gateway.
+- [Comparativas, video y verificación](qa/cinematic-3/etapa-0.md): 11 resoluciones más orientación, touch y zoom real de Chrome al 200 %. Pins y timelines sin cambios. Lint, typecheck, build y **39/39 E2E**, sin reintentos. Pendiente de aprobación visual.
+
+## 2026-11-21 — Mobile Cinematic Experience: Plan
+
+- Auditoría táctil de la home a 360, 390, 430 y 768 px; comparación con escritorio a 1440 px. Escalera limitada a 16 px, Proceso sin cámara de capítulos y Diferenciadores sin montaje compacto.
+- [Storyboard por escena, evidencia y criterios de Build](qa/cinematic-2/mobile-cinematic-plan.md). Recomendada la Escalera como primer Build aislado; pendiente aprobación. Sin cambios en código, coreografías ni servicios.
+
+## 2026-11-21 — Política de movimiento de la home
+
+- Auditoría de JavaScript, CSS, montaje diferido, GSAP/ScrollTrigger y Lenis. Sólo quedaban tres bloqueos compactos por preferencia (Vacío TUCS, FAQ, Contacto/footer) y dos media queries CSS para FAQ y Contacto. Se retiraron sin cambiar sus coreografías. La preferencia no interviene en el montaje ni en las variantes.
+- `src/components/animations/home-motion-policy.ts` concentra ancho, altura, hover/puntero y la configuración de Lenis. `AGENTS.md`, plan maestro y playbook registran la decisión para escenas futuras. Se agregaron regresiones de código y movimiento compacto en ambos perfiles.
+- Respaldo previo verificado en `Temp/opencode/tucs-pre-motion-policy-20261121-130158`; sin commits ni pushes. No se implementó 04 — Proyectos destacados.
+- Chrome a 1440 × 900: entrada automática y once comprobaciones de ida/reversa equivalentes; cinco pins con idénticas medidas. A 390 px, variantes activas sin pins ni desborde. [Grabaciones y matriz](qa/cinematic-2/README.md#política-de-movimiento-paridad-de-toda-la-home). Lint, typecheck, build y **38/38 E2E** sin reintentos.
+
+## 2026-11-21 — Planes: reproducción con rueda y preferencia de Windows
+
+- Causa reproducida en Chrome sobre `/`: la escena de Planes sólo se montaba con `no-preference`; con `reduce` sólo quedaba la comparación frontal. El servidor del puerto 3000 pertenece al repo actual y respondió sin caché de documento.
+- Se quitó la condición de movimiento en Planes, se alineó su breakpoint al layout y se agregó alcance y suavizado local al scrub. No cambian diseño, textos, CTA, Lenis ni otras escenas. [Grabación con `reduce` y mediciones de desarrollo](qa/cinematic-2/README.md#corrección-planes-con-rueda-y-prefers-reduced-motion).
+- Respaldo SHA-256 en `Temp/opencode/tucs-pre-pricing-wheel-20261121-122836`. Se retiró el diagnóstico temporal. Sin commits ni pushes.
+- Lint, typecheck, build y **35/35 E2E** sin reintentos. Las pruebas nuevas registran cuadros intermedios en ambos sentidos con las dos preferencias y verifican el ensamblaje conjunto en viewport bajo.
+
+## 2026-11-21 — 03 · Planes y precios / Editorial Pricing Assembly
+
+- Vacío TUCS aprobado y protegido. Planes ahora reúne las tres modalidades en una sola mesa de comparación: base con entrada oblicua, superficies que encastran en 3D y plano de lectura con los CTA alineados. En móvil se ensambla una columna conforme entra cada modalidad. Sin pin nuevo y con alternativa estática para movimiento reducido.
+- La liberación del pin de Servicios marca el arranque de Planes. Al final, se despliega un tramo de la base de Planes en dirección al Archivo real, sin tocar Proyectos. Sin cambios en textos, importes, destinos de CTA, formulario ni otras escenas. [Evidencia](qa/cinematic-2/README.md#03--editorial-pricing-assembly).
+- Respaldo SHA-256 antes de editar en `Temp/opencode/tucs-pre-pricing-20261121-073336`. Rama `motion/proceso-revision-visual`, sin commits ni pushes. Proyectos queda pendiente de revisión de Planes.
+- Lint, typecheck, build y **32/32 E2E** sin reintentos. La primera corrida detectó un remonte del hero al alternar la preferencia de movimiento. El listener de Planes se aisló del refresco global de GSAP; se repitieron cinco veces las pruebas de preferencia, entrada del hero y restauración con Atrás: **15/15**, sin reproducir los fallos.
+
+## 2026-11-21 — Brand Kinetic Sculpture: Vacío TUCS
+
+- Se reemplazó Architectural Light Gallery sólo en Estudio. Dos cuerpos curvos de metal satinado, con cortes SVG transparentes y reflejos violetas, se alinean para revelar el isotipo en negativo. La cámara avanza por el canal central y se separan los volúmenes por paralaje, sin animar las tarjetas de Servicios.
+- El escenario se recorta al costado en escritorio y debajo de la columna editorial en móvil. El encuadre táctil acerca el canal y conserva scroll nativo. Los cinco paneles y los recorridos de pin conservan sus tiempos. [Grabación y capturas](qa/cinematic-2/README.md#brand-kinetic-sculpture--vacío-tucs).
+- Respaldo SHA-256 de los cambios locales antes de editar en `Temp/opencode/tucs-pre-vacio-20261121-071645`. Todo queda en `motion/proceso-revision-visual`, sin commits ni pushes. Planes queda pendiente de aprobación visual.
+- Lint, typecheck y build OK. E2E con dos workers: 30 pasaron al primer intento, incluido Vacío TUCS; la prueba existente de restauración de scroll con Atrás pasó en el reintento. Chrome confirmó ambos recorridos de pin y la reversa.
+
+## 2026-11-21 — Architectural Light Gallery
+
+- Estudio conserva cámara, máscaras, reversa y recorridos; materiales de vidrio oscuro y obsidiana sustituyen suelo rayado, contornos y trama de la placa. El escenario se recorta fuera de la columna editorial y la luz acompaña el paso a Servicios. [Comparación y videos](qa/cinematic-2/README.md#architectural-light-gallery).
+- Pruebas de geometría, separación de planos y texto durante la transición, y ausencia de patrones. Respaldo local verificado antes de editar; sin cambios en otras escenas, Firebase o CMS. Sin commits, pushes ni cambios en Planes.
+
+## 2026-11-21 — 2.1: Architectural Reveal de Estudio
+
+- Respaldo SHA-256 de `HEAD` y de 51 archivos locales antes de editar; rama `motion/proceso-revision-visual`. Arquitectura en capas propias, sin cambiar caja, timeline ni duración del pin original. La placa y la tipografía aprobadas se conservan; el último plano apunta al comienzo de Servicios sin intervenir en sus tarjetas.
+- Lint, typecheck, build y **31/31 E2E**. Chrome a 1424 × 805 con rueda y reversa, y prueba táctil a 390 px sin pin ni desborde. [Grabación, capturas y comparación](qa/cinematic-2/README.md#21--architectural-reveal). Pendiente de revisión antes de Planes. Sin commits ni pushes.
+
+## 2026-11-21 — Ajuste editorial final de Contacto y jerarquías
+
+- Contacto: la cabecera editorial y el formulario comparten arranque en desktop; se redujo el padding y las opciones de servicio completan ambas filas sin una tarjeta contenedora. En móvil se conserva el flujo en una columna. Los cambios de implementación están acotados a `home.css` y `contact-finale.css`.
+- Titulares por función: display, editorial protagonista (FAQ y Contacto), destacado (Proyectos), estándar y compacto (Tecnologías). Se conservaron las excepciones cinematográficas. La transición aprobada, las timelines, el brief y `/api/contact` coinciden por SHA-256 con el respaldo previo.
+- Lint, typecheck, build y **30/30 E2E**. [Comparativas y recorrido final en Chrome](qa/cinematic-2/README.md#ajuste-editorial-final). Rama actual, sin commits ni pushes.
+
+## 2026-11-20 — Plano editorial de Contacto y auditoría tipográfica
+
+- Se eliminó el SVG perimetral. El cierre de FAQ alimenta un plano en perspectiva que se retira al revelar Contacto; la máscara de salida descubre el footer. No se modificaron el contenido ni la funcionalidad del brief, Resend o Firebase.
+- Escala y ritmo compartidos en la home; H2 de 59,8 px en desktop y 37,1 px en móvil en los viewports auditados. Se conserva el display de «Diseño × Desarrollo» y no se cambiaron las timelines aprobadas.
+- Pasaron lint, typecheck, build y **30/30 E2E**. [Video, capturas y mediciones antes/después](qa/cinematic-2/README.md#contacto-sin-marco-y-sistema-tipográfico). Rama `motion/proceso-revision-visual`, sin commits ni pushes.
+
+## 2026-11-20 — Contacto: The Final Connection
+
+- Se reemplazaron las órbitas y el formulario flotante por un trazo continuo FAQ → Contacto → footer, un fondo editorial y el formulario integrado. FAQ y el footer compartido quedaron intactos. [Grabación y capturas](qa/cinematic-2/README.md#contacto--the-final-connection).
+- Nuevo `/api/contact`: Zod, protección de origen, señuelo, límite de cuerpo y frecuencia, Resend del lado servidor. El navegador verificó el `503` real al faltar `CONTACT_TO_EMAIL`, sin confirmación ficticia. Envío y recepción reales pendientes de configurar el destinatario. Se verificaron selección, teclado, validaciones y descarga del `.txt`.
+- Pasaron lint, typecheck, build y **30/30 E2E**. Sin cambios en Firebase, CMS ni administración; sin commits ni pushes.
+
+## 2026-11-20 — Contacto y footer orbital
+
+- FAQ aprobada por el titular; queda intacta. Desde la costura de Contacto se abre una atmósfera con tipografía enmascarada, eco del titular, retícula y órbitas 3D. Al final, dos paños de Contacto se repliegan sobre el footer en la home, sin cambiar el componente compartido.
+- El brief entra en perspectiva sin pin y se estabiliza al enfocar o seguir el ancla. Se comprobó el uso con teclado, el contenido del archivo descargado y el flujo táctil a 390 px. Pasaron lint, typecheck, build y **28/28 E2E**.
+- [Grabación comparativa y reversa](qa/cinematic-2/README.md#contacto-y-footer--cierre-orbital). Rama `motion/proceso-revision-visual`, con respaldo verificado de los cambios previos. Sin commits ni pushes; sin cambios en Firebase, CMS ni administración.
+
+## 2026-11-20 — FAQ editorial
+
+- Diferenciadores aprobado por el titular. En la rama `motion/proceso-revision-visual`, con respaldo verificado de los cambios previos, se agregó una escena FAQ sin pin: máscaras tipográficas, dibujo reversible de reglas y cierre violeta hacia Contacto.
+- Las preguntas y respuestas originales conservan `<details>/<summary>` nativos, grupo exclusivo y foco visible. Scroll y acordeón son independientes. No se modificaron las escenas aprobadas, Contacto, Firebase, CMS ni administración. Sin commits ni pushes.
+- [Grabación en Chrome con rueda, mouse y teclado](qa/cinematic-2/README.md#faq--antes-de-empezar). Se ejecutaron lint, typecheck, build y E2E; la nueva prueba verifica reversa, cierre hacia Contacto y operación nativa con Enter, Tab y Espacio.
+
+## 2026-11-20 — Diferenciadores: tríptico 3D
+
+- Proceso aprobado por el titular. Se implementó sólo Diferenciadores en `motion/proceso-revision-visual`, con respaldo local verificado de los cambios previos. Tres planos se abren en abanico desde los extremos de los ramales de Proceso; la luz y la inclinación responden al cursor durante la lectura; tres líneas anticipan la FAQ sin modificarla. Se conservan los textos y la lectura en flujo sin pin en móvil.
+- Pasaron lint, typecheck, build y **26/26 E2E**. [Grabación en Chrome y comparación con la fila base](qa/cinematic-2/README.md#diferenciadores--tríptico). No se modificaron las escenas aprobadas, Firebase, CMS ni administración. Sin commits ni pushes.
+
+## 2026-11-20 — Iteración final de cámara de Proceso
+
+- En la rama local `motion/proceso-revision-visual`, con respaldo de los cambios previos verificado por SHA-256. Se movieron retícula y marcos a distintas profundidades, con un giro lateral en Diseño, avance en Z en Desarrollo y expansión en Lanzamiento. La trayectoria se deforma con la cámara y termina levantando tres planos dentro de Proceso. El punto de entrada desde Tecnologías y los recorridos de ambos pins quedaron intactos.
+- Lint, typecheck, build y **25/25 E2E** aprobados. La prueba verificó el giro, el avance en Z del escenario, la reversibilidad y la apertura de los tres planos. [Nueva grabación en Chrome y comparación](qa/cinematic-2/README.md). Sin commits ni pushes; Diferenciadores queda pendiente de aprobación.
+
+## 2026-11-20 — Revisión visual de Proceso
+
+- Servidor único de Tucs Digital en `127.0.0.1:3000`, verificado por ruta de proceso desde `tucs-digital-web` y respuesta HTTP 200. Se detuvieron sólo los árboles Next.js identificados en 3000 y 3001; 3001 quedó libre. `.env.local` existe e ignorado por Git, sin mostrar valores.
+- Rama local `motion/proceso-revision-visual`, respaldo ZIP de `0aee48e` verificado contra el árbol versionado y con checksum SHA-256. Sin commits ni pushes.
+- Se refinó `process-chamber.ts`: cuatro perfiles de entrada y cámara, relevos solapados y pausas de lectura, retirada de Lanzamiento con apertura en tres ramales. El trazo se prolonga en Proceso antes de fijar la escena; la órbita, la composición compacta y las demás secciones quedaron intactas.
+- Pasaron `npm run lint`, `npm run typecheck`, `npm run build` y `npm run test:e2e -- --workers=2` (25/25). [Grabaciones comparables en Chrome y notas](qa/cinematic-2/README.md). Pendiente de aprobación visual antes de avanzar con Diferenciadores.
+
 ## 2026-11-20 — Migración a un historial independiente
 
 - Se verificó por SHA-256 un respaldo local de la raíz actual y se creó una copia de trabajo separada, sin el `.git` anterior, credenciales locales, exportaciones de Firebase ni artefactos generados. El código, los recursos y las configuraciones de Firebase/CMS se copiaron sin cambios. Se ampliaron las exclusiones de `.gitignore`.

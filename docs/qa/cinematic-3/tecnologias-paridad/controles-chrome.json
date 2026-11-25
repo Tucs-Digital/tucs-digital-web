@@ -1,0 +1,921 @@
+{
+  "sizes": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 700
+      },
+      "start": 6397.71875,
+      "length": 1380,
+      "pin": true,
+      "header": 73,
+      "height": 554,
+      "bench": 357,
+      "overflow": 0,
+      "lenis": false
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "start": 6771.75,
+      "length": 1480,
+      "pin": true,
+      "header": 73,
+      "height": 633,
+      "bench": 408,
+      "overflow": 0,
+      "lenis": false
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "start": 6794.421875,
+      "length": 1502,
+      "pin": true,
+      "header": 73,
+      "height": 642,
+      "bench": 414,
+      "overflow": 0,
+      "lenis": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "start": 6929.703125,
+      "length": 1561,
+      "pin": true,
+      "header": 73,
+      "height": 668,
+      "bench": 430,
+      "overflow": 0,
+      "lenis": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "start": 7183.328125,
+      "length": 1724,
+      "pin": true,
+      "header": 73,
+      "height": 697,
+      "bench": 475,
+      "overflow": 0,
+      "lenis": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "start": 5723.5,
+      "length": 1740,
+      "pin": true,
+      "header": 73,
+      "height": 702,
+      "bench": 480,
+      "overflow": 0,
+      "lenis": false
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "start": 5519.71875,
+      "length": 1421,
+      "pin": true,
+      "header": 73,
+      "height": 615,
+      "bench": 407,
+      "overflow": 0,
+      "lenis": true
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": 5584.015625,
+      "length": 1380,
+      "pin": true,
+      "header": 73,
+      "height": 577,
+      "bench": 382,
+      "overflow": 0,
+      "lenis": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "start": 6114.640625,
+      "length": 1480,
+      "pin": true,
+      "header": 73,
+      "height": 641,
+      "bench": 424,
+      "overflow": 0,
+      "lenis": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "start": 6591.71875,
+      "length": 1665,
+      "pin": true,
+      "header": 73,
+      "height": 705,
+      "bench": 477,
+      "overflow": 0,
+      "lenis": true
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "start": 7155.78125,
+      "length": 1740,
+      "pin": true,
+      "header": 73,
+      "height": 705,
+      "bench": 528,
+      "overflow": 0,
+      "lenis": true
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "start": 3934.1600625,
+      "length": 86.44,
+      "pin": false,
+      "header": 73,
+      "height": 340,
+      "bench": 242,
+      "overflow": 0,
+      "lenis": false
+    },
+    {
+      "viewport": {
+        "width": 640,
+        "height": 420
+      },
+      "start": 5939.4396875,
+      "length": 116.44,
+      "pin": false,
+      "header": 73,
+      "height": 390,
+      "bench": 260,
+      "overflow": 0,
+      "lenis": false
+    }
+  ],
+  "parity": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            537,
+            563
+          ],
+          "gap": 1374.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "React",
+          "counter": "02 / 05",
+          "depth": [
+            -102,
+            35,
+            -102,
+            -324,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 1093.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 812.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Tailwind CSS",
+          "counter": "04 / 05",
+          "depth": [
+            -324,
+            -324,
+            -102,
+            35,
+            -102
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 547.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Playwright",
+          "counter": "05 / 05",
+          "depth": [
+            -102,
+            -324,
+            -324,
+            -102,
+            35
+          ],
+          "label": [
+            538,
+            563
+          ],
+          "gap": 281.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 812.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            537,
+            563
+          ],
+          "gap": 1374.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "reducedMotion": "reduce",
+      "states": [
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            537,
+            563
+          ],
+          "gap": 1374.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "React",
+          "counter": "02 / 05",
+          "depth": [
+            -102,
+            35,
+            -102,
+            -324,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 1093.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 812.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Tailwind CSS",
+          "counter": "04 / 05",
+          "depth": [
+            -324,
+            -324,
+            -102,
+            35,
+            -102
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 547.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Playwright",
+          "counter": "05 / 05",
+          "depth": [
+            -102,
+            -324,
+            -324,
+            -102,
+            35
+          ],
+          "label": [
+            538,
+            563
+          ],
+          "gap": 281.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 812.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            537,
+            563
+          ],
+          "gap": 1374.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            537,
+            563
+          ],
+          "gap": 1374.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "React",
+          "counter": "02 / 05",
+          "depth": [
+            -102,
+            35,
+            -102,
+            -324,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 1093.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 812.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Tailwind CSS",
+          "counter": "04 / 05",
+          "depth": [
+            -324,
+            -324,
+            -102,
+            35,
+            -102
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 547.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Playwright",
+          "counter": "05 / 05",
+          "depth": [
+            -102,
+            -324,
+            -324,
+            -102,
+            35
+          ],
+          "label": [
+            538,
+            563
+          ],
+          "gap": 281.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            538,
+            564
+          ],
+          "gap": 812.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            537,
+            563
+          ],
+          "gap": 1374.2789306640625,
+          "hidden": true,
+          "trace": "1px"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            510,
+            535
+          ],
+          "gap": 1301.0299929855014,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "React",
+          "counter": "02 / 05",
+          "depth": [
+            -102,
+            35,
+            -102,
+            -324,
+            -324
+          ],
+          "label": [
+            511,
+            536
+          ],
+          "gap": 1301.0299929855014,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            511,
+            536
+          ],
+          "gap": 1301.0299929855014,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Tailwind CSS",
+          "counter": "04 / 05",
+          "depth": [
+            -324,
+            -324,
+            -102,
+            35,
+            -102
+          ],
+          "label": [
+            511,
+            536
+          ],
+          "gap": 1301.0299929855014,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Playwright",
+          "counter": "05 / 05",
+          "depth": [
+            -102,
+            -324,
+            -324,
+            -102,
+            35
+          ],
+          "label": [
+            511,
+            536
+          ],
+          "gap": 1301.0299929855014,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            511,
+            536
+          ],
+          "gap": 1301.0299929855014,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            510,
+            535
+          ],
+          "gap": 1301.0299929855014,
+          "hidden": true,
+          "trace": "1px"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "theme": "dark",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            319,
+            344
+          ],
+          "gap": 0.00396728515625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "React",
+          "counter": "02 / 05",
+          "depth": [
+            -102,
+            35,
+            -102,
+            -324,
+            -324
+          ],
+          "label": [
+            304,
+            330
+          ],
+          "gap": 0.00396728515625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            288,
+            314
+          ],
+          "gap": 0.00396728515625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Tailwind CSS",
+          "counter": "04 / 05",
+          "depth": [
+            -324,
+            -324,
+            -102,
+            35,
+            -102
+          ],
+          "label": [
+            274,
+            300
+          ],
+          "gap": 0.00396728515625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Playwright",
+          "counter": "05 / 05",
+          "depth": [
+            -102,
+            -324,
+            -324,
+            -102,
+            34
+          ],
+          "label": [
+            259,
+            285
+          ],
+          "gap": 0.00396728515625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "TypeScript",
+          "counter": "03 / 05",
+          "depth": [
+            -324,
+            -102,
+            35,
+            -102,
+            -324
+          ],
+          "label": [
+            288,
+            314
+          ],
+          "gap": 0.00396728515625,
+          "hidden": true,
+          "trace": "1px"
+        },
+        {
+          "name": "Next.js",
+          "counter": "01 / 05",
+          "depth": [
+            34,
+            -103,
+            -324,
+            -324,
+            -103
+          ],
+          "label": [
+            319,
+            344
+          ],
+          "gap": 0.00396728515625,
+          "hidden": true,
+          "trace": "1px"
+        }
+      ]
+    }
+  ],
+  "gestures": [
+    {
+      "scroll": 7118,
+      "name": "Next.js"
+    },
+    {
+      "scroll": 7399,
+      "name": "React"
+    },
+    {
+      "scroll": 7680,
+      "name": "TypeScript"
+    },
+    {
+      "scroll": 7945,
+      "name": "Tailwind CSS"
+    },
+    {
+      "scroll": 8211,
+      "name": "Playwright"
+    },
+    {
+      "scroll": 7935,
+      "name": "Tailwind CSS"
+    },
+    {
+      "scroll": 7678,
+      "name": "TypeScript"
+    },
+    {
+      "scroll": 8211,
+      "name": "Playwright"
+    }
+  ],
+  "handoff": {
+    "name": "Playwright",
+    "counter": "05 / 05",
+    "depth": [
+      -369,
+      -602,
+      -659,
+      -463,
+      -284
+    ],
+    "label": [
+      83,
+      104
+    ],
+    "gap": 0.278961181640625,
+    "hidden": false,
+    "trace": "0px"
+  },
+  "signals": []
+}

@@ -1,0 +1,646 @@
+{
+  "geometries": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 700
+      },
+      "start": 1581,
+      "length": 1008,
+      "sectionHeight": 628,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "start": 1676,
+      "length": 1152,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "start": 1702,
+      "length": 1170,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "start": 1759,
+      "length": 1216,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "start": 1903,
+      "length": 1260,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "start": 1885,
+      "length": 1260,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "start": 1545,
+      "length": 1106,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": true,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": 1510,
+      "length": 1037,
+      "sectionHeight": 648,
+      "overflow": 0,
+      "lenis": true,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "start": 1670,
+      "length": 1152,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": true,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "start": 1875,
+      "length": 1260,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": true,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "start": 2232,
+      "length": 1260,
+      "sectionHeight": 688,
+      "overflow": 0,
+      "lenis": true,
+      "count": 5,
+      "deck": "pila"
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "start": 811,
+      "length": 0,
+      "sectionHeight": 1218,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "en flujo"
+    },
+    {
+      "viewport": {
+        "width": 640,
+        "height": 420
+      },
+      "start": 1157,
+      "length": 0,
+      "sectionHeight": 1215,
+      "overflow": 0,
+      "lenis": false,
+      "count": 5,
+      "deck": "en flujo"
+    }
+  ],
+  "parity": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "mode": "no-preference",
+      "frames": [
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 1,
+          "title": "Ecommerce",
+          "href": "/servicios/ecommerce",
+          "depths": [
+            -15,
+            0,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 3,
+          "title": "Automatización",
+          "href": "/servicios/automatizacion",
+          "depths": [
+            -45,
+            -30,
+            -15,
+            0,
+            -52
+          ]
+        },
+        {
+          "active": 4,
+          "title": "Consultoría",
+          "href": "/servicios/consultoria",
+          "depths": [
+            -45,
+            -45,
+            -30,
+            -15,
+            0
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "mode": "reduce",
+      "frames": [
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 1,
+          "title": "Ecommerce",
+          "href": "/servicios/ecommerce",
+          "depths": [
+            -15,
+            0,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 3,
+          "title": "Automatización",
+          "href": "/servicios/automatizacion",
+          "depths": [
+            -45,
+            -30,
+            -15,
+            0,
+            -52
+          ]
+        },
+        {
+          "active": 4,
+          "title": "Consultoría",
+          "href": "/servicios/consultoria",
+          "depths": [
+            -45,
+            -45,
+            -30,
+            -15,
+            0
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "mode": "no-preference",
+      "frames": [
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 1,
+          "title": "Ecommerce",
+          "href": "/servicios/ecommerce",
+          "depths": [
+            -15,
+            0,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 3,
+          "title": "Automatización",
+          "href": "/servicios/automatizacion",
+          "depths": [
+            -45,
+            -30,
+            -15,
+            0,
+            -52
+          ]
+        },
+        {
+          "active": 4,
+          "title": "Consultoría",
+          "href": "/servicios/consultoria",
+          "depths": [
+            -45,
+            -45,
+            -30,
+            -15,
+            0
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "mode": "no-preference",
+      "frames": [
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 1,
+          "title": "Ecommerce",
+          "href": "/servicios/ecommerce",
+          "depths": [
+            -15,
+            0,
+            -52,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 3,
+          "title": "Automatización",
+          "href": "/servicios/automatizacion",
+          "depths": [
+            -45,
+            -30,
+            -15,
+            0,
+            -52
+          ]
+        },
+        {
+          "active": 4,
+          "title": "Consultoría",
+          "href": "/servicios/consultoria",
+          "depths": [
+            -45,
+            -45,
+            -30,
+            -15,
+            0
+          ]
+        },
+        {
+          "active": 2,
+          "title": "Sistemas a medida",
+          "href": "/servicios/sistemas",
+          "depths": [
+            -30,
+            -15,
+            0,
+            -52,
+            -52
+          ]
+        },
+        {
+          "active": 0,
+          "title": "Desarrollo web",
+          "href": "/servicios/web",
+          "depths": [
+            0,
+            -52,
+            -52,
+            -52,
+            -52
+          ]
+        }
+      ]
+    }
+  ],
+  "travel": [
+    {
+      "y": 1744,
+      "active": 0,
+      "title": "Desarrollo web",
+      "href": "/servicios/web",
+      "depths": [
+        0,
+        -52,
+        -52,
+        -52,
+        -52
+      ]
+    },
+    {
+      "y": 2076,
+      "active": 1,
+      "title": "Ecommerce",
+      "href": "/servicios/ecommerce",
+      "depths": [
+        -15,
+        0,
+        -52,
+        -52,
+        -52
+      ]
+    },
+    {
+      "y": 2380,
+      "active": 2,
+      "title": "Sistemas a medida",
+      "href": "/servicios/sistemas",
+      "depths": [
+        -30,
+        -15,
+        0,
+        -52,
+        -52
+      ]
+    },
+    {
+      "y": 2684,
+      "active": 3,
+      "title": "Automatización",
+      "href": "/servicios/automatizacion",
+      "depths": [
+        -45,
+        -30,
+        -15,
+        0,
+        -52
+      ]
+    },
+    {
+      "y": 2946,
+      "active": 4,
+      "title": "Consultoría",
+      "href": "/servicios/consultoria",
+      "depths": [
+        -45,
+        -45,
+        -30,
+        -15,
+        0
+      ]
+    },
+    {
+      "y": 2682,
+      "active": 3,
+      "title": "Automatización",
+      "href": "/servicios/automatizacion",
+      "depths": [
+        -45,
+        -30,
+        -15,
+        0,
+        -52
+      ]
+    },
+    {
+      "y": 2378,
+      "active": 2,
+      "title": "Sistemas a medida",
+      "href": "/servicios/sistemas",
+      "depths": [
+        -30,
+        -15,
+        0,
+        -52,
+        -52
+      ]
+    }
+  ],
+  "next": 3443,
+  "signals": []
+}

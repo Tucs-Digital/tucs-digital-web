@@ -1,0 +1,231 @@
+{
+  "profiles": [
+    {
+      "width": 320,
+      "height": 700,
+      "touch": true,
+      "pageWidth": 320,
+      "heroHeight": 589,
+      "headingLeft": 20,
+      "headingRight": 300,
+      "artWidth": 280,
+      "pins": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "touch": true,
+      "pageWidth": 360,
+      "heroHeight": 532,
+      "headingLeft": 20,
+      "headingRight": 340,
+      "artWidth": 320,
+      "pins": 0
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "touch": true,
+      "pageWidth": 375,
+      "heroHeight": 540,
+      "headingLeft": 20,
+      "headingRight": 355,
+      "artWidth": 335,
+      "pins": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "pageWidth": 390,
+      "heroHeight": 548,
+      "headingLeft": 20,
+      "headingRight": 370,
+      "artWidth": 350,
+      "pins": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "touch": true,
+      "pageWidth": 430,
+      "heroHeight": 573,
+      "headingLeft": 20,
+      "headingRight": 410,
+      "artWidth": 390,
+      "pins": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "pageWidth": 768,
+      "heroHeight": 463,
+      "headingLeft": 38.40625,
+      "headingRight": 364.0625,
+      "artWidth": 351.71875,
+      "pins": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "touch": false,
+      "pageWidth": 1024,
+      "heroHeight": 450,
+      "headingLeft": 51.203125,
+      "headingRight": 485.40625,
+      "artWidth": 468.96875,
+      "pins": 5
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "touch": false,
+      "pageWidth": 1152,
+      "heroHeight": 488,
+      "headingLeft": 57.59375,
+      "headingRight": 546.078125,
+      "artWidth": 527.578125,
+      "pins": 5
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "touch": false,
+      "pageWidth": 1280,
+      "heroHeight": 526,
+      "headingLeft": 64,
+      "headingRight": 606.765625,
+      "artWidth": 586.203125,
+      "pins": 5
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "pageWidth": 1440,
+      "heroHeight": 579,
+      "headingLeft": 72,
+      "headingRight": 682.609375,
+      "artWidth": 659.484375,
+      "pins": 5
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "pageWidth": 1920,
+      "heroHeight": 754,
+      "headingLeft": 288,
+      "headingRight": 921.21875,
+      "artWidth": 683.90625,
+      "pins": 5
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "pageWidth": 844,
+      "heroHeight": 472,
+      "headingLeft": 42.203125,
+      "headingRight": 400.078125,
+      "artWidth": 386.53125,
+      "pins": 0
+    }
+  ],
+  "recordings": [
+    {
+      "width": 1440,
+      "height": 900,
+      "start": 0,
+      "middle": 320,
+      "middleDepth": -67,
+      "end": 725,
+      "beforeScrollPerf": [
+        {
+          "type": "longtask",
+          "ms": 511.60000002384186,
+          "duration": 158
+        },
+        {
+          "type": "longtask",
+          "ms": 697.2000000476837,
+          "duration": 95
+        },
+        {
+          "type": "layout-shift",
+          "ms": 820.2000000476837,
+          "duration": 0,
+          "value": 0.0002614583333333333,
+          "hadRecentInput": false
+        },
+        {
+          "type": "largest-contentful-paint",
+          "ms": 720,
+          "duration": 0
+        },
+        {
+          "type": "longtask",
+          "ms": 1138.5,
+          "duration": 250
+        },
+        {
+          "type": "longtask",
+          "ms": 1389.1000000238419,
+          "duration": 190
+        }
+      ],
+      "scrollPerf": [
+        {
+          "type": "layout-shift",
+          "ms": 7956.899999976158,
+          "duration": 0,
+          "value": 0.3690231481481482,
+          "hadRecentInput": false
+        }
+      ],
+      "layoutDelta": 1,
+      "recalcDelta": 212
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "start": 0,
+      "middle": 280,
+      "middleDepth": -42,
+      "end": 550,
+      "beforeScrollPerf": [
+        {
+          "type": "longtask",
+          "ms": 512.8000000715256,
+          "duration": 189
+        },
+        {
+          "type": "longtask",
+          "ms": 724.3000000715256,
+          "duration": 102
+        },
+        {
+          "type": "layout-shift",
+          "ms": 862.9000000953674,
+          "duration": 0,
+          "value": 0.00024185998871751102,
+          "hadRecentInput": true
+        },
+        {
+          "type": "largest-contentful-paint",
+          "ms": 764,
+          "duration": 0
+        },
+        {
+          "type": "longtask",
+          "ms": 1147.3000000715256,
+          "duration": 107
+        }
+      ],
+      "scrollPerf": [],
+      "layoutDelta": 8,
+      "recalcDelta": 136
+    }
+  ]
+}

@@ -20,7 +20,7 @@
 - Firestore y Firebase Auth para contenido y acceso administrativo; Cloudflare R2 para medios; validación con Zod.
 - Server Components para contenido y SEO; Client Components solo para interacción y animaciones.
 - Nunca exponer credenciales privadas ni importar Firebase Admin SDK en el cliente.
-- Accesibilidad, rendimiento, responsive, teclado, reduced motion, prevención de layout shifts y contraste son requisitos.
+- Accesibilidad, rendimiento, responsive, teclado, prevención de layout shifts y contraste son requisitos.
 - Evitar dependencias adicionales sin justificar necesidad.
 
 ## Producto
@@ -29,6 +29,7 @@
 - CMS: contenido y orden de secciones, proyectos, servicios, precios, SEO, biblioteca multimedia, consultas, ajustes y publicación de borradores.
 - Nunca inventar clientes, precios, métricas, reseñas, teléfonos, correos o testimonios reales.
 - Las animaciones GSAP deben ser reales y vinculadas al scroll cuando corresponda, no simples fades decorativos.
+- Antes de implementar animaciones de la home, leer la política de `docs/GSAP-PLAYBOOK.md`: `prefers-reduced-motion` no selecciona, desactiva ni modifica su coreografía. Usar `home-motion-policy.ts` para variantes por geometría o entrada; verificar `reduce` y `no-preference`.
 
 ## Definition of Done
 - Funcionalidad implementada y verificada; sin errores de TypeScript, lint ni build.

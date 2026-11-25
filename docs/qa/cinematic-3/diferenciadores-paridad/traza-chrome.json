@@ -1,0 +1,90 @@
+{
+  "base": [
+    {
+      "width": 1440,
+      "contract": {
+        "top": 10383,
+        "pinRange": 999,
+        "stageHeight": 301
+      },
+      "Paint": {
+        "count": 50,
+        "ms": 4.73
+      },
+      "Layout": {
+        "count": 33,
+        "ms": 4.12
+      },
+      "UpdateLayoutTree": {
+        "count": 80,
+        "ms": 7.62
+      },
+      "signals": []
+    },
+    {
+      "width": 390,
+      "contract": {
+        "top": 10545,
+        "pinRange": 0,
+        "stageHeight": 495.5625
+      },
+      "Paint": {
+        "count": 65,
+        "ms": 5.72
+      },
+      "Layout": {
+        "count": 26,
+        "ms": 3.62
+      },
+      "UpdateLayoutTree": {
+        "count": 79,
+        "ms": 9.32
+      },
+      "signals": []
+    }
+  ],
+  "paridad": [
+    {
+      "width": 1440,
+      "contract": {
+        "top": 10383,
+        "pinRange": 999,
+        "stageHeight": 301
+      },
+      "Paint": {
+        "count": 56,
+        "ms": 4.81
+      },
+      "Layout": {
+        "count": 33,
+        "ms": 4.53
+      },
+      "UpdateLayoutTree": {
+        "count": 91,
+        "ms": 11.68
+      },
+      "signals": []
+    },
+    {
+      "width": 390,
+      "contract": {
+        "top": 10545,
+        "pinRange": 937,
+        "stageHeight": 496.3125
+      },
+      "Paint": {
+        "count": 58,
+        "ms": 4.51
+      },
+      "Layout": {
+        "count": 24,
+        "ms": 2.8
+      },
+      "UpdateLayoutTree": {
+        "count": 74,
+        "ms": 8.79
+      },
+      "signals": []
+    }
+  ]
+}

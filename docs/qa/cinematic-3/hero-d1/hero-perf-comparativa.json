@@ -1,0 +1,108 @@
+{
+  "base": [
+    {
+      "width": 1440,
+      "Paint": {
+        "count": 19,
+        "ms": 2.97
+      },
+      "Layout": {
+        "count": 2,
+        "ms": 0.36
+      },
+      "UpdateLayoutTree": {
+        "count": 16,
+        "ms": 1.8
+      },
+      "signals": [
+        {
+          "type": "layout-shift",
+          "start": 6922.599999904633,
+          "duration": 0,
+          "value": 0.3690231481481482,
+          "sources": [
+            "stair-curtain"
+          ]
+        },
+        {
+          "type": "layout-shift",
+          "start": 7039.299999952316,
+          "duration": 0,
+          "value": 0.40208333333333335,
+          "sources": [
+            "stair-curtain"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "Paint": {
+        "count": 41,
+        "ms": 3.64
+      },
+      "Layout": {
+        "count": 7,
+        "ms": 1.67
+      },
+      "UpdateLayoutTree": {
+        "count": 22,
+        "ms": 2.91
+      },
+      "signals": []
+    }
+  ],
+  "d1": [
+    {
+      "width": 1440,
+      "Paint": {
+        "count": 22,
+        "ms": 2.74
+      },
+      "Layout": {
+        "count": 2,
+        "ms": 0.33
+      },
+      "UpdateLayoutTree": {
+        "count": 20,
+        "ms": 1.96
+      },
+      "signals": [
+        {
+          "type": "layout-shift",
+          "start": 6736.700000047684,
+          "duration": 0,
+          "value": 0.3690231481481482,
+          "sources": [
+            "stair-curtain"
+          ]
+        },
+        {
+          "type": "layout-shift",
+          "start": 6869.5,
+          "duration": 0,
+          "value": 0.40208333333333335,
+          "sources": [
+            "stair-curtain"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "Paint": {
+        "count": 45,
+        "ms": 3.44
+      },
+      "Layout": {
+        "count": 9,
+        "ms": 1.36
+      },
+      "UpdateLayoutTree": {
+        "count": 26,
+        "ms": 3.34
+      },
+      "signals": []
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "scores": [
+    {
+      "width": 320,
+      "height": 700,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 1152,
+      "height": 720,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "routes": 3,
+      "overflow": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "routes": 3,
+      "overflow": 0
+    }
+  ],
+  "poses": [
+    {
+      "preference": "no-preference",
+      "samples": [
+        -0.227,
+        0.173,
+        0.108,
+        0
+      ]
+    },
+    {
+      "preference": "reduce",
+      "samples": [
+        -0.227,
+        0.173,
+        0.108,
+        0
+      ]
+    }
+  ]
+}

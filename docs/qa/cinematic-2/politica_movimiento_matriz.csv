@@ -1,0 +1,13 @@
+Escena,Chrome reduce,Chrome no-preference,Medición y observación
+Hero y laptop,Verificado,Verificado,Entrada automática del título y laptop; parallax al bajar y volver
+Escalera,Verificado,Verificado,Cinco paneles en perspectiva y reversa; pin de 468 px
+Vacío TUCS,Verificado,Verificado,Transformaciones 3D de la silueta y reensamble al volver
+Servicios,Verificado,Verificado,Cambio de tarjeta con profundidad y reversa; pin de 1260 px
+Planes,Verificado,Verificado,Tres superficies 3D; estados oblicuo y frontal reproducibles
+Archivo de Proyectos,Estado sin casos,Estado sin casos,Archivo en preparación; sin galería en producción; E2E verifica con fichas de prueba
+Tecnologías,Verificado,Verificado,Rotación y profundidad de los nodos; pin de 1665 px
+Proceso,Verificado,Verificado,Avance de cámara 3D entre capítulos y reversa; pin de 2088 px
+Diferenciadores,Verificado,Verificado,Poses 3D del tríptico y reversa; pin de 999 px
+FAQ,Verificado,Verificado,Trazo reversible; el acordeón conserva su transición
+Contacto,Verificado,Verificado,Entrada en perspectiva del mundo y reversa
+Footer,Verificado,Verificado,Retirada del mundo y de la máscara al pie; inversión al subir

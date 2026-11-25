@@ -1,0 +1,104 @@
+{
+  "geometry": [
+    {
+      "width": 320,
+      "height": 700,
+      "prefs": "no-preference",
+      "theme": "dark",
+      "depths": [
+        -112,
+        -92,
+        0,
+        -112
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "prefs": "reduce",
+      "theme": "dark",
+      "depths": [
+        -112,
+        -93,
+        0,
+        -112
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "prefs": "no-preference",
+      "theme": "light",
+      "depths": [
+        -112,
+        -93,
+        0,
+        -112
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "prefs": "no-preference",
+      "theme": "light",
+      "depths": [
+        -158,
+        -129,
+        0,
+        -158
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "prefs": "no-preference",
+      "theme": "light",
+      "depths": [
+        -158,
+        -144,
+        0,
+        -158
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "prefs": "reduce",
+      "theme": "dark",
+      "depths": [
+        -158,
+        -143,
+        0,
+        -158
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "prefs": "no-preference",
+      "theme": "light",
+      "depths": [
+        -158,
+        -143,
+        0,
+        -158
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "width": 1440,
+      "opening": -133.991,
+      "frontal": 0,
+      "reverse": -158,
+      "exitTransform": "matrix(0.349306, -0.0870919, 0.241922, 0.970296, -65, 8)"
+    },
+    {
+      "width": 390,
+      "opening": -94.6297,
+      "frontal": 0,
+      "reverse": -112,
+      "exitTransform": "matrix(0.354531, -0.0625103, 0.17364, 0.984809, -21.9989, 4.9997)"
+    }
+  ]
+}

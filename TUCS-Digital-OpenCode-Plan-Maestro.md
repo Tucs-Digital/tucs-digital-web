@@ -2,6 +2,8 @@
 
 **Objetivo:** construir una aplicación Next.js lista para producción, con sitio público premium Dark/Light, animaciones GSAP de scrollytelling y panel CMS propio para administrar contenidos, servicios, precios, proyectos y consultas. **No generar solamente un mockup ni una landing estática.**
 
+**Referencia vigente para evolución visual y motion de la home:** [Cinematic Experience 3.0](docs/CINEMATIC-EXPERIENCE-3.md). Su orden por aprobaciones prevalece para las nuevas escenas.
+
 ## 0. Insumos existentes y límites
 
 1. Descomprimir `TUCS-Digital-Assets-Pack.zip`. Leer `tucs-digital-assets/README.md` antes de usar los recursos. Contiene 27 archivos: logos PNG originales, fondos SVG dark/light, formas, decoraciones, iconos, variables CSS y un ejemplo de GSAP.
@@ -85,14 +87,14 @@ Usar Server Components para lectura pública y metadatos; Client Components solo
 - Dark por defecto visual: `#08070e` de fondo, `#151020` superficies, `#f7f4ff` texto, `#7734f6` primario, `#ad80ff` acento. Light: `#faf8ff` fondo, blanco superficies, `#19112c` texto, `#7127df` primario. Tomar `styles/theme.css` como fuente inicial y refinar contraste AA.
 - Navbar sticky con logo real, links Inicio/Servicios/Proyectos/Nosotros/Contacto, CTA presupuesto, selector tema (sol/luna o menú con system), menú mobile accesible.
 - Responsive: 360–430px mobile, tablet y desktop >=1280px; sin overflow horizontal involuntario.
-- Motion: no animar propiedades de layout de forma continua; preferir transform/opacity, degradación en dispositivos de baja potencia y `prefers-reduced-motion`.
+- Motion: no animar propiedades de layout de forma continua; preferir transform/opacity y adaptar la coreografía a geometría y puntero reales, no a `prefers-reduced-motion`.
 - El admin será prioritariamente light con opción dark, más sobrio que la web pública.
 
 ## 5. Secciones de home y comportamiento EXACTO
 
 1. **Intro / Hero**: símbolo TUCS real grande, composición visual con órbita y fondos SVG; texto gigante «Desarrollo web que impulsa negocios.» con reveal por palabra/letra y stagger. CTA «Solicitar presupuesto», secundario «Ver proyectos». Animación scroll-scrub: el logo cambia de escala y posición, el titular se desplaza con profundidad, sin comprometer legibilidad. El laptop 3D es **opcional** y debe tener fallback elegante de CSS/HTML hasta que exista un render auténtico.
 2. **Confianza / presentación**: marcas de clientes solo si están autorizadas; nunca inventar logos, testimonios ni métricas. Text reveal y ligero parallax.
-3. **Transición escalera (signature)**: transición entre hero y servicios con 4–6 paneles verticales que ingresan en secuencia (stagger), formando escalones y descubriendo la siguiente sección. Usar timeline ScrollTrigger con pin y scrub en desktop; versión reducida no bloqueante en mobile. Garantizar que la página no quede atrapada en un pin.
+3. **Transición escalera (signature)**: entre Hero y Estudio, cinco paneles verticales forman escalones, cubren la escena y revelan Vacío TUCS. Compartir composición y timeline ScrollTrigger en escritorio y móvil. Fijar la escena sólo si cabe debajo del header; en pantallas bajas, reproducir la misma secuencia en flujo. El scroll táctil es nativo.
 4. **Servicios**: Desarrollo Web, Ecommerce, Sistemas a medida, Automatización y Consultoría (categorías configurables). Cards en secuencia con tilt sutil, profundidad, reveal, iconos SVG. Cada tarjeta muestra contenido desde Firestore y CTA.
 5. **Tarjetas apiladas**: composición sticky de pantallas/casos; al scrollear, cada tarjeta avanza, se escala y deja paso a otra. Los datos e imágenes vienen de proyectos destacados en CMS; fallback si no hay proyectos.
 6. **Portfolio**: galería horizontal controlada por scroll vertical en desktop, con cards grandes y animaciones scrub; en mobile carrusel swipe accesible sin secuestrar scroll. Solo proyectos publicados, destacados y ordenados desde CMS. Links a `/proyectos/[slug]`.
@@ -105,7 +107,7 @@ Usar Server Components para lectura pública y metadatos; Client Components solo
 13. **Contacto**: formulario Nombre, Email, Servicio, Presupuesto estimado, Mensaje, consentimiento; botón WhatsApp con número configurable; validación, protección anti-spam, estados de carga/éxito/error, almacenamiento de lead y aviso de correo opcional.
 14. **Footer**: logo, navegación, contacto, redes, privacidad y términos. Datos reales desde configuración.
 
-Las secciones se deben poder activar/desactivar, ordenar y editar desde el CMS. El contenido no debe estar acoplado a GSAP. En `prefers-reduced-motion` se muestran todas las secciones sin pin ni transiciones invasivas.
+Las secciones se deben poder activar/desactivar, ordenar y editar desde el CMS. El contenido no debe estar acoplado a GSAP. La home monta su coreografía automáticamente en ambos valores de `prefers-reduced-motion`; las variantes compactas y los pins dependen de la geometría y del puntero. Ver [política de movimiento](docs/GSAP-PLAYBOOK.md#política-de-movimiento-de-la-home).
 
 ## 6. Páginas públicas adicionales
 
@@ -126,7 +128,9 @@ Las secciones se deben poder activar/desactivar, ordenar y editar desde el CMS. 
 
 `projects/{id}`: slug único, title, summary, description, category, technologies[], coverMediaId, galleryMediaIds[], clientName, projectUrl, featured, sortOrder, status draft/published/archived, seo, timestamps.
 
-`services/{id}`: slug, name, summary, longDescription, icon, features[], priceMode fixed/from/quote, amountMinor (entero), currency, featured, sortOrder, status, seo, timestamps.
+`services/{id}`: slug, name, summary, longDescription, icon, features[], alcance, público, exclusiones, FAQ, área opcional del brief, precio directo de respaldo (fixed/from/quote), featured, sortOrder, status, seo, timestamps.
+
+`plans/{id}`: slug, serviceSlug, title, summary, inclusions[], exclusions[], priceMode fixed/from/quote, amountMinor (entero), currency, featured, sortOrder, status, timestamps. Cada servicio puede tener varios planes. El precio se edita en el plan y se reutiliza en la home y en Servicios; el precio directo sólo se muestra si no hay planes publicados.
 
 `testimonials/{id}`: quote, authorName, role, organization, consentConfirmed, published, sortOrder.
 
@@ -160,7 +164,7 @@ Las secciones se deben poder activar/desactivar, ordenar y editar desde el CMS. 
 - Firebase Admin y credenciales R2 solo servidor. Reglas Firestore deny-by-default; lectura pública solo de contenido publicado; escritura restringida; no confiar en un simple middleware de cliente.
 - API de leads: validación Zod servidor, honeypot y rate limit efectivo, límites de tamaño, sanitización, registro de errores sin filtrar PII. Protección contra CSRF según estrategia de autenticación.
 - R2: firma presigned URL restringida por tamaño, MIME y prefijo, verificación posterior y política CORS mínima; no permitir subir SVG arbitrarios sin sanitización.
-- Accesibilidad: foco visible, contraste AA, labels, errores de formularios, navegación teclado, reduced motion, skip link.
+- Accesibilidad: foco visible, contraste AA, labels, errores de formularios, navegación por teclado y skip link.
 - SEO: SSR/ISR según estrategia, metadata, OpenGraph, canonical, sitemap, robots, JSON-LD pertinente, optimización de imágenes.
 - Rendimiento: imágenes AVIF/WebP cuando sea posible, lazy-load, next/image para fuentes compatibles, control de CLS, GSAP cleanup, sin efectos 3D pesados en mobile.
 - Tests: unitarios de validaciones y contenido, integración de CRUD/adapters, E2E login/admin/crear/publicar/mostrar proyecto, tema, contacto, responsive, navegación, accesibilidad.
@@ -173,7 +177,7 @@ Las secciones se deben poder activar/desactivar, ordenar y editar desde el CMS. 
 
 **Fase 2 — Home estática fiel:** reconstruir Dark y Light con los SVG/PNG reales; secciones completas con contenido placeholder claramente marcado; desktop/mobile. No usar capturas como UI. Entrega: screenshots Playwright y revisión visual.
 
-**Fase 3 — Motion GSAP:** implementar intro, split reveal, transición escalera, sticky stack, horizontal gallery, timeline; reduced motion y fallback mobile. Entrega: sin overflow, sin pins rotos, sin warnings de hidratación.
+**Fase 3 — Motion GSAP:** implementar intro, split reveal, transición escalera, sticky stack, horizontal gallery y timeline; variante móvil animada y paridad entre preferencias del sistema. Entrega: sin overflow, sin pins rotos, sin warnings de hidratación.
 
 **Fase 4 — Infraestructura datos:** inicializar Firebase cliente/servidor, esquemas, repositorios tipados, reglas, índices, seed local seguro, preview con mocks si faltan credenciales. Entrega: pruebas de permisos y CRUD.
 

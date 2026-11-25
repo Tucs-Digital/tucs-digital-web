@@ -1,0 +1,14 @@
+viewport,entrada,altura util antes px,altura util despues px,desborde antes px,desborde despues px,triggers antes,triggers despues,pins antes,pins despues,geometria de pins,variacion de rango sin pin
+320x700,touch,645,627,8,0,29,29,0,0,identica,tucs-footer-reveal por mayor altura del brief
+360x800,touch,727,727,0,0,29,29,0,0,identica,ninguna
+375x812,touch,739,739,0,0,29,29,0,0,identica,ninguna
+390x844,touch,771,771,0,0,29,29,0,0,identica,ninguna
+430x932,touch,859,859,0,0,29,29,0,0,identica,ninguna
+768x1024,touch,951,951,0,0,27,27,0,0,identica,ninguna
+1024x768,mouse,695,695,0,0,22,22,5,5,identica,ninguna
+1152x720,mouse,647,647,0,0,22,22,5,5,identica,ninguna
+1280x800,mouse,727,727,0,0,22,22,5,5,identica,ninguna
+1440x900,mouse,827,827,0,0,22,22,5,5,identica,ninguna
+1920x1080,mouse,1007,1007,0,0,22,22,5,5,identica,ninguna
+844x390,touch,317,317,0,0,27,27,0,0,identica,ninguna
+1024x768,touch,695,695,0,0,27,27,0,0,identica,ninguna

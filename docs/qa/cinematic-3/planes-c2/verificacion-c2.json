@@ -1,0 +1,206 @@
+[
+  {
+    "viewport": {
+      "width": 320,
+      "height": 700
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 430,
+      "height": 932
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "touch": false,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1152,
+      "height": 720
+    },
+    "touch": false,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "touch": false,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "touch": false,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "touch": false,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "touch": false,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "touch": false,
+    "preference": "reduce",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "motion": [
+      [
+        -400,
+        -50,
+        0,
+        -50,
+        -400
+      ],
+      [
+        -400,
+        -50,
+        0,
+        -50,
+        -400
+      ]
+    ]
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touch": true,
+    "preference": "no-preference",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touch": true,
+    "preference": "reduce",
+    "plans": 3,
+    "overflow": false
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "motion": [
+      [
+        -95,
+        -13,
+        0,
+        -13,
+        -95
+      ],
+      [
+        -95,
+        -13,
+        0,
+        -13,
+        -95
+      ]
+    ]
+  }
+]

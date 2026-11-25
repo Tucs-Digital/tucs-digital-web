@@ -1,0 +1,1217 @@
+{
+  "sizes": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 700
+      },
+      "start": 8331.71875,
+      "length": 1680,
+      "pin": true,
+      "stage": 385,
+      "height": 562,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "start": 8884.75,
+      "length": 1856,
+      "pin": true,
+      "stage": 440,
+      "height": 643,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "start": 8938.421875,
+      "length": 1884,
+      "pin": true,
+      "stage": 447,
+      "height": 652,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "start": 9158.703125,
+      "length": 1958,
+      "pin": true,
+      "stage": 464,
+      "height": 678,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "start": 9604.328125,
+      "length": 2150,
+      "pin": true,
+      "stage": 513,
+      "height": 721,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "start": 8165.5,
+      "length": 2150,
+      "pin": true,
+      "stage": 544,
+      "height": 726,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "start": 7555.71875,
+      "length": 1782,
+      "pin": true,
+      "stage": 484,
+      "height": 623,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "start": 7541.015625,
+      "length": 1680,
+      "pin": true,
+      "stage": 454,
+      "height": 584,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "start": 8235.640625,
+      "length": 1856,
+      "pin": true,
+      "stage": 504,
+      "height": 649,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "start": 8961.71875,
+      "length": 2088,
+      "pin": true,
+      "stage": 544,
+      "height": 721,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "start": 9600.78125,
+      "length": 2150,
+      "pin": true,
+      "stage": 544,
+      "height": 721,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "start": 4271.359375,
+      "length": 72,
+      "pin": false,
+      "stage": 256,
+      "height": 321,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 640,
+        "height": 420
+      },
+      "start": 6341.40625,
+      "length": 72,
+      "pin": false,
+      "stage": 256,
+      "height": 372,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 560
+      },
+      "start": 6243.625,
+      "length": 1680,
+      "pin": true,
+      "stage": 271,
+      "height": 450,
+      "header": 73,
+      "sceneOverflow": 0,
+      "pageOverflow": 0
+    }
+  ],
+  "parity": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            69,
+            442,
+            314,
+            538
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.512,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            89,
+            433,
+            337,
+            501
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.237,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            56,
+            442,
+            310,
+            512
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Lanzamiento",
+          "counter": "04 / 04",
+          "reading": [
+            74,
+            427,
+            336,
+            530
+          ],
+          "camera": [
+            -0.11766,
+            30
+          ],
+          "gates": [
+            -30,
+            -180,
+            -350
+          ],
+          "route": 30.481,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            56,
+            442,
+            310,
+            512
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            89,
+            433,
+            337,
+            501
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.237,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            69,
+            442,
+            314,
+            538
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.512,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "reducedMotion": "reduce",
+      "states": [
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            69,
+            442,
+            314,
+            538
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.512,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            89,
+            433,
+            337,
+            501
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.237,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            56,
+            442,
+            310,
+            512
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Lanzamiento",
+          "counter": "04 / 04",
+          "reading": [
+            74,
+            427,
+            336,
+            530
+          ],
+          "camera": [
+            -0.11766,
+            30
+          ],
+          "gates": [
+            -30,
+            -180,
+            -350
+          ],
+          "route": 30.481,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            56,
+            442,
+            310,
+            512
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            89,
+            433,
+            337,
+            501
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.237,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            69,
+            442,
+            314,
+            538
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.512,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            69,
+            442,
+            314,
+            538
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.512,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            89,
+            433,
+            337,
+            501
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.237,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            56,
+            442,
+            310,
+            512
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Lanzamiento",
+          "counter": "04 / 04",
+          "reading": [
+            74,
+            427,
+            336,
+            530
+          ],
+          "camera": [
+            -0.11766,
+            30
+          ],
+          "gates": [
+            -30,
+            -180,
+            -350
+          ],
+          "route": 30.481,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            56,
+            442,
+            310,
+            512
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            89,
+            433,
+            337,
+            501
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.237,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            69,
+            442,
+            314,
+            538
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.512,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            694,
+            387,
+            1065,
+            462
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.454,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            777,
+            366,
+            1146,
+            440
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.355,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            650,
+            387,
+            1045,
+            466
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.731,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Lanzamiento",
+          "counter": "04 / 04",
+          "reading": [
+            735,
+            355,
+            1125,
+            434
+          ],
+          "camera": [
+            -0.11766,
+            30
+          ],
+          "gates": [
+            -30,
+            -180,
+            -350
+          ],
+          "route": 30.3411,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            650,
+            387,
+            1045,
+            466
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 176.731,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            777,
+            366,
+            1146,
+            440
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 318.355,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            694,
+            387,
+            1065,
+            462
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 450.454,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "theme": "dark",
+      "reducedMotion": "no-preference",
+      "states": [
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            372,
+            292,
+            719,
+            364
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 446.771,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            402,
+            267,
+            754,
+            342
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 312.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            351,
+            262,
+            713,
+            340
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 169.581,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Lanzamiento",
+          "counter": "04 / 04",
+          "reading": [
+            381,
+            234,
+            752,
+            311
+          ],
+          "camera": [
+            -0.11766,
+            30
+          ],
+          "gates": [
+            -30,
+            -180,
+            -350
+          ],
+          "route": 30.6614,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Desarrollo",
+          "counter": "03 / 04",
+          "reading": [
+            351,
+            262,
+            713,
+            340
+          ],
+          "camera": [
+            0.254195,
+            270
+          ],
+          "gates": [
+            225,
+            -125,
+            -410
+          ],
+          "route": 169.581,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Diseño",
+          "counter": "02 / 04",
+          "reading": [
+            402,
+            267,
+            754,
+            342
+          ],
+          "camera": [
+            -0.713419,
+            62
+          ],
+          "gates": [
+            -140,
+            -255,
+            -440
+          ],
+          "route": 312.727,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        },
+        {
+          "name": "Estrategia",
+          "counter": "01 / 04",
+          "reading": [
+            372,
+            292,
+            719,
+            364
+          ],
+          "camera": [
+            0.372703,
+            -80
+          ],
+          "gates": [
+            -65,
+            -330,
+            -520
+          ],
+          "route": 446.771,
+          "forks": [
+            "1px",
+            "1px",
+            "1px"
+          ]
+        }
+      ]
+    }
+  ],
+  "travel": [
+    {
+      "scroll": 9355,
+      "name": "Estrategia",
+      "forks": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    },
+    {
+      "scroll": 9903,
+      "name": "Diseño",
+      "forks": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    },
+    {
+      "scroll": 10334,
+      "name": "Desarrollo",
+      "forks": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    },
+    {
+      "scroll": 10764,
+      "name": "Lanzamiento",
+      "forks": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    },
+    {
+      "scroll": 11091,
+      "name": "Lanzamiento",
+      "forks": [
+        "0px",
+        "0px",
+        "0px"
+      ]
+    },
+    {
+      "scroll": 11298,
+      "name": "Lanzamiento",
+      "forks": [
+        "0px",
+        "0px",
+        "0px"
+      ]
+    },
+    {
+      "scroll": 10764,
+      "name": "Lanzamiento",
+      "forks": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    },
+    {
+      "scroll": 10334,
+      "name": "Desarrollo",
+      "forks": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    },
+    {
+      "scroll": 9903,
+      "name": "Diseño",
+      "forks": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "longtask",
+      "start": 8099.5,
+      "duration": 1101
+    }
+  ]
+}

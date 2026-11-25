@@ -1,6 +1,8 @@
 # Firebase · Infraestructura y activación
 
-La web pública sigue leyendo el documento editorial local. El SDK web se inicializa sólo al llamar a un adaptador desde el navegador. El Admin SDK se inicializa sólo al verificar una operación privada en el servidor. Compilar la aplicación no abre una conexión ni crea colecciones en Firebase.
+**C2 · Proyectos, Servicios y Planes en emulador.** Con `npm run dev:cms-local`, `/`, `/proyectos`, `/servicios` y sus detalles consultan las proyecciones publicadas desde servidor. El perfil normal y el build no consultan esos catálogos en Firebase real. C2 añade `/admin/planes` en el perfil local y los precios enlazados en la home y en Servicios. Los cambios actuales de reglas e índices sólo se prueban localmente; no se desplegaron a `tucs-app`. Ver [Proyectos](qa/cinematic-3/proyectos-b2.md), [Servicios](qa/cinematic-3/servicios-c1.md) y [Planes](qa/cinematic-3/planes-c2.md).
+
+El SDK web se inicializa sólo al llamar a un adaptador desde el navegador. El Admin SDK vive exclusivamente en servidor. Compilar la aplicación no abre una conexión ni crea colecciones en Firebase.
 
 ## Variables y entornos
 
@@ -22,14 +24,15 @@ En Vercel, definir las cuatro variables públicas **antes del build**, y las tre
 ## Archivos y modelo inicial
 
 - `src/lib/firebase/client.ts`: `getClientAuth()` y `getClientFirestore()`, con `client-only`; `admin.ts` y `admin-config.ts`: credencial y servicios Admin con `server-only`. Cada SDK reutiliza su app nombrada en su propio registro, también al recargar módulos localmente.
-- `src/lib/firebase/collections.ts`: contratos de documentos. `published.ts`: referencias y consultas públicas modulares; no ejecuta una lectura al importar el módulo. La home aún no las consume.
+- `src/lib/firebase/collections.ts`: contratos de documentos. `published.ts`: referencias y consultas públicas client-only; no ejecuta una lectura al importar el módulo. B1 no usa esos helpers para SSR.
 - `projects/{slug}`: `title`, `summary`, `featured`, `sortOrder` y campos de publicación. El identificador es el slug único.
 - `services/{slug}`: `name`, `summary`, `sortOrder`, `priceMode`, `amountMinor`, `currency` y campos de publicación. En `quote`, importe y moneda son `null`. En `fixed`/`from`, el importe es un entero no negativo en unidades menores, con moneda de tres letras.
+- `plans/{slug}`: `serviceSlug`, `title`, `summary`, `inclusions`, `exclusions`, `sortOrder`, `featured` y los mismos campos de precio y publicación. Sólo el servidor lee esta colección, incluso para la web pública: así se oculta un plan cuando su servicio no está publicado.
 - `siteSettings/global`: `name`, `description` y campos de publicación. Sólo contenido público; nunca secretos ni ajustes internos. No se permite listar ni eliminar este singleton desde el SDK web.
 - `users/{uid}`: la membresía administrativa se identifica por **UID de Firebase Auth**, con `role: "admin"` y `active: true`. Ningún cliente puede leer, listar o escribir esta colección, ni siquiera un administrador.
 - Campos comunes de contenido: `status` (`draft`, `published`, `archived`), `createdAt`, `updatedAt`. Usar `serverTimestamp()` para ambos al crear y sólo para `updatedAt` al actualizar. Las reglas mantienen `createdAt` inmutable y las claves de cada esquema están acotadas.
 
-Firestore aplica reglas al **documento entero**, no oculta campos. Esta fase admite un solo estado por documento: pasar a borrador o archivar retira el documento de las lecturas públicas. El futuro editor con borrador simultáneo deberá mantener las revisiones privadas en documentos separados y publicar sólo la proyección pública. No introducir notas internas o versiones de borrador dentro de un documento publicado.
+Firestore aplica reglas al **documento entero**, no oculta campos. Proyectos, Servicios y Planes separan su borrador privado en `{catalogo}/{slug}/editorial/draft` y publican sólo una proyección validada. El SDK web no escribe ninguno de estos catálogos en las reglas locales de C2. Configuración conserva su modelo anterior. No introducir notas internas ni borradores dentro de un documento publicado.
 
 ## Frontera de autorización
 
@@ -37,7 +40,7 @@ Firestore aplica reglas al **documento entero**, no oculta campos. Esta fase adm
 2. El handler Node valida origen, token Firebase (incluida revocación), login reciente de hasta 5 minutos y membresía activa leída con Admin SDK. No acepta un rol/UID declarado por el navegador. Sólo entonces emite una cookie de sesión de 8 horas `HttpOnly`, `SameSite=Strict`, `Path=/`, sin `Domain`; en producción es `Secure` con prefijo `__Host-`. El helper cierra la sesión transitoria del SDK web. La cookie del CMS no autentica llamadas directas al SDK web de Firestore.
 3. `GET /api/admin/session` vuelve a verificar cookie, revocación y membresía; devuelve sólo UID y rol, con `no-store`. `DELETE` de mismo origen expira la cookie de ese navegador, no revoca todas las sesiones en otros dispositivos. `POST`/`DELETE` sin `Origin` o con origen ajeno se rechazan. Ausencia de sesión → `401`; falta de autorización → `403`; fallo de infraestructura → `503` genérico.
 4. `src/app/admin/(protected)/layout.tsx` y la consulta de datos del panel aplican `requireAdminPage()`. `/admin` redirige a `/admin/login` sin sesión y presenta el panel a una cuenta autorizada. `GET /api/admin/access` mantiene la sonda privada para el smoke (`204` autorizado, `401/403` denegado, `503` si no puede verificar). Cada acción, handler o acceso a datos privados debe aplicar su propia autorización. El Admin SDK **no está sujeto a Firestore Rules**.
-5. `firestore.rules` sólo permite lectura anónima de contenido `published`. Para listas usar `where("status", "==", "published")`: las reglas no son filtros. El registro activo de `users/{uid}` autoriza lectura editorial y escritura con esquema válido. Ni una cuenta autenticada sin registro, ni un claim de rol del cliente, ni una membresía inactiva otorgan acceso. Las demás colecciones y subcolecciones quedan denegadas.
+5. `firestore.rules` sólo permite lectura anónima de las proyecciones `published` de Proyectos y Servicios, y del singleton público de Configuración. Para listas usar `where("status", "==", "published")`: las reglas no son filtros. El registro activo de `users/{uid}` autoriza lectura editorial; la escritura web con esquema válido se conserva para Configuración. En las reglas locales de C2, Proyectos, Servicios y Planes se guardan y publican exclusivamente por transacción de servidor. Ni una cuenta autenticada sin registro, ni un claim de rol del cliente, ni una membresía inactiva otorgan acceso. Las demás colecciones y subcolecciones quedan denegadas.
 
 ## Validación local
 

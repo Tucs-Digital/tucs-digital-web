@@ -1,0 +1,872 @@
+{
+  "geometries": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 700
+      },
+      "range": 364,
+      "top": 662,
+      "start": 589,
+      "end": 953,
+      "height": 627,
+      "width": 320,
+      "sectionHeight": 628,
+      "overflow": 0,
+      "lenis": false,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 1
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "range": 416,
+      "top": 605,
+      "start": 532,
+      "end": 948,
+      "height": 727,
+      "width": 360,
+      "sectionHeight": 728,
+      "overflow": 0,
+      "lenis": false,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 1
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "range": 422,
+      "top": 613,
+      "start": 540,
+      "end": 962,
+      "height": 739,
+      "width": 375,
+      "sectionHeight": 740,
+      "overflow": 0,
+      "lenis": false,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 1
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "range": 439,
+      "top": 621,
+      "start": 548,
+      "end": 987,
+      "height": 771,
+      "width": 390,
+      "sectionHeight": 772,
+      "overflow": 0,
+      "lenis": false,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 1
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "range": 470,
+      "top": 646,
+      "start": 573,
+      "end": 1043,
+      "height": 859,
+      "width": 430,
+      "sectionHeight": 860,
+      "overflow": 0,
+      "lenis": false,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 1
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "range": 470,
+      "top": 536,
+      "start": 463,
+      "end": 933,
+      "height": 951,
+      "width": 768,
+      "sectionHeight": 952,
+      "overflow": 0,
+      "lenis": false,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 1
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "range": 399,
+      "top": 523,
+      "start": 450,
+      "end": 849,
+      "height": 695,
+      "width": 1024,
+      "sectionHeight": 696,
+      "overflow": 0,
+      "lenis": true,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 5
+    },
+    {
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "range": 374,
+      "top": 561,
+      "start": 488,
+      "end": 862,
+      "height": 647,
+      "width": 1152,
+      "sectionHeight": 648,
+      "overflow": 0,
+      "lenis": true,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 5
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "range": 416,
+      "top": 599,
+      "start": 526,
+      "end": 942,
+      "height": 727,
+      "width": 1280,
+      "sectionHeight": 728,
+      "overflow": 0,
+      "lenis": true,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 5
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "range": 468,
+      "top": 652,
+      "start": 579,
+      "end": 1047,
+      "height": 827,
+      "width": 1440,
+      "sectionHeight": 828,
+      "overflow": 0,
+      "lenis": true,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 5
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "range": 470,
+      "top": 827,
+      "start": 754,
+      "end": 1224,
+      "height": 1007,
+      "width": 1920,
+      "sectionHeight": 1008,
+      "overflow": 0,
+      "lenis": true,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 5
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "range": 0,
+      "top": 545,
+      "start": 170,
+      "end": 735,
+      "height": 338.03125,
+      "width": 844,
+      "sectionHeight": 339.03125,
+      "overflow": 0,
+      "lenis": false,
+      "title": "Diseño × Desarrollo",
+      "overflowTitle": 0,
+      "pins": 0
+    }
+  ],
+  "frames": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobile": true,
+      "theme": "dark",
+      "mode": "no-preference",
+      "g": {
+        "range": 439,
+        "top": 621,
+        "start": 548,
+        "end": 987,
+        "height": 771,
+        "width": 390,
+        "sectionHeight": 772,
+        "overflow": 0,
+        "lenis": false,
+        "title": "Diseño × Desarrollo",
+        "overflowTitle": 0,
+        "pins": 1
+      },
+      "steps": [
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.49,
+          "paños": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.65,
+          "paños": [
+            -40,
+            -22,
+            -9,
+            -2,
+            0
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.95,
+          "paños": [
+            -101,
+            -101,
+            -101,
+            -101,
+            -97
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobile": true,
+      "theme": "dark",
+      "mode": "reduce",
+      "g": {
+        "range": 439,
+        "top": 621,
+        "start": 548,
+        "end": 987,
+        "height": 771,
+        "width": 390,
+        "sectionHeight": 772,
+        "overflow": 0,
+        "lenis": false,
+        "title": "Diseño × Desarrollo",
+        "overflowTitle": 0,
+        "pins": 1
+      },
+      "steps": [
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.49,
+          "paños": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.65,
+          "paños": [
+            -40,
+            -22,
+            -9,
+            -2,
+            0
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.95,
+          "paños": [
+            -101,
+            -101,
+            -101,
+            -101,
+            -97
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobile": true,
+      "theme": "light",
+      "mode": "no-preference",
+      "g": {
+        "range": 439,
+        "top": 621,
+        "start": 548,
+        "end": 987,
+        "height": 771,
+        "width": 390,
+        "sectionHeight": 772,
+        "overflow": 0,
+        "lenis": false,
+        "title": "Diseño × Desarrollo",
+        "overflowTitle": 0,
+        "pins": 1
+      },
+      "steps": [
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.49,
+          "paños": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.65,
+          "paños": [
+            -40,
+            -22,
+            -9,
+            -2,
+            0
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.95,
+          "paños": [
+            -101,
+            -101,
+            -101,
+            -101,
+            -97
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": false,
+      "theme": "dark",
+      "mode": "no-preference",
+      "g": {
+        "range": 468,
+        "top": 652,
+        "start": 579,
+        "end": 1047,
+        "height": 827,
+        "width": 1440,
+        "sectionHeight": 828,
+        "overflow": 0,
+        "lenis": true,
+        "title": "Diseño × Desarrollo",
+        "overflowTitle": 0,
+        "pins": 5
+      },
+      "steps": [
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.49,
+          "paños": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.65,
+          "paños": [
+            -40,
+            -22,
+            -10,
+            -2,
+            0
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.95,
+          "paños": [
+            -101,
+            -101,
+            -101,
+            -101,
+            -97
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mobile": true,
+      "theme": "dark",
+      "mode": "no-preference",
+      "g": {
+        "range": 0,
+        "top": 545,
+        "start": 170,
+        "end": 735,
+        "height": 338.03125,
+        "width": 844,
+        "sectionHeight": 339.03125,
+        "overflow": 0,
+        "lenis": false,
+        "title": "Diseño × Desarrollo",
+        "overflowTitle": 0,
+        "pins": 0
+      },
+      "steps": [
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.49,
+          "paños": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.65,
+          "paños": [
+            -40,
+            -22,
+            -10,
+            -2,
+            0
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.95,
+          "paños": [
+            -101,
+            -101,
+            -101,
+            -101,
+            -97
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 640,
+        "height": 420
+      },
+      "mobile": false,
+      "theme": "dark",
+      "mode": "no-preference",
+      "g": {
+        "range": 0,
+        "top": 683,
+        "start": 280,
+        "end": 1071,
+        "height": 546.4375,
+        "width": 640,
+        "sectionHeight": 547.4375,
+        "overflow": 0,
+        "lenis": false,
+        "title": "Diseño × Desarrollo",
+        "overflowTitle": 0,
+        "pins": 0
+      },
+      "steps": [
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.49,
+          "paños": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0.65,
+          "paños": [
+            -40,
+            -22,
+            -10,
+            -2,
+            0
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.95,
+          "paños": [
+            -101,
+            -101,
+            -101,
+            -101,
+            -97
+          ],
+          "cover": "hidden"
+        },
+        {
+          "fraction": 0.34,
+          "paños": [
+            0,
+            0,
+            8,
+            25,
+            52
+          ],
+          "cover": "visible"
+        },
+        {
+          "fraction": 0,
+          "paños": [
+            101,
+            101,
+            101,
+            101,
+            101
+          ],
+          "cover": "visible"
+        }
+      ]
+    }
+  ],
+  "touch": [
+    {
+      "label": "Cubierta",
+      "n": 540,
+      "stageTop": 81
+    },
+    {
+      "label": "Entrada escalonada",
+      "n": 703,
+      "stageTop": 73
+    },
+    {
+      "label": "Paños unidos",
+      "n": 768,
+      "stageTop": 73
+    },
+    {
+      "label": "Apertura",
+      "n": 870,
+      "stageTop": 73
+    },
+    {
+      "label": "Vacío TUCS",
+      "n": 1093,
+      "stageTop": -33
+    },
+    {
+      "label": "Reversa",
+      "n": 696,
+      "stageTop": 73
+    },
+    {
+      "label": "Vuelta al Hero",
+      "n": 0,
+      "stageTop": 621
+    }
+  ],
+  "shifts": []
+}
