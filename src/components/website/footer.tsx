@@ -35,7 +35,7 @@ export function Footer({ services }: { services: readonly Pick<PublishedService,
   return (
     <footer className="site-footer">
       <FooterWaves />
-      <div className="footer-shell footer-inner">
+      <div className="shell footer-inner">
         <div className="footer-identity">
           <Brand />
           <p className="footer-discipline">{site.discipline}<br />que impulsa negocios.</p>
@@ -63,7 +63,7 @@ export function Footer({ services }: { services: readonly Pick<PublishedService,
           </nav>}
         </div>
       </div>
-      <div className="footer-shell footer-bottom">
+      <div className="shell footer-bottom">
         <small>© {new Date().getUTCFullYear()} {site.name}. Todos los derechos reservados.</small>
         <div className="footer-legal"><span>Política de privacidad</span><span>Términos y condiciones</span></div>
       </div>

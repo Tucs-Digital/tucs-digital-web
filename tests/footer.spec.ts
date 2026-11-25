@@ -4,6 +4,38 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chooseTheme } from "./header-controls";
 
+test("las dos filas del footer comparten márgenes con el navbar y Contacto", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    for (const width of [320, 640, 768, 1265, 1600, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const layout = await page.evaluate(() => {
+        const bounds = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+        const edges = (selector: string) => {
+          const { left, right } = bounds(selector);
+          return [left, right];
+        };
+        return {
+          header: edges(".header-inner"),
+          contact: edges(".section-contact .home-row"),
+          top: edges(".footer-inner"),
+          bottom: edges(".footer-bottom"),
+          legalRight: bounds(".footer-legal").right,
+          returnLeft: bounds(".footer-return").left,
+          scrollWidth: document.documentElement.scrollWidth,
+        };
+      });
+      expect(layout.top, `${width}px: columnas`).toEqual(layout.contact);
+      expect(layout.bottom, `${width}px: separador legal`).toEqual(layout.contact);
+      expect(layout.header, `${width}px: navbar`).toEqual(layout.contact);
+      expect(layout.legalRight, `${width}px: botón fuera del texto`).toBeLessThanOrEqual(layout.returnLeft);
+      expect(layout.scrollWidth).toBe(width);
+    }
+  } finally { await context.close(); }
+});
+
 test("el footer usa los glifos oficiales y conserva los enlaces sin JavaScript", async ({ browser, baseURL, request }) => {
   for (const file of ["whatsapp-black.svg", "whatsapp-white.svg", "instagram-black.svg", "instagram-white.svg"]) {
     const asset = await request.get(`/assets/brands/${file}`);
