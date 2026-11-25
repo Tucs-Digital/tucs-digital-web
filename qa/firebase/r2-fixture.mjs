@@ -11,6 +11,10 @@ createServer(async (request, response) => {
   }
   if (request.method === "PUT") {
     if (request.headers["if-none-match"] !== "*" || request.headers["content-type"] !== "image/webp") return response.writeHead(400).end();
+    // R2 requires Content-Length on single-object PUTs; chunked transfer isn't accepted.
+    const declared = request.headers["content-length"];
+    if (!/^[1-9]\d*$/.test(declared ?? "") || request.headers["transfer-encoding"]) return response.writeHead(411).end();
+    if (Number(declared) > 2 * 1024 * 1024) return response.writeHead(413).end();
     if (objects.has(request.url)) return response.writeHead(412).end();
     const chunks = [];
     let length = 0;
@@ -21,6 +25,7 @@ createServer(async (request, response) => {
         chunks.push(chunk);
       }
     } catch { return response.writeHead(400).end(); }
+    if (length !== Number(declared)) return response.writeHead(400).end();
     const data = Buffer.concat(chunks);
     if (data.toString("ascii", 8, 12) !== "WEBP") return response.writeHead(415).end();
     objects.set(request.url, data);

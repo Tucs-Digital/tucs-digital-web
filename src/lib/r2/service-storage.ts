@@ -36,14 +36,22 @@ export function serviceImageStore() {
   return {
     async object(key: string, { data, signal }: { data?: Uint8Array<ArrayBuffer>; signal?: AbortSignal } = {}) {
       const path = key.split("/").map(encodeURIComponent).join("/");
+      const url = `${origin}/${bucket}/${path}`;
       const options = {
-        method: data ? "PUT" : "GET",
         signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(7000)]) : AbortSignal.timeout(7000),
         redirect: "error",
         cache: "no-store",
-        ...(data ? { body: data, headers: { "Content-Type": "image/webp", "If-None-Match": "*" }, aws: { allHeaders: true } } : {}),
       } as const;
-      return signed.fetch(`${origin}/${bucket}/${path}`, options);
+      if (!data) return signed.fetch(url, { ...options, method: "GET" });
+
+      // Next can rebuild a Request body as a chunked stream. R2 requires a fixed length for PutObject.
+      const { headers } = await signed.sign(url, {
+        method: "PUT",
+        body: data,
+        headers: { "Content-Type": "image/webp", "Content-Length": String(data.byteLength), "If-None-Match": "*" },
+        aws: { allHeaders: true },
+      });
+      return fetch(url, { ...options, method: "PUT", headers, body: data });
     },
   };
 }

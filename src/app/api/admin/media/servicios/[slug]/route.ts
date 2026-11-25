@@ -29,7 +29,10 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/adm
     const id = randomUUID(), key = serviceImageKey(slug, id);
     const put = await bucket.object(key, { data, signal: request.signal });
     await put.body?.cancel().catch(() => {});
-    if (!put.ok) return reply("No se pudo guardar la imagen en R2.", 503);
+    if (!put.ok) {
+      console.warn("[service-media] R2 PutObject rejected", { status: put.status });
+      return reply("No se pudo guardar la imagen en R2.", 503);
+    }
 
     await db.runTransaction(async tx => {
       const [membership, entry] = await tx.getAll(db.doc(`users/${uid}`), service);
