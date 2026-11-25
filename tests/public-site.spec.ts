@@ -67,17 +67,21 @@ test("navegación de escritorio y destinos de los CTA", async ({ page }) => {
 test("hero, logos y navegación caben en móvil, tablet y escritorio", async ({ page }, testInfo) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  for (const width of [360, 390, 430, 768, 1024, 1280, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const [width, height] of [
+    [320, 700], [360, 800], [375, 812], [390, 844], [430, 932], [768, 1024],
+    [1024, 768], [1152, 720], [1280, 800], [1440, 900], [1920, 1080],
+  ]) {
+    await page.setViewportSize({ width, height });
     const layout = await page.evaluate(() => {
       const title = document.querySelector("h1")!.getBoundingClientRect();
       const header = document.querySelector("header")!.getBoundingClientRect();
+      const viewportWidth = document.documentElement.clientWidth;
       return {
-        overflow: document.documentElement.scrollWidth - window.innerWidth,
-        titleVisible: title.left >= 0 && title.right <= window.innerWidth && title.top >= header.bottom,
+        overflow: document.documentElement.scrollWidth - viewportWidth,
+        titleVisible: title.left >= 0 && title.right <= viewportWidth && title.top >= header.bottom,
       };
     });
-    expect(layout, `layout a ${width}px`).toEqual({ overflow: 0, titleVisible: true });
+    expect(layout, `layout a ${width} × ${height}`).toEqual({ overflow: 0, titleVisible: true });
     if (width === 390 || width === 1440) {
       for (const theme of ["dark", "light"]) {
         await page.getByRole("combobox", { name: "Tema de apariencia" }).selectOption(theme);

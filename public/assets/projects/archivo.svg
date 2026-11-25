@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <defs>
+    <pattern id="riso" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.15" fill="#38184f" fill-opacity=".5"/></pattern>
+  </defs>
+  <path fill="#eb9d82" d="M0 0h1440v900H0z"/>
+  <path fill="#652d71" d="M690 0h750v900H690z"/>
+  <circle cx="1148" cy="450" r="405" fill="#eaaa96"/>
+  <circle cx="1148" cy="450" r="362" fill="url(#riso)"/>
+  <path fill="#391b4b" d="M762 900V403h150v497zm236 0V234h150v666zm236 0V95h150v805z"/>
+  <path stroke="#f9cfac" stroke-width="4" d="M690 0v900M749 617h631M749 653h631M749 689h631"/>
+  <g fill="#391b4b">
+    <text x="70" y="131" font-family="monospace" font-size="18" letter-spacing="4">CULTURA / FICHA DEMO</text>
+    <text x="64" y="420" font-family="Arial,sans-serif" font-size="131" letter-spacing="-10" font-weight="700">Archivo</text>
+    <text x="68" y="536" font-family="Georgia,serif" font-size="120" letter-spacing="-8" font-style="italic">abierto.</text>
+    <text x="70" y="759" font-family="monospace" font-size="16" letter-spacing="3">COLECCIÓN CONCEPTUAL</text>
+    <path d="M70 783h523v1H70z"/>
+  </g>
+</svg>

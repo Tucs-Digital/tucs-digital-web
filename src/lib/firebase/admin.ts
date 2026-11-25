@@ -3,7 +3,7 @@ import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { getFirebaseAdminConfig } from "./admin-config";
-import { localCmsEnabled } from "./local-cms";
+import { localCmsEnabled, qaCmsEnabled, qaProject } from "./local-cms";
 import { getLocalEditorialStore } from "./local-editorial-store";
 
 function getAdminApp() {
@@ -15,6 +15,11 @@ function getAdminApp() {
 }
 
 export const getAdminAuth = () => {
+  if (qaCmsEnabled()) {
+    const name = "tucs-qa-auth";
+    const app = getApps().find(app => app.name === name) ?? initializeApp({ projectId: qaProject }, name);
+    return getAuth(app);
+  }
   localCmsEnabled(); // Rechaza configuraciones locales inválidas también antes del login.
   return getAuth(getAdminApp());
 };

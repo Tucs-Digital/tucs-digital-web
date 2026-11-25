@@ -11,42 +11,62 @@
     background: radial-gradient(ellipse at 75% 44%, var(--wash), transparent 61%), var(--tucs-bg);
   }
   /* Keep the end of the incoming SVG above the chamber's background. */
-  .pin-spacer:has(> [data-tech="orbit"]):has(+ .pin-spacer > [data-process="chapters"]) {
-    z-index: 1;
+  .scene-rail[data-scene-rail="technology"]:has([data-tech="orbit"]):has(+ .scene-rail [data-process="chapters"]) {
+    position: relative; z-index: 1;
   }
   [data-process="chapters"] .home-row {
     min-height: min(81svh, 45rem); grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr);
     gap: clamp(1rem, 3.5vw, 3.5rem);
   }
   [data-process="chapters"] .section-heading h2 {
-    font-size: clamp(2.6rem, 4.7vw, 5rem); line-height: .99; letter-spacing: -.06em; text-wrap: initial;
+    text-wrap: initial;
   }
   [data-process="chapters"] .process-sequence { height: clamp(20rem, 63svh, 34rem); min-width: 0; }
   [data-process="chapters"] .process-rail { display: none; }
   [data-process="chapters"] .process-space { display: block; position: absolute; inset: 0; pointer-events: none; overflow: clip; }
   .process-camera { position: absolute; inset: 0; transform-style: preserve-3d; }
   .process-grid {
-    position: absolute; inset: 1% -6% -2%; transform: translateY(15%) rotateX(55deg) scale(1.08);
+    position: absolute; inset: -13% -25% -28%; transform: translate3d(0, 22%, -165px) rotateX(60deg);
     background:
       linear-gradient(var(--chapter-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--chapter-line) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: radial-gradient(ellipse, #000, transparent 68%);
-    opacity: .63;
+    background-size: 52px 52px;
+    mask-image: radial-gradient(ellipse, #000 14%, transparent 68%);
+    opacity: .8;
   }
-  .process-rings { position: absolute; inset: 9% 5% 25%; transform-style: preserve-3d; }
-  .process-rings i {
-    position: absolute; inset: 0; border: 1px solid var(--chapter-line); border-radius: 46% 54% 43% 57% / 52% 49% 51% 48%;
-    transform: perspective(720px) rotateY(-29deg) rotateZ(9deg) translateZ(-45px);
-    box-shadow: inset 0 1px 16px var(--wash), 0 0 20px var(--wash);
+  .process-architecture { position: absolute; inset: 5% 9% 14%; transform-style: preserve-3d; }
+  .process-gate {
+    position: absolute; inset: 0; border: 2px solid var(--chapter-line); border-radius: 1.5rem;
+    background: linear-gradient(155deg, var(--wash), transparent 44%);
+    box-shadow: inset 0 0 26px var(--wash), 0 0 24px var(--wash);
   }
-  .process-rings i:nth-child(2) { inset: 10% 9%; transform: perspective(720px) rotateY(34deg) rotateZ(-20deg) translateZ(-110px); }
-  .process-rings i:nth-child(3) { inset: 18% 15%; transform: perspective(720px) rotateY(-32deg) rotateZ(28deg) translateZ(-180px); }
+  .process-gate::after {
+    content: ""; position: absolute; inset: 1rem; border: 1px dashed var(--chapter-line); border-radius: .65rem;
+  }
+  .process-gate-mid { inset: 4% 8%; border-color: var(--tucs-accent); }
+  .process-gate-far { inset: 9% 16%; }
+  .process-scale {
+    position: absolute; top: 12%; left: 6%; width: 24%; display: grid; gap: .85rem;
+    transform: translateZ(-75px); border-left: 1px solid var(--chapter-line); padding-left: .5rem;
+  }
+  .process-scale span { width: 25%; height: 1px; background: var(--chapter-line); }
+  .process-scale span:nth-child(odd) { width: 65%; }
   .process-map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .process-map path { vector-effect: non-scaling-stroke; stroke-width: 2; stroke-linecap: round; }
   .process-course { stroke: var(--chapter-line); opacity: .44; }
   .process-draw, .process-forks path { stroke: var(--tucs-accent); }
   .process-traveller { fill: var(--headline-ink); }
+  .process-outlook { position: absolute; inset: 0; perspective: 640px; }
+  .process-outlook i {
+    position: absolute; top: 88.54%; left: 31.5%; width: 22%; height: 32%;
+    translate: -50% -100%; transform-origin: center bottom;
+    border: 1px solid var(--tucs-accent); border-radius: .55rem;
+    background: repeating-linear-gradient(0deg, transparent 0 13px, var(--chapter-line) 14px 15px),
+      linear-gradient(140deg, var(--wash), var(--chapter-glass));
+    box-shadow: inset 0 -2px var(--tucs-accent), 0 0 27px var(--wash);
+  }
+  .process-outlook i:nth-child(2) { left: 65%; }
+  .process-outlook i:nth-child(3) { left: 91.5%; width: 15%; }
   .process-entry-node { position: absolute; left: 0; top: 59.166666%; width: 0; height: 0; }
   [data-process="chapters"] .process-track {
     display: block; position: absolute; inset: 0; perspective: 940px; isolation: isolate;
@@ -66,13 +86,13 @@
     box-shadow: inset 0 1px var(--chapter-line), 0 0 35px var(--wash), 0 18px 35px color-mix(in srgb, #0a0512 36%, transparent);
   }
   [data-process="chapters"] .process-track h3 {
-    margin-block: .65rem .42rem; font-size: clamp(1.5rem, 2.7vw, 2.8rem); line-height: 1.05;
+    margin-block: .65rem .42rem; font-size: var(--home-subtitle);
   }
   [data-process="chapters"] .process-track h3 span {
     display: block; margin-bottom: .45rem; font: .75rem ui-monospace, monospace; letter-spacing: .14em;
   }
   [data-process="chapters"] .process-track h3 b { display: block; font-weight: inherit; overflow: clip; }
-  [data-process="chapters"] .process-track p { max-width: 29ch; font-size: clamp(.88rem, 1.2vw, 1.05rem); }
+  [data-process="chapters"] .process-track p { max-width: 29ch; }
   [data-process="chapters"] .process-track svg { display: block; }
   [data-process="chapters"] .process-meter {
     position: absolute; inset: auto 0 0; display: grid; grid-template-columns: auto 1fr auto;
@@ -83,4 +103,38 @@
   .process-pips { display: flex; gap: .37rem; }
   .process-pips i { width: .35rem; height: .35rem; border: 1px solid var(--chapter-line); rotate: 45deg; }
   .process-pips .current { background: var(--tucs-accent); }
+
+  [data-cinema="compact"] [data-process="chapters"] {
+    padding-block: clamp(.85rem, 2.6svh, 1.75rem);
+  }
+  [data-cinema="compact"] [data-process="chapters"] .home-row {
+    min-height: min(75svh, 42rem);
+  }
+  [data-cinema="compact"] [data-process="chapters"] .process-sequence {
+    height: auto;
+  }
+  [data-cinema="compact"] [data-process="chapters"] .process-track {
+    position: relative; display: grid; justify-items: center; align-items: start;
+    grid-template-columns: minmax(0, 1fr); min-height: clamp(17rem, 55svh, 34rem);
+    padding-block: clamp(2.6rem, 9svh, 5rem) clamp(3rem, 10svh, 5.5rem); overflow: clip;
+  }
+  [data-cinema="compact"] [data-process="chapters"] .process-track li {
+    position: relative; display: block; grid-area: 1 / 1; inset: auto; padding: 0;
+    width: min(68%, 27rem); overflow-wrap: anywhere;
+  }
+  @media (max-width: 48rem) {
+    [data-cinema="compact"] [data-process="chapters"] .home-row {
+      grid-template-columns: minmax(0, 1fr); align-content: center; gap: .8rem;
+    }
+    [data-cinema="compact"] [data-process="chapters"] .section-heading h2 { max-width: 20ch; }
+  }
+  @media (max-height: 35rem) {
+    [data-cinema="compact"] [data-process="chapters"] .process-track {
+      min-height: 16rem; padding-block: 1.1rem 2.4rem;
+    }
+    [data-cinema="compact"] [data-process="chapters"] .process-meter {
+      background: var(--tucs-bg);
+    }
+  }
+
 }

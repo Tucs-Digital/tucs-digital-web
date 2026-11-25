@@ -47,7 +47,7 @@ test("mutaciones de sesión exigen el mismo Origin; logout sólo expira la cooki
 });
 
 test("los catálogos redirigen al login antes de leer contenido privado", async ({ request }) => {
-  for (const catalog of ["proyectos", "servicios"]) {
+  for (const catalog of ["proyectos", "servicios", "planes"]) {
     for (const path of ["", "/nuevo", "/editar/ejemplo"]) {
       const response = await request.get(`/admin/${catalog}${path}`, { maxRedirects: 0 });
       expect(response.status()).toBe(307);
@@ -57,7 +57,8 @@ test("los catálogos redirigen al login antes de leer contenido privado", async 
 });
 
 test("guardar contenido exige mismo origen y cookie; un rol del formulario no autoriza", async ({ request, baseURL }) => {
-  const url = "/api/admin/catalog/proyectos";
-  expect((await request.post(url, { headers: { Origin: "https://otro.invalid" } })).status()).toBe(403);
-  expect((await request.post(url, { headers: { Origin: baseURL! }, data: { role: "admin" } })).status()).toBe(401);
+  for (const url of ["/api/admin/catalog/proyectos", "/api/admin/catalog/planes"]) {
+    expect((await request.post(url, { headers: { Origin: "https://otro.invalid" } })).status()).toBe(403);
+    expect((await request.post(url, { headers: { Origin: baseURL! }, data: { role: "admin" } })).status()).toBe(401);
+  }
 });

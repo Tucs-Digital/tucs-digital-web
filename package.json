@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "test:firebase-profile": "node --conditions=react-server --experimental-strip-types --test qa/firebase/local-profile.test.mjs",
     "test:cms": "npx --yes firebase-tools@15.37.0 emulators:exec --only firestore --config firebase.editorial-test.json --project demo-tucs-editorial \"node --conditions=react-server --experimental-strip-types --test qa/firebase/editorial.test.mjs\"",
+    "test:projects:e2e": "npx --yes firebase-tools@15.37.0 emulators:exec --only firestore,auth --config firebase.projects-test.json --project demo-tucs-projects \"playwright test --config qa/firebase/playwright.projects.config.ts\"",
     "firebase:check": "node --conditions=react-server --experimental-strip-types --env-file-if-exists=.env.local scripts/check-firebase.mjs",
     "firebase:plan": "node --conditions=react-server --experimental-strip-types --env-file-if-exists=.env.local scripts/firebase-ops/preflight.mjs",
     "firebase:first-admin": "node --conditions=react-server --experimental-strip-types --env-file-if-exists=.env.local scripts/firebase-ops/bootstrap.mjs",

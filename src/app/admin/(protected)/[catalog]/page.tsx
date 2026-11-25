@@ -8,7 +8,7 @@ import { listCatalog } from "@/lib/cms/read";
 export default async function CatalogPage({ params, searchParams }: PageProps<"/admin/[catalog]">) {
   const { catalog } = await params;
   if (!isCatalog(catalog)) notFound();
-  const { despues, guardado } = await searchParams;
+  const { despues } = await searchParams;
   if (Array.isArray(despues)) notFound();
   const { items, next } = await listCatalog(catalog, despues);
   const meta = catalogs[catalog];
@@ -18,10 +18,10 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
     <div className="cms-heading"><h1>{meta.label}</h1>{editable &&
       <Link className="cms-primary" href={`${meta.path}/nuevo`}>Nuevo {meta.singular}</Link>}</div>
     <p className="cms-intro">Orden de presentación ascendente. En caso de empate se usa el slug.</p>
-    {editable && validSlug(guardado) && <p role="status" className="cms-notice">Ficha guardada: {guardado}.</p>}
     <Card>{items.length ? <ul className="cms-records">{items.map(item => <li key={item.id}>
-      <span><strong>{item.title}</strong><small>{item.id}</small></span>
-      <span className="cms-badge">{statusLabels[item.status as keyof typeof statusLabels] ?? "Sin clasificar"}</span>
+      <span><strong>{item.title}</strong><small>{item.id}{item.serviceSlug && ` · Servicio: ${item.serviceSlug}`}</small></span>
+      <span><span className="cms-badge">{statusLabels[item.status as keyof typeof statusLabels] ?? "Sin clasificar"}</span>
+        {item.pending && <small>Cambios sin publicar</small>}</span>
       <span>Orden {item.order}</span>
       {editable && validSlug(item.id) && <Link className="cms-link" href={`${meta.path}/editar/${item.id}`} aria-label={`Editar ${item.title}`}>Editar</Link>}
     </li>)}</ul> : <p>No hay {catalog} en esta página.</p>}

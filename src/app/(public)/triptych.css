@@ -1,0 +1,115 @@
+.section-benefits {
+  --decision-line: color-mix(in srgb, var(--tucs-accent) 48%, var(--tucs-border));
+  --decision-panel: color-mix(in srgb, var(--tucs-accent) 13%, var(--tucs-surface));
+}
+.decision-stage { position: relative; min-width: 0; }
+.decision-light-frame, .decision-threads, .decision-outro { display: none; }
+.decision-planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.decision-plane { min-width: 0; }
+.decision-face {
+  position: relative; display: grid; align-content: space-between; gap: 1.1rem;
+  height: 100%; padding: clamp(1rem, 2vw, 2rem);
+  color: var(--tucs-text); text-align: start;
+  border: 1px solid var(--decision-line); border-radius: .85rem;
+  background: linear-gradient(148deg, var(--decision-panel), var(--tucs-surface) 78%);
+}
+.decision-index { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.decision-index span { color: var(--tucs-muted); font: .7rem ui-monospace, monospace; letter-spacing: .16em; }
+.section-benefits .decision-copy h3 { font-size: var(--home-card); margin-block: 0 .45em; }
+.section-benefits .decision-copy p { color: var(--tucs-muted); font-size: var(--home-body); line-height: var(--home-leading); max-width: 29ch; }
+.decision-edge { position: absolute; inset: auto 7% 0; height: 1px; background: var(--tucs-accent); opacity: .65; }
+
+@media (max-width: 43rem) {
+  .decision-planes { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+}
+
+.section-benefits[data-decision="triptych"] {
+  position: relative; isolation: isolate; clip-path: inset(-65% 0 0);
+  padding-block: clamp(2rem, 6vh, 4rem);
+  background: radial-gradient(ellipse at 59% 51%, var(--decision-panel), transparent 68%), var(--tucs-bg);
+}
+[data-decision="triptych"] .home-row { position: relative; display: grid; gap: clamp(1rem, 4vh, 2.7rem); }
+[data-decision="triptych"] .section-heading h2 { max-width: 24ch; }
+[data-decision="triptych"] .decision-stage { position: static; }
+[data-decision="triptych"] .decision-planes {
+  position: relative; perspective: 920px; isolation: isolate;
+  gap: clamp(1.15rem, 4vw, 4.4rem); padding-inline: clamp(1rem, 4vw, 4.4rem);
+  padding-bottom: 2.5rem;
+}
+[data-decision="triptych"] .decision-face {
+  --beam-x: 50%; --beam-y: 45%;
+  min-height: clamp(12rem, 29vh, 17.5rem);
+  background:
+    radial-gradient(ellipse at var(--beam-x) var(--beam-y), var(--wash), transparent 69%),
+    linear-gradient(148deg, var(--decision-panel), var(--tucs-surface) 78%);
+  box-shadow: 0 16px 40px var(--wash), inset 0 2px var(--wash);
+}
+[data-decision="triptych"] .decision-light-frame {
+  display: block; pointer-events: none; position: absolute; inset: 0; overflow: clip;
+}
+[data-decision="triptych"] .decision-light {
+  position: absolute; inset: 11% 5% -4%;
+  background: repeating-linear-gradient(90deg, transparent 0 31px, var(--decision-line) 32px 33px),
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--decision-line) 32px 33px);
+  mask-image: radial-gradient(ellipse, #000 4%, transparent 70%);
+  transform: perspective(520px) rotateX(48deg); opacity: .44;
+}
+[data-decision="triptych"] .decision-threads {
+  display: block; position: absolute; width: 100%; height: 100%; inset: 0;
+  fill: none; stroke: var(--tucs-accent); stroke-width: 1.5; pointer-events: none; overflow: visible;
+}
+[data-decision="triptych"] .decision-outro {
+  display: grid; gap: .68rem; position: absolute; inset: auto 0 -.8rem;
+  pointer-events: none;
+}
+.decision-outro i { height: 1px; background: linear-gradient(90deg, var(--tucs-accent), var(--decision-line), transparent); }
+.decision-outro i:nth-child(2) { width: 87%; }
+.decision-outro i:nth-child(3) { width: 72%; }
+
+[data-cinema="compact"] [data-decision="triptych"] {
+  padding-block: clamp(1.15rem, 3svh, 2rem);
+  /* The exit lines can translate past the edge; entry threads must stay
+     visible above the section to meet Proceso. */
+  overflow-x: clip;
+}
+[data-cinema="compact"] [data-decision="triptych"] .home-row { gap: clamp(1rem, 3svh, 2rem); }
+[data-cinema="compact"] [data-decision="triptych"] .decision-planes {
+  gap: clamp(.85rem, 2.2vw, 2rem); padding: 0 .5rem 2.3rem;
+}
+[data-cinema="compact"] [data-decision="triptych"] .decision-face {
+  min-height: 0; gap: .65rem; padding: .85rem 1rem; overflow-wrap: anywhere;
+}
+
+/* Keep all three reading surfaces, their alternating angles and a clear
+   silhouette at phone width, rather than shrinking three columns of copy. */
+@media (max-width: 43rem) {
+  [data-cinema="compact"] [data-decision="triptych"] .decision-planes {
+    padding-inline: 1.1rem;
+  }
+  [data-cinema="compact"] [data-decision="triptych"] .decision-plane { width: min(93%, 27rem); }
+  [data-cinema="compact"] [data-decision="triptych"] .decision-plane:nth-child(2) { justify-self: end; }
+}
+
+@media (max-width: 23rem) {
+  [data-cinema="compact"] [data-decision="triptych"] { padding-block: .65rem; }
+  [data-cinema="compact"] [data-decision="triptych"] .home-row { gap: .75rem; }
+  [data-cinema="compact"] [data-decision="triptych"] .decision-planes { padding: 0 .85rem 1.2rem; gap: .72rem; }
+  [data-cinema="compact"] [data-decision="triptych"] .decision-face { padding: .55rem .7rem; gap: .4rem; }
+  [data-cinema="compact"] [data-decision="triptych"] .decision-copy p { line-height: 1.4; text-wrap: wrap; }
+}
+
+@media (max-height: 30rem) {
+  [data-cinema="compact"] [data-decision="triptych"] { min-height: 22rem; }
+}
+
+/* A single reading plane and two wings, not the narrow in-flow reading list.
+   Only active when the longest full-size face fits under the header. */
+[data-cinema="compact"] [data-decision-fan] .decision-planes {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center; gap: 0; padding: 1rem 0 2.5rem;
+}
+[data-cinema="compact"] [data-decision-fan] .decision-plane {
+  grid-area: 1 / 1; width: min(70%, 25rem); justify-self: center;
+}
+[data-cinema="compact"] [data-decision-fan] .decision-plane:nth-child(2) { justify-self: center; }
+[data-cinema="compact"] [data-decision-fan] .decision-face { min-height: clamp(10rem, 27svh, 15rem); }

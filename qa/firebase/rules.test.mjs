@@ -101,19 +101,14 @@ test("no hay lectura/escritura del registro de roles ni vías alternativas por s
   }
 });
 
-test("administrador activo: crear, leer borrador, publicar, archivar y borrar", async () => {
-  for (const [name, data] of [["projects", project("draft")], ["services", service("draft")]]) {
-    const ref = doc(operator, name, "round-trip");
-    const pub = doc(visitor, name, "round-trip");
-    await assertSucceeds(setDoc(ref, data));
-    await assertSucceeds(getDoc(ref));
-    await assertFails(getDoc(pub));
-    await assertSucceeds(updateDoc(ref, { status: "published", updatedAt: serverTimestamp() }));
-    await assertSucceeds(getDoc(pub));
-    await assertSucceeds(updateDoc(ref, { status: "archived", updatedAt: serverTimestamp() }));
-    await assertFails(getDoc(pub));
-    await assertSucceeds(deleteDoc(ref));
-  }
+test("administrador activo: servicios y proyectos se publican sólo por servidor", async () => {
+  await assertSucceeds(getDoc(doc(operator, "projects/internal")));
+  await assertFails(setDoc(doc(operator, "projects/round-trip"), project("draft")));
+  await assertFails(updateDoc(doc(operator, "projects/released"), { status: "archived" }));
+  await assertFails(deleteDoc(doc(operator, "projects/released")));
+  await assertFails(setDoc(doc(operator, "services/round-trip"), service("draft")));
+  await assertFails(updateDoc(doc(operator, "services/released"), { status: "archived" }));
+  await assertFails(deleteDoc(doc(operator, "services/released")));
 });
 
 test("esquema público: sin campos privados, estado desconocido, importes inválidos ni cambio de createdAt", async () => {

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { localCmsEnabled } from "../../src/lib/firebase/local-cms.ts";
+import { localCmsEnabled, qaCmsEnabled, qaProject, qaAuthHost, qaFirestoreHost } from "../../src/lib/firebase/local-cms.ts";
 import { getLocalEditorialStore } from "../../src/lib/firebase/local-editorial-store.ts";
 import { checkAddress, previousEmail } from "../../scripts/firebase-ops/admin-email-flow.mjs";
 
@@ -42,4 +42,37 @@ test("cambio futuro: dirección ocupada, IAM desconocido o falta de verificació
   await assert.rejects(checkAddress(auth, uid, email, true), /no confirma/);
   user.emailVerified = true;
   assert.equal(await checkAddress(auth, uid, email, true), email);
+});
+
+test("QA requiere ambos emuladores de loopback y rechaza IAM, proyecto real y producción", () => {
+  const names = ["NEXT_PUBLIC_TUCS_LOCAL_CMS", "NODE_ENV", "VERCEL", "FIREBASE_PROJECT_ID",
+    "NEXT_PUBLIC_FIREBASE_PROJECT_ID", "FIREBASE_AUTH_EMULATOR_HOST", "FIRESTORE_EMULATOR_HOST",
+    "FIREBASE_CLIENT_EMAIL", "FIREBASE_PRIVATE_KEY"];
+  const before = names.map(name => process.env[name]);
+  try {
+    Object.assign(process.env, {
+      NEXT_PUBLIC_TUCS_LOCAL_CMS: "qa", NODE_ENV: "development", FIREBASE_PROJECT_ID: qaProject,
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: qaProject, FIREBASE_AUTH_EMULATOR_HOST: qaAuthHost, FIRESTORE_EMULATOR_HOST: qaFirestoreHost,
+      FIREBASE_CLIENT_EMAIL: "", FIREBASE_PRIVATE_KEY: "",
+    });
+    delete process.env.VERCEL;
+    assert.equal(qaCmsEnabled(), true);
+    assert.equal(localCmsEnabled(), true);
+    for (const [name, value] of [
+      ["FIREBASE_CLIENT_EMAIL", "fixture@example.invalid"], ["FIREBASE_PRIVATE_KEY", "not-a-key"],
+      ["FIREBASE_PROJECT_ID", "tucs-app"], ["FIREBASE_AUTH_EMULATOR_HOST", "127.0.0.1:9099"],
+      ["FIRESTORE_EMULATOR_HOST", "127.0.0.1:8086"], ["NODE_ENV", "production"], ["VERCEL", "1"],
+    ]) {
+      const valid = process.env[name];
+      process.env[name] = value;
+      assert.throws(localCmsEnabled, /QA/);
+      if (valid === undefined) delete process.env[name];
+      else process.env[name] = valid;
+    }
+  } finally {
+    names.forEach((name, i) => {
+      if (before[i] === undefined) delete process.env[name];
+      else process.env[name] = before[i];
+    });
+  }
 });

@@ -5,11 +5,13 @@ import { cache } from "react";
 import type { DecodedIdToken } from "firebase-admin/auth";
 import { getAdminAuth, getAdminFirestore } from "@/lib/firebase/admin";
 import { collections } from "@/lib/firebase/collections";
-import { localCmsEnabled } from "@/lib/firebase/local-cms";
+import { localCmsEnabled, qaAppPort, qaCmsEnabled } from "@/lib/firebase/local-cms";
 
 export const sessionTtlSeconds = 8 * 60 * 60;
 export const secureCookie = process.env.NODE_ENV === "production";
-export const sessionCookie = secureCookie ? "__Host-tucs-session" : "tucs-session";
+// Cookies are not isolated by port. Don't overwrite the user's local session during QA.
+export const sessionCookie = secureCookie ? "__Host-tucs-session" :
+  process.env.NEXT_PUBLIC_TUCS_LOCAL_CMS === "qa" ? "tucs-qa-session" : "tucs-session";
 
 export class AccessDenied extends Error {
   constructor(readonly status: 401 | 403) {
@@ -40,9 +42,10 @@ async function requireMembership(uid: string) {
 }
 
 async function checkLocalHost() {
-  if (localCmsEnabled() && !/^(localhost|127\.0\.0\.1):3000$/i.test((await headers()).get("host") ?? "")) {
-    throw new AccessDenied(403);
-  }
+  if (!localCmsEnabled()) return;
+  const port = qaCmsEnabled() ? qaAppPort : 3000;
+  const host = (await headers()).get("host")?.toLowerCase();
+  if (host !== `localhost:${port}` && host !== `127.0.0.1:${port}`) throw new AccessDenied(403);
 }
 
 export async function issueAdminSession(idToken: string) {

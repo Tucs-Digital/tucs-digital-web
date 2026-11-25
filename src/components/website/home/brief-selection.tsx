@@ -2,12 +2,17 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import type { BriefPlan } from "@/lib/content/plans";
 
-const Context = createContext<{ area: string; select: (area: string) => void } | null>(null);
+const Context = createContext<{ area: string; select: (area: string) => void; plan: BriefPlan | null;
+  selectPlan: (plan: BriefPlan | null) => void } | null>(null);
 
-export function BriefSelection({ children }: { children: ReactNode }) {
-  const [area, select] = useState("");
-  return <Context.Provider value={{ area, select }}>{children}</Context.Provider>;
+export function BriefSelection({ initialPlan, children }: { initialPlan: BriefPlan | null; children: ReactNode }) {
+  const [area, setArea] = useState<string>(initialPlan?.area ?? "");
+  const [plan, setPlan] = useState(initialPlan);
+  const select = (area: string) => { setArea(area); if (plan?.area && plan.area !== area) setPlan(null); };
+  const selectPlan = (next: BriefPlan | null) => { setPlan(next); if (next?.area) setArea(next.area); };
+  return <Context.Provider value={{ area, select, plan, selectPlan }}>{children}</Context.Provider>;
 }
 
 export function useBriefSelection() {
@@ -16,8 +21,8 @@ export function useBriefSelection() {
   return selection;
 }
 
-export function PlanLink({ service, title }: { service: string; title: string }) {
-  const { select } = useBriefSelection();
-  return <a href="#brief" className="plan-link" onClick={() => select(service)}>Preparar brief
-    <span className="sr-only"> de {title}</span><ArrowUpRight size={15} aria-hidden="true" /></a>;
+export function PlanLink({ plan }: { plan: BriefPlan }) {
+  const { selectPlan } = useBriefSelection();
+  return <a href="#brief" className="plan-link" data-cta="soft" onClick={() => selectPlan(plan)}>Preparar brief
+    <span className="sr-only"> de {plan.title}</span><ArrowUpRight size={15} aria-hidden="true" /></a>;
 }

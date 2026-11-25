@@ -1,10 +1,10 @@
 import { site } from "@/config/site";
+import { serviceDefaults } from "./service-defaults";
 
 // Documento editorial local y serializable. El orden del array es el orden de lectura.
 // La capa de presentación no depende del origen de estos datos ni de una librería de motion.
 export type Glyph = "web" | "cart" | "layers" | "bolt" | "strategy" | "pen" | "launch" | "shield" | "access" | "route";
 export type Feature = { id: string; title: string; text: string; icon: Glyph };
-export type Plan = { id: string; service: string; title: string; items: string[] };
 export type Question = { id: string; question: string; answer: string };
 export type PublishedWork = { id: string; title: string; category: string; summary: string; cover: string; alt: string };
 export type HeroCopy = { label: string; lines: string[]; accent: string; description: string };
@@ -13,9 +13,9 @@ type Copy = { label: string; title: string; accent: string; text?: string };
 type Payload = {
   hero: HeroCopy;
   studio: Copy;
-  services: Copy & { cards: Feature[] };
-  pricing: Copy & { plans: Plan[] };
-  projects: Copy & { works: PublishedWork[] };
+  services: Copy;
+  pricing: Copy;
+  projects: Copy;
   technology: Copy & { tools: { name: string; use: string; mark: string }[] };
   process: Copy & { steps: Feature[] };
   benefits: Copy & { cards: Feature[] };
@@ -28,13 +28,8 @@ export type HomeSection<K extends SectionKind = SectionKind> = {
 }[K];
 export type SectionCopy = Copy;
 
-export const services: Feature[] = [
-  { id: "web", title: "Desarrollo web", text: "Sitios que ordenan tu contenido y facilitan el próximo paso.", icon: "web" },
-  { id: "ecommerce", title: "Ecommerce", text: "Catálogos, compras y pagos pensados como una sola experiencia.", icon: "cart" },
-  { id: "sistemas", title: "Sistemas a medida", text: "Herramientas que siguen la lógica de tu negocio.", icon: "layers" },
-  { id: "automatizacion", title: "Automatización", text: "Conexiones entre tareas, datos y equipos.", icon: "bolt" },
-  { id: "consultoria", title: "Consultoría", text: "Una mirada técnica para decidir por dónde empezar.", icon: "strategy" },
-];
+// Los IDs del brief y la validación del envío no dependen del catálogo dinámico.
+export const services: readonly Feature[] = serviceDefaults;
 
 const sections: HomeSection[] = [
   { kind: "hero", id: "inicio", enabled: true, content: {
@@ -42,24 +37,18 @@ const sections: HomeSection[] = [
   } },
   { kind: "studio", id: "estudio", enabled: true, content: {
     label: "El estudio", title: "Soluciones digitales", accent: "de punta a punta.",
-    text: "TUCS Digital reúne estrategia, diseño y desarrollo. Partimos de lo que necesitás resolver y lo traducimos en una experiencia que se puede usar, mantener y hacer crecer.",
+    text: "Tucs Digital reúne estrategia, diseño y desarrollo. Partimos de lo que necesitás resolver y lo traducimos en una experiencia que se puede usar, mantener y hacer crecer.",
   } },
   { kind: "services", id: "servicios", enabled: true, content: {
-    label: "Servicios", title: "¿Qué podemos", accent: "desarrollar?", cards: services,
+    label: "Servicios", title: "¿Qué podemos", accent: "desarrollar?",
   } },
   { kind: "pricing", id: "planes", enabled: true, content: {
     label: "Planes y precios", title: "Elegí un punto", accent: "de partida.",
-    text: "Modalidades provisionales. El alcance y el precio se definen después de conocer tu proyecto.",
-    plans: [
-      { id: "presencia", service: "web", title: "Presencia web", items: ["Sitio de presentación", "Arquitectura de contenidos", "Diseño adaptable"] },
-      { id: "tienda", service: "ecommerce", title: "Tienda digital", items: ["Catálogo de productos", "Recorrido de compra", "Integraciones de pago"] },
-      { id: "producto", service: "sistemas", title: "Producto a medida", items: ["Flujos específicos", "Roles y herramientas", "Integraciones de sistemas"] },
-    ],
+    text: "Compará las modalidades y revisá qué incluye cada plan antes de preparar tu brief.",
   } },
   { kind: "projects", id: "proyectos", enabled: true, content: {
     label: "Proyectos destacados", title: "Archivo", accent: "de proyectos.",
-    text: "Todavía no hay casos publicados. Este espacio reunirá una selección de trabajos autorizados por sus clientes.",
-    works: [],
+    text: "Una selección de proyectos publicados por el estudio.",
   } },
   { kind: "technology", id: "tecnologias", enabled: true, content: {
     label: "Tecnologías", title: "Las herramientas", accent: "del sitio.",
@@ -90,14 +79,14 @@ const sections: HomeSection[] = [
     label: "Preguntas frecuentes", title: "Antes de", accent: "empezar.",
     questions: [
       { id: "consulta", question: "¿Qué preparo para una primera consulta?", answer: "Contá qué querés resolver, quién va a usar el sitio y qué materiales ya tenés. Si hay una fecha objetivo, agregala al brief." },
-      { id: "presupuesto", question: "¿Los planes tienen un precio fijo?", answer: "Las modalidades de esta página son orientativas. No hay tarifas publicadas; para cotizar hace falta definir contenido, funcionalidades e integraciones." },
+      { id: "presupuesto", question: "¿Los planes tienen un precio fijo?", answer: "Depende del plan: la ficha indica si el precio es fijo, parte de un importe inicial o se cotiza según el alcance." },
       { id: "redisenar", question: "¿Cómo planteo un rediseño?", answer: "Incluí la dirección del sitio actual, lo que querés conservar y las dificultades que encontrás. Eso ayuda a distinguir los cambios visuales de los funcionales." },
       { id: "brief", question: "¿Descargar el brief envía una consulta?", answer: "No. El archivo se genera en tu dispositivo para que lo guardes o compartas. No se envían ni se almacenan tus datos en el sitio." },
     ],
   } },
   { kind: "contact", id: "contacto", enabled: true, content: {
     label: "Contacto rápido", title: "Contanos", accent: "tu proyecto.",
-    text: "Prepará una descripción breve para el primer contacto. Mientras se habilita el canal de consultas, podés llevarte el brief en un archivo de texto.",
+    text: "Contanos qué necesitás y qué querés lograr. Podés enviar tu proyecto o descargar un resumen para guardarlo.",
   } },
 ];
 

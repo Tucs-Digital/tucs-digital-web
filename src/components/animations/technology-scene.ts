@@ -1,10 +1,12 @@
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { flowBox, mountNativeStage, sceneNeighbor, stageDistance } from "./home-geometry";
 
 const tau = Math.PI * 2;
+const header = () => document.querySelector("header")?.offsetHeight ?? 0;
+export const technologyFits = (section: HTMLElement, height: number) => section.offsetHeight <= height - header() + 3;
 
-export function technologyScene(section: HTMLElement, desktop: boolean) {
+export function technologyScene(section: HTMLElement, desktop: boolean, viewportHeight: () => number) {
   const heading = section.querySelector<HTMLElement>("h2");
   const bench = section.querySelector<HTMLElement>(".tech-bench");
   const cards = [...section.querySelectorAll<HTMLElement>(".tech-node")];
@@ -14,16 +16,21 @@ export function technologyScene(section: HTMLElement, desktop: boolean) {
   const signal = section.querySelector<SVGPathElement>(".tech-signal")!;
   const grid = section.querySelector<HTMLElement>(".tech-grid")!;
   const light = section.querySelector<HTMLElement>(".tech-light")!;
+  // On compact screens split the heading in its final orbital frame.
+  if (!desktop) section.dataset.tech = "orbit";
   const split = SplitText.create(heading, { type: "lines", mask: "lines", linesClass: "tech-title-line", aria: "auto" });
-  const next = section.nextElementSibling;
-  const rail = next?.matches('[data-motion="process"]') ? next.querySelector<HTMLElement>(".process-rail") : null;
+  const adjacent = sceneNeighbor(section, "nextElementSibling");
+  const next = adjacent?.matches('[data-motion="process"]') ? adjacent : null;
+  const rail = next?.querySelector<HTMLElement>(".process-rail");
   const bridge = section.querySelector<SVGSVGElement>(".tech-handoff")!;
   const bridgePath = bridge.querySelector("path")!;
 
-  section.dataset.tech = desktop ? "orbit" : "route";
+  section.dataset.tech = "orbit";
   let pointerCleanup: (() => void) | undefined;
+  let releaseStage: (() => void) | undefined;
   const revert = () => {
     pointerCleanup?.();
+    releaseStage?.();
     delete section.dataset.tech;
     section.style.removeProperty("--tech-bridge");
     for (const card of cards) {
@@ -38,28 +45,13 @@ export function technologyScene(section: HTMLElement, desktop: boolean) {
   };
 
   try {
-    if (!desktop) {
-      // Native travel through the list, with real depth and the same title reveal.
-      gsap.from(split.lines, { yPercent: 105, rotateX: -25, stagger: .12,
-        scrollTrigger: { trigger: heading, start: "top 91%", end: "center 60%", scrub: true } });
-      gsap.set(signal, { strokeDashoffset: 1 });
-      gsap.to(signal, { strokeDashoffset: 0, ease: "none",
-        scrollTrigger: { trigger: bench, start: "top 90%", end: "bottom 45%", scrub: true } });
-      cards.forEach((card, i) => {
-        gsap.from(card.querySelector(".tech-face"), {
-          transformPerspective: 620, z: -145, rotateY: i % 2 ? -29 : 29, y: 38, scale: .82,
-          ease: "none", scrollTrigger: { trigger: card, start: "top 97%", end: "center 68%", scrub: true },
-        });
-      });
-      return revert;
-    }
-
-    const header = () => document.querySelector("header")?.offsetHeight ?? 0;
-    const pin = section.offsetHeight <= innerHeight - header() + 3;
-    const faces = cards.map(card => card.querySelector<HTMLElement>(".tech-face")!);
+    const pin = technologyFits(section, viewportHeight());
+    if (!desktop && pin) releaseStage = mountNativeStage(section);
+    const anchor = !desktop && pin ? flowBox(section) : section;
     const count = cards.length;
     const phase = { turn: -.56, focus: .08, launch: 0 };
     let width = bench.clientWidth, height = bench.clientHeight;
+    const layers = new Array<number>(count);
     let active = -1;
     const render = () => {
       let front = -1, nearest = -Infinity;
@@ -75,7 +67,11 @@ export function technologyScene(section: HTMLElement, desktop: boolean) {
         const z = (near - 1) * 198 + camera - phase.launch * 290;
         const scale = .69 + (near + 1) * .145 + Math.max(near, 0) ** 7 * phase.focus * .43;
         card.style.transform = `translate3d(-50%, -50%, 0) translate3d(${x}px, ${y}px, ${z}px) rotateY(${side * -53}deg) rotateX(${(1 - near) * -11}deg) rotateZ(${side * 8}deg) scale(${scale})`;
-        card.style.zIndex = `${Math.round(1 + (near + 1) * 50)}`;
+        const layer = Math.round(1 + (near + 1) * 50);
+        if (layers[i] !== layer) {
+          layers[i] = layer;
+          card.style.zIndex = `${layer}`;
+        }
       });
       if (active !== front) {
         active = front;
@@ -87,27 +83,30 @@ export function technologyScene(section: HTMLElement, desktop: boolean) {
     const measure = () => { width = bench.clientWidth; height = bench.clientHeight; render(); };
     // Read layout on enter/resize only, not on every wheel or pointer frame.
     let rect: DOMRect | undefined;
-    const tiltX = gsap.quickTo(faces, "rotateX", { duration: .35, ease: "power2.out" });
-    const tiltY = gsap.quickTo(faces, "rotateY", { duration: .35, ease: "power2.out" });
-    const lightX = gsap.quickTo(light, "x", { duration: .45, ease: "power2.out" });
-    const lightY = gsap.quickTo(light, "y", { duration: .45, ease: "power2.out" });
-    const enter = () => { rect = bench.getBoundingClientRect(); };
-    const tilt = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const bounds = rect ?? bench.getBoundingClientRect();
-      const x = gsap.utils.clamp(-1, 1, (e.clientX - bounds.left) / bounds.width * 2 - 1);
-      const y = gsap.utils.clamp(-1, 1, (e.clientY - bounds.top) / bounds.height * 2 - 1);
-      tiltX(-y * 7); tiltY(x * 10); lightX(x * 52); lightY(y * 36);
-    };
-    const leave = () => { rect = undefined; tiltX(0); tiltY(0); lightX(0); lightY(0); };
-    bench.addEventListener("pointerenter", enter);
-    bench.addEventListener("pointermove", tilt, { passive: true });
-    bench.addEventListener("pointerleave", leave);
-    pointerCleanup = () => {
-      bench.removeEventListener("pointerenter", enter);
-      bench.removeEventListener("pointermove", tilt);
-      bench.removeEventListener("pointerleave", leave);
-    };
+    if (desktop) {
+      const faces = cards.map(card => card.querySelector<HTMLElement>(".tech-face")!);
+      const tiltX = gsap.quickTo(faces, "rotateX", { duration: .35, ease: "power2.out" });
+      const tiltY = gsap.quickTo(faces, "rotateY", { duration: .35, ease: "power2.out" });
+      const lightX = gsap.quickTo(light, "x", { duration: .45, ease: "power2.out" });
+      const lightY = gsap.quickTo(light, "y", { duration: .45, ease: "power2.out" });
+      const enter = () => { rect = bench.getBoundingClientRect(); };
+      const tilt = (e: PointerEvent) => {
+        if (e.pointerType === "touch") return;
+        const bounds = rect ?? bench.getBoundingClientRect();
+        const x = gsap.utils.clamp(-1, 1, (e.clientX - bounds.left) / bounds.width * 2 - 1);
+        const y = gsap.utils.clamp(-1, 1, (e.clientY - bounds.top) / bounds.height * 2 - 1);
+        tiltX(-y * 7); tiltY(x * 10); lightX(x * 52); lightY(y * 36);
+      };
+      const leave = () => { rect = undefined; tiltX(0); tiltY(0); lightX(0); lightY(0); };
+      bench.addEventListener("pointerenter", enter);
+      bench.addEventListener("pointermove", tilt, { passive: true });
+      bench.addEventListener("pointerleave", leave);
+      pointerCleanup = () => {
+        bench.removeEventListener("pointerenter", enter);
+        bench.removeEventListener("pointermove", tilt);
+        bench.removeEventListener("pointerleave", leave);
+      };
+    }
 
     gsap.set(grid, { transformPerspective: 680, rotateX: 58, y: 70, scale: .8 });
     gsap.set(signal, { strokeDashoffset: 1, transformOrigin: "50% 50%" });
@@ -115,15 +114,23 @@ export function technologyScene(section: HTMLElement, desktop: boolean) {
       clipPath: "inset(49% 0% 49% 0%)",
       scaleX: .58, ease: "none",
       scrollTrigger: {
-        trigger: section, start: "top bottom", end: () => `top ${header()}px`, scrub: true,
+        trigger: anchor, start: "top bottom", end: () => `top ${header()}px`, scrub: true,
       },
     });
+    const compactBoundary = (direction: number) => {
+      // Keep the near face between the header and the bottom edge at the
+      // reading poses, even when the entire section is too tall to pin.
+      const projected = Math.max(...cards.map(card => card.offsetHeight)) * 1.49;
+      const travel = Math.max(52, viewportHeight() - header() - projected - 16);
+      const center = (viewportHeight() + header()) * .5 + bench.clientHeight * .027;
+      return `center ${center + direction * travel / 2}px`;
+    };
     const tl = gsap.timeline({
       onUpdate: render,
       scrollTrigger: {
-        id: "tucs-technology", trigger: section, pin, scrub: true,
-        start: pin ? () => `top ${header()}px` : "top 78%",
-        end: pin ? () => `+=${Math.round(gsap.utils.clamp(1380, 1740, innerHeight * 1.85))}` : "bottom 26%",
+        id: "tucs-technology", trigger: pin || desktop ? anchor : bench, pin: desktop && pin, scrub: true,
+        start: pin ? () => `top ${header()}px` : desktop ? "top 78%" : () => compactBoundary(1),
+        end: pin ? () => `+=${desktop ? Math.round(gsap.utils.clamp(1380, 1740, viewportHeight() * 1.85)) : stageDistance("technology", viewportHeight())}` : desktop ? "bottom 26%" : () => compactBoundary(-1),
         invalidateOnRefresh: true,
         onRefresh: () => { rect = undefined; measure(); },
       },
@@ -156,16 +163,28 @@ export function technologyScene(section: HTMLElement, desktop: boolean) {
         const entry = next.matches('[data-process="chapters"]')
           ? next.querySelector(".process-entry-node")?.getBoundingClientRect() : undefined;
         const firstIcon = next.querySelector(".process-track svg")?.getBoundingClientRect();
-        const target = entry ?? firstIcon ?? rail.getBoundingClientRect();
-        const gap = target.top + (entry ? 0 : target.height * .5) - process.top;
+        const railBox = rail.getBoundingClientRect();
+        const target = entry ?? firstIcon ?? railBox;
+        // The compact process icon has its own entrance transform. Anchor the
+        // connection to the rail's layout instead of a moving icon face.
+        const touchRail = !desktop && !entry && railBox.width > 0;
+        const gap = (touchRail ? railBox.top : target.top + (entry ? 0 : target.height * .5)) - process.top;
         if (!r.width || !r.height || (!entry && !target.width)) return;
         const extension = Math.max(0, gap) + 2;
         section.style.setProperty("--tech-bridge", `${extension}px`);
         const sx = ((b.left - r.left + b.width * .67) / r.width) * 1000;
         const sy = ((b.top - r.top + b.height * .58) / (r.height + extension)) * 1000;
-        const ex = ((target.left - r.left) / r.width) * 1000;
+        const endX = touchRail ? railBox.left + Math.min(railBox.width, 2) * .5 : target.left;
+        const ex = ((endX - r.left) / r.width) * 1000;
         const ey = (r.height + gap) / (r.height + extension) * 1000;
-        bridgePath.setAttribute("d", `M${sx} ${sy} C${sx + 110} ${sy + 80}, ${ex - 70} ${ey}, ${ex} ${ey}`);
+        if (!desktop && entry) {
+          // Turn into the chamber from the gutter, not across its title or reading card.
+          const seam = r.height / (r.height + extension) * 1000;
+          const lane = Math.max(5, ex - 32);
+          bridgePath.setAttribute("d", `M${sx} ${sy} C${sx + 75} ${sy + 85}, ${lane} ${seam - 90}, ${lane} ${seam} C${lane} ${ey - 60}, ${lane} ${ey}, ${ex} ${ey}`);
+        } else {
+          bridgePath.setAttribute("d", `M${sx} ${sy} C${sx + 110} ${sy + 80}, ${ex - 70} ${ey}, ${ex} ${ey}`);
+        }
       };
       const handoff = { progress: 0 };
       gsap.set(bridgePath, { strokeDashoffset: 1, visibility: "hidden" });
@@ -177,9 +196,10 @@ export function technologyScene(section: HTMLElement, desktop: boolean) {
           traceVisibility(handoff.progress > 0 ? "visible" : "hidden");
         },
         scrollTrigger: {
-          id: "tucs-technology-handoff", trigger: next, scrub: true,
-          start: () => Math.max(tl.scrollTrigger?.end ?? 0, ScrollTrigger.positionInViewport(next, "top") * innerHeight + scrollY - innerHeight),
-          end: "+=380", onRefresh: geometry,
+          id: "tucs-technology-handoff", trigger: flowBox(next), scrub: true,
+          start: () => Math.max(tl.scrollTrigger?.end ?? 0, flowBox(next).getBoundingClientRect().top + scrollY - viewportHeight()),
+          end: desktop ? "+=380" : () => `+=${Math.min(380, Math.round(viewportHeight() * .36))}`,
+          onRefresh: geometry,
         },
       });
       geometry();

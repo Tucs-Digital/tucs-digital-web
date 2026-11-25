@@ -1,0 +1,49 @@
+.section-faq {
+  --faq-rule: color-mix(in srgb, var(--tucs-accent) 56%, var(--tucs-border));
+  position: relative;
+}
+.section-faq .home-row { position: relative; z-index: 1; }
+.section-faq .questions details { position: relative; }
+.section-faq .questions summary {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: clamp(.65rem, 1.65vw, 1.45rem); min-height: 4rem;
+  font-size: var(--home-card); letter-spacing: -.022em;
+}
+.faq-index { font: .72rem ui-monospace, monospace; letter-spacing: .13em; color: var(--tucs-muted); }
+.section-faq .questions p { padding-inline-start: clamp(.25rem, 3.35vw, 3.6rem); max-width: 65ch; }
+.section-faq details:focus-within,
+.section-faq details[open] { background: linear-gradient(90deg, var(--wash), transparent 80%); }
+.section-faq .questions summary:focus-visible { outline-offset: -2px; }
+.faq-rule, .faq-bridge { display: none; }
+
+.section-faq[data-faq-scene] { padding-bottom: 0; }
+[data-faq-scene] .faq-question { clip-path: inset(0 0 0% 0); }
+[data-faq-scene] .faq-rule {
+  display: block; position: absolute; inset: auto 0 -1px; height: 1px;
+  background: linear-gradient(90deg, var(--tucs-accent), var(--faq-rule) 65%, transparent);
+  transform-origin: left; pointer-events: none;
+}
+/* The native control and its outline never move or clip. Interaction wins over scroll. */
+[data-faq-scene] summary:is(:focus-visible, :hover) .faq-question,
+[data-faq-scene] details[open] .faq-question { clip-path: none !important; transform: none !important; }
+[data-faq-scene] .faq-bridge {
+  display: block; position: relative; height: clamp(5rem, 14vw, 10rem); margin-top: 1rem;
+  overflow: clip; pointer-events: none;
+}
+.faq-bridge i { position: absolute; inset: auto 0 0; height: 100%; transform-origin: bottom; }
+.faq-bridge i:first-child {
+  height: 1px; top: 26%; transform-origin: right;
+  background: linear-gradient(90deg, transparent 6%, var(--faq-rule) 48%, var(--tucs-accent));
+}
+.faq-bridge i:nth-child(2) {
+  background: linear-gradient(170deg, transparent 9%, var(--wash) 39%, var(--tucs-bg) 99%);
+  border-top: 1px solid var(--faq-rule); clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 100%);
+}
+.faq-bridge i:nth-child(3) {
+  background: radial-gradient(ellipse at 66% 88%, var(--wash) 2%, transparent 68%);
+  box-shadow: inset 0 -1px var(--faq-rule);
+}
+
+.section-faq .questions svg { transition: transform .22s ease-out; }
+.section-faq details[open] > p { animation: faq-answer-in .2s ease-out both; }
+@keyframes faq-answer-in { from { opacity: .45; transform: translateY(-.22rem); } }

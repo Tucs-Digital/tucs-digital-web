@@ -7,18 +7,24 @@ export function ProcessChamber({ steps }: { steps: HomeSection<"process">["conte
     <div className="process-space" aria-hidden="true">
       <div className="process-camera">
         <div className="process-grid" />
-        <div className="process-rings"><i /><i /><i /></div>
+        <div className="process-architecture">
+          <i className="process-gate process-gate-near" />
+          <i className="process-gate process-gate-mid" />
+          <i className="process-gate process-gate-far" />
+        </div>
+        <div className="process-scale">{steps.map(step => <span key={step.id} />)}</div>
       </div>
       <svg className="process-map" viewBox="0 0 800 480" preserveAspectRatio="none" fill="none">
-        <path className="process-course" d="M0 284H67C151 284 125 367 214 377S352 351 370 393S477 437 535 390S617 322 670 348S735 408 756 409" />
-        <path className="process-draw" d="M0 284H67C151 284 125 367 214 377S352 351 370 393S477 437 535 390S617 322 670 348S735 408 756 409" />
+        <path className="process-course" d={trajectory} />
+        <path className="process-draw" d={trajectory} />
         <circle className="process-traveller" cx="0" cy="284" r="5" />
         <g className="process-forks">
-          <path pathLength="1" d="M756 409Q756 450 565 478" />
-          <path pathLength="1" d="M756 409Q756 455 683 478" />
-          <path pathLength="1" d="M756 409Q777 441 789 478" />
+          <path pathLength="1" d="M520 373C440 373 380 425 252 425" />
+          <path pathLength="1" d="M520 373V425" />
+          <path pathLength="1" d="M520 373C600 373 632 425 732 425" />
         </g>
       </svg>
+      <div className="process-outlook"><i /><i /><i /></div>
       <i className="process-entry-node" />
     </div>
     <ol className="process-track">{steps.map((step, i) => (
@@ -35,3 +41,5 @@ export function ProcessChamber({ steps }: { steps: HomeSection<"process">["conte
     </div>
   </div>;
 }
+
+const trajectory = "M0 284H72C165 284 123 380 231 380S368 307 408 328S467 373 520 373";
