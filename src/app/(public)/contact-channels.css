@@ -1,4 +1,4 @@
-.contact-entry-actions, .contact-channels, .footer-contacts {
+.contact-entry-actions, .contact-channels {
   display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.3rem;
 }
 .section-page .contact-entry-actions { margin-top: 1.5rem; }
@@ -6,15 +6,12 @@
 .contact-channels {
   margin-top: 1.5rem; padding-top: .6rem; border-top: 1px solid var(--tucs-border); width: fit-content; max-width: 100%;
 }
-.footer-contacts { border-top: 1px solid var(--tucs-border); padding-block: .42rem; }
-.footer-contacts .action, .contact-channels .action { --cta-gap: .48rem; min-height: 44px; }
-.footer-contacts .action { font-size: var(--ce-caption, .82rem); }
-:is(.footer-contacts, .contact-channels) .action svg { color: var(--headline-ink); }
+.contact-channels .action { --cta-gap: .48rem; min-height: 44px; }
+.contact-channels .action svg { color: var(--headline-ink); }
 .contact-quick { margin-top: clamp(.9rem, 2.4vw, 1.6rem); }
 .contact-quick .action { --cta-gap: .54rem; }
-.site-frame:has(.section-contact) .footer-contacts { position: relative; z-index: 2; }
 
 @media (max-width: 43rem) {
-  .contact-entry-actions, .contact-channels, .footer-contacts { column-gap: .8rem; }
+  .contact-entry-actions, .contact-channels { column-gap: .8rem; }
   .contact-quick .action { min-height: 44px; padding: .7rem 1rem; }
 }

@@ -5,6 +5,65 @@ import { Firestore } from "firebase-admin/firestore";
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { chooseTheme } from "../../tests/header-controls";
+
+test("Footer: el catálogo público sigue el orden editorial sin incluir borradores", async ({ page, browser, baseURL }) => {
+  const projectId = "demo-tucs-projects", host = "127.0.0.1:8177";
+  expect(process.env.FIRESTORE_EMULATOR_HOST).toBe(host);
+  expect(process.env.GCLOUD_PROJECT).toBe(projectId);
+  const db = new Firestore({ projectId, host, ssl: false });
+  const names = ["Desarrollo web", "Ecommerce", "Sistemas a medida", "Automatización", "Consultoría", "Borrador privado"];
+  const refs = names.map((_, index) => db.doc(`services/qa-footer-${index}`));
+  const evidence = process.env.TUCS_FOOTER_REFERENCE_EVIDENCE;
+  let inserted = false;
+  try {
+    const batch = db.batch();
+    refs.forEach((ref, index) => batch.create(ref, {
+      name: names[index], status: index === 5 ? "draft" : "published", sortOrder: index * 10,
+      summary: "Ficha de prueba exclusiva del emulador.", priceMode: "quote", featured: false, amountMinor: null, currency: null,
+    }));
+    await batch.commit();
+    inserted = true;
+    await page.setViewportSize({ width: 1265, height: 750 });
+    await page.goto("/contacto");
+    const footer = page.getByRole("contentinfo");
+    const links = footer.getByRole("navigation", { name: "Servicios", exact: true }).locator('a[href^="/servicios/qa-footer-"]');
+    await expect(links).toHaveText(names.slice(0, 5));
+    if (evidence) {
+      await mkdir(evidence, { recursive: true });
+      for (const theme of ["light", "dark"] as const) {
+        await chooseTheme(page, theme);
+        await page.evaluate(() => document.fonts.ready);
+        await footer.screenshot({ path: resolve(evidence, `footer_${theme}_1265.png`) });
+      }
+    }
+    await refs[4].update({ sortOrder: 1 });
+    await refs[1].update({ status: "archived" });
+    const noJs = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    try {
+      const visitor = await noJs.newPage();
+      await visitor.goto("/contacto");
+      const mobileFooter = visitor.getByRole("contentinfo");
+      const mobileLinks = mobileFooter.getByRole("navigation", { name: "Servicios", exact: true }).locator('a[href^="/servicios/qa-footer-"]');
+      await expect(mobileLinks).toHaveText([names[0], names[4], names[2], names[3]]);
+      await expect(mobileLinks.nth(1)).toHaveAttribute("href", "/servicios/qa-footer-4");
+      expect(await visitor.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+      if (evidence) await mobileFooter.screenshot({
+        path: resolve(evidence, "footer_movil_390.png"),
+        // Leave the sticky header's layout intact, but out of the footer-only crop.
+        style: ".site-header { visibility: hidden !important; }",
+      });
+    } finally { await noJs.close(); }
+  } finally {
+    try {
+      if (inserted) {
+        const batch = db.batch();
+        refs.forEach(ref => batch.delete(ref));
+        await batch.commit();
+      }
+    } finally { await db.terminate(); }
+  }
+});
 
 test("Servicios: borrador, publicaciones y retirada, con el brief independiente", async ({ page, browser, baseURL }) => {
   const projectId = "demo-tucs-projects", host = "127.0.0.1:8177", auth = "127.0.0.1:9177";
@@ -33,6 +92,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
   const refresh = async (path: string) => (await visitor.goto(url(path))) ?? await visitor.reload();
   const homepageCard = () => visitor.locator(`#servicios [data-service-id="${slug}"]`);
   const catalogCard = () => visitor.locator(`main [data-service-id="${slug}"]`);
+  const footerServices = () => visitor.getByRole("contentinfo").getByRole("navigation", { name: "Servicios", exact: true });
   const send = async (button: string) => {
     const result = page.waitForResponse(r => r.url() === url("/api/admin/catalog/servicios") && r.request().method() === "POST");
     await page.getByRole("button", { name: button, exact: true }).click();
@@ -88,12 +148,14 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     expect((await refresh(detail))?.status()).toBe(404);
     await refresh("/servicios");
     await expect(catalogCard()).toHaveCount(0);
+    await expect(footerServices().locator(`a[href="${detail}"]`)).toHaveCount(0);
     await send("Publicar");
     await expect(page.getByRole("status").filter({ hasText: "Versión pública:" })).toContainText(name);
     await refresh("/#servicios");
     await expect(homepageCard().getByRole("heading")).toHaveText(name);
     await expect(visitor.locator("#servicios[data-stack]")).toHaveCount(0);
     await expect(homepageCard().getByRole("link", { name: `Ver servicio: ${name}` })).toHaveAttribute("href", detail);
+    await expect(footerServices().getByRole("link", { name, exact: true })).toHaveAttribute("href", detail);
     await refresh("/servicios");
     await expect(catalogCard().getByRole("heading")).toHaveText(name);
     await catalogCard().getByRole("link").click();
@@ -144,6 +206,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     }
     await refresh("/#servicios");
     await expect(homepageCard().getByRole("heading")).toHaveText(name);
+    await expect(footerServices().locator(`a[href="${detail}"]`)).toHaveText(name);
     await refresh(detail);
     await expect(visitor.locator("h1")).toHaveText(name);
     await send("Republicar");
@@ -152,6 +215,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await expect(homepageCard()).toHaveCount(0);
     await refresh("/servicios");
     await expect(catalogCard().getByRole("heading")).toHaveText(revised);
+    await expect(footerServices().locator(`a[href="${detail}"]`)).toHaveText(revised);
     await refresh(detail);
     await expect(visitor.locator("h1")).toHaveText(heroTitle);
     await expect(visitor.getByRole("link", { name: "Hablemos del catálogo" })).toHaveAttribute("href", "/contacto");
@@ -169,6 +233,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     expect((await refresh(detail))?.status()).toBe(404);
     await refresh("/servicios");
     await expect(catalogCard()).toHaveCount(0);
+    await expect(footerServices().locator(`a[href="${detail}"]`)).toHaveCount(0);
     await page.getByRole("link", { name: "Volver al catálogo" }).click();
     await page.getByRole("link", { name: "Archivados", exact: true }).click();
     await expect(page).toHaveURL("/admin/servicios?estado=archived");

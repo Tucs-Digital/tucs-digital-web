@@ -85,7 +85,7 @@ test("los canales oficiales y el brief tienen destinos nativos aun sin JavaScrip
     await expect(main.getByRole("link", { name: "Instagram @tucsdigital" })).toHaveAttribute("href", instagram);
     const footer = page.getByRole("navigation", { name: "Canales de contacto", exact: true });
     await expect(footer.getByRole("link", { name: "WhatsApp", exact: true })).toHaveAttribute("href", whatsapp);
-    await expect(footer.getByRole("link", { name: "Llamar al 11 4471-3445" })).toHaveAttribute("href", phone);
+    await expect(footer.getByRole("link")).toHaveCount(2);
     await expect(footer.getByRole("link", { name: "Instagram @tucsdigital" })).toHaveAttribute("href", instagram);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await main.getByRole("link", { name: "Preparar mi brief" }).click();
