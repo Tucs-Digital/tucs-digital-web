@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LogOut } from "lucide-react";
 import { signOutAdmin } from "@/lib/auth/client-session";
 
 export function LogoutButton() {
@@ -15,9 +16,10 @@ export function LogoutButton() {
     }
   }
   return (
-    <div>
-      <button type="button" className="cms-secondary" disabled={state === "busy"} onClick={logout}>
-        {state === "busy" ? "Cerrando sesión…" : "Cerrar sesión"}
+    <div className="cms-logout">
+      <button type="button" className="cms-icon-button" disabled={state === "busy"} onClick={logout}
+        aria-label={state === "busy" ? "Cerrando sesión…" : "Cerrar sesión"} title="Cerrar sesión">
+        <LogOut size={17} aria-hidden="true" />
       </button>
       {state === "error" && <p role="alert">No se pudo cerrar la sesión. Intentá nuevamente.</p>}
     </div>

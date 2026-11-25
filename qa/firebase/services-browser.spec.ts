@@ -44,7 +44,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await page.getByLabel("Correo electrónico").fill(email);
     await page.getByLabel("Contraseña").fill(password);
     await page.getByRole("button", { name: "Ingresar al panel" }).click();
-    await expect(page.getByRole("heading", { name: "Panel de contenido" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Dashboard", level: 1 })).toBeVisible();
     await page.getByRole("link", { name: "Servicios", exact: true }).click();
     await page.getByRole("link", { name: "Nuevo servicio" }).click();
     await page.getByLabel("Nombre del servicio").fill(name);

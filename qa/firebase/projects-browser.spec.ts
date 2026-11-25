@@ -78,7 +78,7 @@ test("CMS: guardar, publicar, reordenar, republicar y archivar por navegador", a
     const session = page.waitForResponse(r => r.url() === full("/api/admin/session") && r.request().method() === "POST");
     await page.getByRole("button", { name: "Ingresar al panel" }).click();
     expect((await session).status()).toBe(204);
-    await expect(page.getByRole("heading", { name: "Panel de contenido" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Dashboard", level: 1 })).toBeVisible();
     expect((await page.context().cookies()).some(c => c.name === "tucs-qa-session" && c.httpOnly && c.sameSite === "Strict")).toBe(true);
     await page.getByRole("link", { name: "Proyectos", exact: true }).click();
     await create(first, "ficha-qa-taller", 20, true);
