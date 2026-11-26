@@ -6,6 +6,7 @@ import { ProjectForm } from "@/components/admin/project-form";
 import { PlanForm } from "@/components/admin/plan-form";
 import { EditorHeading } from "@/components/admin/editor-heading";
 import { serviceImageStorageAvailable } from "@/lib/r2/service-storage";
+import { readPublishedPlans } from "@/lib/cms/public-plans";
 
 export default async function EditEntry({ params }: PageProps<"/admin/[catalog]/editar/[slug]">) {
   const { catalog, slug } = await params;
@@ -20,7 +21,9 @@ export default async function EditEntry({ params }: PageProps<"/admin/[catalog]/
     return <section><EditorHeading kind={catalog} editing />
       <PlanForm key={`${slug}:${entry.version}`} entry={entry} services={services} /></section>;
   }
-  const [entry, related] = await Promise.all([readServiceEditor(slug), planServiceOptions()]);
+  const entry = await readServiceEditor(slug);
+  const [related, plans] = await Promise.all([planServiceOptions(), readPublishedPlans([slug])]);
   return <section><EditorHeading kind={catalog} editing />
-    <ServiceForm key={`${slug}:${entry.version}`} entry={entry} imagesEnabled={serviceImageStorageAvailable()} related={related} /></section>;
+    <ServiceForm key={`${slug}:${entry.version}`} entry={entry} imagesEnabled={serviceImageStorageAvailable()} related={related}
+      publishedPlans={plans.plans.map(({ id, title }) => ({ id, title }))} /></section>;
 }

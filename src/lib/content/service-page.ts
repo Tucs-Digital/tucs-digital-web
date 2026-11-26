@@ -16,6 +16,21 @@ const destination = z.string().trim().max(400).refine(value =>
     (/^\/(?!\/)/.test(value) || /^#[a-zA-Z0-9_-]+$/.test(value))),
   "Usá una ruta interna (por ejemplo /#brief), un ancla o un enlace HTTPS.");
 const action = z.strictObject({ label: optionalLabel, href: destination });
+export const brochureIcons = ["layers", "search", "calendar", "check", "bolt", "code"] as const;
+const brochureBody = z.string().trim().min(1).max(600);
+export const serviceBrochure = z.strictObject({
+  highlights: z.array(z.strictObject({ title: label, text: brochureBody })).max(3).optional(),
+  presentation: z.strictObject({ eyebrow: optionalLabel, title: label, body: editorialText(2400) }).optional(),
+  benefits: z.strictObject({ eyebrow: optionalLabel, title: label, cards: z.array(z.strictObject({
+    icon: z.enum(brochureIcons), title: label, text: brochureBody,
+  })).min(1).max(6) }).optional(),
+  faqEyebrow: optionalLabel.optional(),
+  faqIntro: z.string().trim().max(600).optional(),
+  recommendedPlan: slug.optional(),
+  recommendedLabel: label.optional(),
+  closing: z.strictObject({ title: label, text: brochureBody, action: action.extend({ label }) }).optional(),
+});
+export type ServiceBrochure = z.output<typeof serviceBrochure>;
 export const pageSeo = z.strictObject({ title: z.string().trim().max(70), description: z.string().trim().max(160), noIndex: z.boolean() });
 export const servicePage = z.strictObject({
   hero: z.strictObject({
@@ -39,6 +54,7 @@ export const servicePage = z.strictObject({
   }),
   related: z.strictObject({ automatic: z.boolean(), ids: z.array(slug).max(3).refine(unique, "No repitas servicios.") }),
   seo: pageSeo,
+  brochure: serviceBrochure.optional(),
 });
 export type ServicePageCopy = z.output<typeof servicePage>;
 

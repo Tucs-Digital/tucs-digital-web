@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 import { FieldValue, Firestore } from "firebase-admin/firestore";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { servicePageDefaults } from "../../src/lib/content/service-page";
+import { chooseTheme } from "../../tests/header-controls";
 
 test("ecosistema Turismo: menú de publicados, ficha, comparativa y consultas", async ({ page, browser, baseURL }) => {
   const projectId = "demo-tucs-projects", host = "127.0.0.1:8177";
@@ -23,8 +25,27 @@ test("ecosistema Turismo: menú de publicados, ficha, comparativa y consultas", 
     featured: true, inclusions: ["Web adaptable y panel autoadministrable", terms], exclusions: [], ...stamp,
   }] as const);
   const unrelated = db.doc("plans/qa-otro-catalogo");
+  const brochure = {
+    highlights: [
+      { title: "Gestión simple", text: "Ejemplo editorial de gestión." },
+      { title: "Más consultas", text: "Ejemplo editorial de consultas." },
+      { title: "Imagen profesional", text: "Ejemplo editorial de presentación." },
+    ],
+    presentation: { eyebrow: "02 — Presentación", title: "Una web pensada para agencias de viajes", body: longDescription },
+    benefits: { eyebrow: "03 — Beneficios y funcionalidades", title: "Todo lo que tu agencia necesita", cards: [
+      { icon: "layers", title: "Gestión autónoma", text: "Ejemplo de gestión." },
+      { icon: "search", title: "Búsqueda de salidas", text: "Ejemplo de búsqueda." },
+      { icon: "calendar", title: "Consultas y reservas", text: "Ejemplo de consulta." },
+    ] },
+    faqEyebrow: "05 — Preguntas frecuentes", faqIntro: "Preguntas de la ficha de prueba.",
+    recommendedPlan: "turismo-medium", recommendedLabel: "Recomendado",
+    closing: { title: "Hablemos de tu proyecto", text: "Contanos qué necesitás.", action: { label: "Solicitar presupuesto", href: "/#brief" } },
+  };
   const refs = [
-    [db.doc("services/turismo"), { ...fields, name: "Plataformas web para turismo", longDescription, status: "published", sortOrder: 1 }],
+    [db.doc("services/turismo"), { ...fields, name: "Plataformas web para turismo", longDescription, status: "published", sortOrder: 1,
+      page: { ...servicePageDefaults("turismo"), brochure },
+      faq: [{ question: "¿Puedo actualizar los contenidos?", answer: "Respuesta de prueba del editor." }],
+    }],
     [db.doc("services/qa-otra-ficha"), { ...fields, name: "QA · Otro servicio publicado", status: "published", sortOrder: 2 }],
     [db.doc("services/qa-ficha-privada"), { ...fields, name: "QA · Ficha privada", status: "draft", sortOrder: 0 }],
     [unrelated, { ...plans[0][1], title: "QA · Otro plan", serviceSlug: "qa-otra-ficha", sortOrder: 0 }],
@@ -51,12 +72,18 @@ test("ecosistema Turismo: menú de publicados, ficha, comparativa y consultas", 
     await menu.getByRole("link", { name: "Plataformas web para turismo" }).click();
     await expect(page).toHaveURL("/servicios/turismo");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tu agencia de viajes, con su propia plataforma");
-    await expect(page.getByText(longDescription)).toBeVisible();
+    await expect(page.locator(".service-hero-copy").getByText(longDescription)).toBeVisible();
+    await expect(page.locator(".service-highlights li")).toHaveCount(3);
+    await expect(page.locator(".service-benefits li")).toHaveCount(3);
+    await expect(page.locator(".service-plan[data-recommended]")).toContainText("Medium");
+    await expect(page.locator(".service-closing").getByRole("link")).toHaveAttribute("href", "/#brief");
+    await expect(page.locator(".service-hero-cover")).toHaveCSS("clip-path", "none");
     await expect(page.getByRole("link", { name: "Consultar por mi agencia" })).toHaveAttribute("href", "/#brief");
     await expect(page.getByRole("region", { name: "Más servicios" }).getByRole("link", { name: "QA · Otro servicio publicado" })).toBeVisible();
     if (evidence) {
       await mkdir(evidence, { recursive: true });
-      await page.screenshot({ path: resolve(evidence, "turismo_ficha_escritorio.png") });
+      await chooseTheme(page, "light");
+      await page.screenshot({ path: resolve(evidence, "turismo_ficha_escritorio.png"), fullPage: true });
     }
     await page.getByRole("link", { name: "Comparar planes" }).click();
     await expect(page).toHaveURL("/servicios/turismo#planes-del-servicio");
@@ -83,7 +110,12 @@ test("ecosistema Turismo: menú de publicados, ficha, comparativa y consultas", 
       expect(await mobile.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
       expect((await new AxeBuilder({ page: mobile }).include(".site-header, .service-landing")
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
-      if (evidence) await mobile.screenshot({ path: resolve(evidence, "turismo_menu_movil.png") });
+      if (evidence) {
+        await mobile.goto("/servicios/turismo");
+        await chooseTheme(mobile, "light");
+        await expect(mobile.locator(".service-hero-cover")).toHaveCSS("clip-path", "none");
+        await mobile.screenshot({ path: resolve(evidence, "turismo_ficha_movil.png"), fullPage: true });
+      }
     } finally { await phone.close(); }
 
     await db.doc("plans/turismo-pro").update({ status: "archived", updatedAt: FieldValue.serverTimestamp() });

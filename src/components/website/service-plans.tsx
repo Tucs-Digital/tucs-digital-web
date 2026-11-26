@@ -1,8 +1,9 @@
 import { ActionContent, ActionLink } from "./action-link";
 import type { PlanFeed } from "@/lib/content/plans";
 
-export function ServicePlans({ feed, directPrice, title, intro, label, included, excluded, contact, contactHref }: {
+export function ServicePlans({ feed, directPrice, title, intro, label, included, excluded, contact, contactHref, recommendedPlan, recommendedLabel }: {
   feed: PlanFeed; directPrice: string; title: string; intro: string; label: string; included: string; excluded: string; contact: string; contactHref: string;
+  recommendedPlan?: string; recommendedLabel?: string;
 }) {
   if (feed.state === "unavailable") return <p className="service-message">No pudimos cargar los planes. Podés consultar por el servicio.</p>;
   if (!feed.plans.length) return <p className="public-service-price service-direct-price" data-service-section="plans">{directPrice}</p>;
@@ -10,10 +11,12 @@ export function ServicePlans({ feed, directPrice, title, intro, label, included,
     {label && <p className="eyebrow">{label}</p>}
     <h2 id="service-plans-title">{title}</h2>
     {intro && <p className="service-plan-intro">{intro}</p>}
-    <ul className="service-plan-grid" role="list">
-      {feed.plans.map((plan, i) => <li key={plan.id} id={`plan-${plan.id}`} className="service-plan" data-plan-id={plan.id}>
-        <p className="plan-number" aria-hidden="true">{String(i + 1).padStart(2, "0")} / PLAN</p>
-        <h3>{plan.title}</h3>
+    <ul className="service-plan-grid" data-plan-count={Math.min(feed.plans.length, 3)} role="list">
+      {feed.plans.map(plan => <li key={plan.id} id={`plan-${plan.id}`} className="service-plan" data-plan-id={plan.id}
+        data-recommended={recommendedPlan === plan.id || undefined}>
+        <div className="service-plan-heading"><h3>{plan.title}</h3>
+          {recommendedPlan === plan.id && <span className="service-plan-badge">{recommendedLabel || "Recomendado"}</span>}
+        </div>
         <p className="public-service-price service-plan-price">{plan.price}</p>
         <p className="plan-scope">{plan.summary}</p>
         {!!plan.inclusions.length && <div>{included && <h4>{included}</h4>}

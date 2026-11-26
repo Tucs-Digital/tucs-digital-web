@@ -98,6 +98,8 @@ test("Servicios: gesto táctil nativo, salida a Planes y regreso a la misma tarj
     await page.touchscreen.tap(rect.x + rect.width / 2, rect.y + rect.height / 2);
     await expect(page).toHaveURL("/servicios/sistemas");
     await page.goBack();
+    await expect(page).toHaveURL("/#servicios");
+    await expect(page.locator("[data-motion-state=ready]")).toHaveCount(1);
     await expect.poll(y).toBeCloseTo(before, 0);
     await expect(section(page).locator(".stack-titles .current")).toContainText("Sistemas a medida");
     await gesture(120, Math.round(length * .26) + 15, 0);

@@ -6,6 +6,7 @@ import { CheckboxField, SelectField, Textarea } from "@/components/ui/form-contr
 import { serviceSectionNames, type ServicePageCopy, type ServiceSection } from "@/lib/content/service-page";
 import { EditorSection } from "./editor-frame";
 import { RichTextField } from "./rich-text-field";
+import { ServiceBrochureFields } from "./service-brochure-fields";
 
 const options = [{ value: "service", label: "Icono del servicio" }, { value: "compass", label: "Brújula" }, { value: "none", label: "Sin icono" }];
 const headingFields = {
@@ -24,9 +25,10 @@ export function SeoFields({ value, onChange }: { value: ServicePageCopy["seo"]; 
   </>;
 }
 
-export function ServicePageFields({ value, onChange, related, disabled }: {
+export function ServicePageFields({ value, onChange, related, publishedPlans, disabled }: {
   value: ServicePageCopy; onChange: (value: ServicePageCopy) => void;
   related: readonly { slug: string; title: string }[]; disabled: boolean;
+  publishedPlans: readonly { id: string; title: string }[];
 }) {
   const hero = value.hero;
   const plans = value.plans;
@@ -124,6 +126,8 @@ export function ServicePageFields({ value, onChange, related, disabled }: {
           <small>El texto tiene que coincidir con una inclusión de cada plan.</small></label>
       </div>}
     </EditorSection>
+    <ServiceBrochureFields value={value.brochure ?? {}} onChange={brochure => onChange({ ...value, brochure })}
+      publishedPlans={publishedPlans} disabled={disabled} />
     <EditorSection title="SEO de la ficha" hint="Si no completás el título o la descripción SEO, se usan el nombre y el resumen del servicio.">
       <SeoFields value={value.seo} onChange={seo => onChange({ ...value, seo })} />
     </EditorSection>

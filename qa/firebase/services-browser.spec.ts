@@ -166,7 +166,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await expect(visitor.locator(".service-detail strong")).toHaveText("Alcance extendido de la ficha de prueba.");
     await expect(visitor.getByText("Equipos que necesitan ordenar un catálogo.")).toBeVisible();
     await expect(visitor.getByText("Operación del inventario.")).toBeVisible();
-    await visitor.getByText("¿Incluye inventario?").focus();
+    await visitor.locator("summary").filter({ hasText: "¿Incluye inventario?" }).focus();
     await visitor.keyboard.press("Enter");
     await expect(visitor.getByText("No, se puede cotizar por separado.")).toBeVisible();
     await expect(visitor.getByRole("link", { name: "Consultar por este servicio" })).toHaveAttribute("href", "/#brief");
@@ -180,6 +180,22 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await page.getByLabel("Texto del botón de contacto").fill("Hablemos del catálogo");
     await page.getByLabel("Destino del botón de contacto").fill("/contacto");
     await page.getByLabel("Título de beneficios").fill("Lo que resuelve");
+    await page.getByRole("button", { name: "Agregar destacado" }).click();
+    await page.getByLabel("Título del destacado 1").fill("Gestión simple");
+    await page.getByLabel("Descripción del destacado 1").fill("Actualizá el catálogo desde el panel.");
+    await setToggle(page, "Mostrar presentación editorial", true);
+    await page.getByLabel("Título de presentación", { exact: true }).fill("Una presentación desde el CMS");
+    await page.getByRole("textbox", { name: "Texto de presentación" }).fill("Texto editorial de prueba.");
+    await setToggle(page, "Mostrar tarjetas de beneficios", true);
+    await page.getByLabel("Título de tarjetas", { exact: true }).fill("Beneficios visuales de prueba");
+    await choose(page, "Icono de tarjeta 1", "Búsqueda");
+    await page.getByLabel("Título de tarjeta 1").fill("Búsqueda por categoría");
+    await page.getByLabel("Descripción de tarjeta 1").fill("Organizá y encontrá productos.");
+    await setToggle(page, "Mostrar llamado a la acción de cierre", true);
+    await page.getByLabel("Título del cierre").fill("Hablemos de tu proyecto");
+    await page.getByLabel("Descripción del cierre").fill("Enviá una consulta de prueba.");
+    await page.getByLabel("Texto del botón de cierre").fill("Consultar al estudio");
+    await page.getByLabel("Destino del botón de cierre").fill("/contacto");
     await page.getByRole("button", { name: "Bajar Detalle", exact: true }).click();
     await page.getByRole("button", { name: "Bajar Detalle", exact: true }).click();
     await setToggle(page, "Preguntas frecuentes", false);
@@ -199,6 +215,9 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
       await expect(preview.locator(".service-landing h1")).toHaveText(heroTitle);
       await expect(preview.locator("[data-service-section]")).toHaveCount(2);
       await expect(preview.locator("[data-service-section]").first()).toHaveAttribute("data-service-section", "plans");
+      await expect(preview.getByRole("heading", { name: "Una presentación desde el CMS" })).toBeVisible();
+      await expect(preview.getByRole("heading", { name: "Búsqueda por categoría" })).toBeVisible();
+      await expect(preview.locator(".service-highlights")).toContainText("Gestión simple");
     } finally { await preview.close(); }
     if (evidence) {
       await page.evaluate(() => window.scrollTo(0, 0));
@@ -209,6 +228,7 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await expect(footerServices().locator(`a[href="${detail}"]`)).toHaveText(name);
     await refresh(detail);
     await expect(visitor.locator("h1")).toHaveText(name);
+    await expect(visitor.locator(".service-highlights")).toHaveCount(0);
     await send("Republicar");
     await expect(page.getByRole("status").filter({ hasText: "Versión pública:" })).toContainText(revised);
     await refresh("/#servicios");
@@ -220,6 +240,9 @@ test("Servicios: borrador, publicaciones y retirada, con el brief independiente"
     await expect(visitor.locator("h1")).toHaveText(heroTitle);
     await expect(visitor.getByRole("link", { name: "Hablemos del catálogo" })).toHaveAttribute("href", "/contacto");
     await expect(visitor.getByRole("heading", { name: "Lo que resuelve" })).toBeVisible();
+    await expect(visitor.getByRole("heading", { name: "Una presentación desde el CMS" })).toBeVisible();
+    await expect(visitor.getByRole("heading", { name: "Búsqueda por categoría" })).toBeVisible();
+    await expect(visitor.getByRole("link", { name: "Consultar al estudio" })).toHaveAttribute("href", "/contacto");
     await expect(visitor.getByText("¿Incluye inventario?")).toHaveCount(0);
     await expect(visitor).toHaveTitle(/SEO de la ficha editorial/);
     await expect(visitor.locator("meta[name=description]")).toHaveAttribute("content", "Descripción SEO independiente del resumen.");

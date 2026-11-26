@@ -31,3 +31,20 @@ test("los controles por ficha preservan la oferta parcial, las rutas válidas y 
   assert.equal(serviceImage.parse({ id }).alt, "");
   assert.equal(serviceImage.parse({ id, alt: "Descripción anterior" }).alt, "Descripción anterior");
 });
+
+test("los bloques nuevos son opcionales y validan contenido editorial, iconos y destinos", () => {
+  const base = servicePageDefaults("turismo");
+  assert.equal(servicePage.parse(base).brochure, undefined);
+  const brochure = {
+    highlights: [{ title: "Gestión simple", text: "Descripción de prueba." }],
+    presentation: { eyebrow: "", title: "Presentación", body: "Texto editorial." },
+    benefits: { eyebrow: "", title: "Beneficios", cards: [{ icon: "search", title: "Búsqueda", text: "Descripción." }] },
+    recommendedPlan: "turismo-medium",
+    closing: { title: "Contacto", text: "Consultá por tu proyecto.", action: { label: "Consultar", href: "/#brief" } },
+  };
+  assert.deepEqual(servicePage.parse({ ...base, brochure }).brochure, brochure);
+  assert.equal(servicePage.safeParse({ ...base, brochure: { ...brochure, highlights: Array(4).fill(brochure.highlights[0]) } }).success, false);
+  assert.equal(servicePage.safeParse({ ...base, brochure: { benefits: { ...brochure.benefits, cards: [{ ...brochure.benefits.cards[0], icon: "svg" }] } } }).success, false);
+  assert.equal(servicePage.safeParse({ ...base, brochure: { closing: { ...brochure.closing,
+    action: { ...brochure.closing.action, href: "//example.org/" } } } }).success, false);
+});

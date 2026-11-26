@@ -1,0 +1,117 @@
+.section-page.service-landing {
+  --brochure-rule: color-mix(in srgb, var(--tucs-border) 85%, var(--tucs-muted) 15%);
+  --brochure-card: color-mix(in srgb, var(--tucs-surface) 55%, transparent);
+  --brochure-heading: clamp(1.55rem, 1.05rem + 2vw, 3rem);
+  padding-block: clamp(1.25rem, 2.6vw, 2.6rem) clamp(2rem, 5vw, 5rem);
+}
+.service-landing :is(h1,h2,h3,p,a,summary) { overflow-wrap: anywhere; }
+.service-landing .eyebrow { color: var(--headline-ink); font-size: .75rem; letter-spacing: .13em; }
+.service-landing .eyebrow::before { width: 1.55rem; flex: none; }
+.service-landing .service-back { margin-bottom: clamp(.8rem, 1.75vw, 1.7rem); }
+.service-landing .service-landing-hero {
+  display: grid; grid-template-columns: 1fr .94fr; gap: clamp(1rem, 3vw, 3rem);
+  align-items: center; padding: 0; border: none; border-radius: 0; background: none; overflow: visible;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.service-landing .service-hero-title h1 {
+  max-width: 17ch; margin-block: .65rem 0;
+}
+.service-landing :is(.service-hero-copy, .service-presentation-copy) {
+  border-inline-start: 1px solid var(--brochure-rule); padding-inline-start: clamp(1rem, 3vw, 3rem);
+  color: var(--tucs-muted); min-width: 0;
+}
+.service-landing .service-hero-copy .section-lead {
+  margin: 0; max-width: 55ch; font-size: clamp(1rem, .92rem + .32vw, 1.15rem); line-height: 1.42;
+}
+.service-landing .service-intro-actions { margin-top: .95rem; }
+.service-landing .action {
+  min-height: 44px; padding: .6rem 1.05rem; text-align: center; max-width: 100%;
+}
+.service-landing .action-solid {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--action-fill) 82%, #351179), var(--action-fill));
+  color: white;
+}
+.service-landing .service-hero-cover {
+  aspect-ratio: 5.6; border-radius: clamp(.75rem, 1.25vw, 1.25rem); overflow: clip;
+  background: linear-gradient(120deg, var(--brochure-card), color-mix(in srgb, var(--tucs-primary) 10%, var(--tucs-surface)));
+}
+.service-landing .service-hero-cover[data-accent="false"] { background: var(--tucs-surface); }
+.service-landing .service-hero-mark { display: grid; width: 100%; place-items: center; box-shadow: none; }
+.service-landing .service-hero-mark svg { width: clamp(2rem, 4.5vw, 4.25rem); opacity: .5; }
+.service-landing .service-highlights {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin-block: .9rem 0; padding: .55rem 0; gap: .75rem 0;
+}
+.service-highlights li { padding-inline: clamp(.65rem, 1.8vw, 1.75rem); }
+.service-highlights li + li { border-inline-start: 1px solid var(--brochure-rule); }
+.service-highlights li :is(span,strong) { font-weight: 800; }
+.service-highlights span { color: var(--headline-ink); }
+.service-highlights li p + p { color: var(--tucs-muted); font-size: .875rem; line-height: 1.45; }
+.service-landing :is(.service-brochure-block,.service-faq,.service-related,.service-plans,.service-gallery) {
+  margin-block: clamp(1.3rem, 2.5vw, 2.55rem) 0; padding-block-start: clamp(1rem, 1.75vw, 1.8rem);
+  border-block-start: 1px solid var(--brochure-rule);
+}
+.service-landing :is(.service-presentation,.service-faq) {
+  display: grid; grid-template-columns: 1fr .94fr; gap: clamp(1rem, 3vw, 3rem); max-width: none; align-items: center;
+}
+.service-landing .service-faq { grid-template-columns: minmax(0,.72fr) minmax(0,1.52fr); align-items: start; }
+.service-landing :is(.service-presentation,.service-benefits,.service-plans,.service-faq,.service-gallery) h2 {
+  font-size: var(--brochure-heading); font-weight: 750; letter-spacing: -.054em; line-height: 1.08; margin: 0;
+}
+.service-landing :is(.service-presentation,.service-benefits,.service-plans,.service-faq) .eyebrow { margin-bottom: .55rem; }
+.service-landing .service-benefits ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: .8rem; margin-top: .85rem;
+}
+.service-landing :is(.service-benefits li,.service-plan,.service-faq details,.service-related li a) {
+  background: var(--brochure-card); border: 1px solid var(--brochure-rule); border-radius: .8rem;
+}
+.service-landing .service-benefits li { padding: 1rem 1.15rem; }
+.service-benefits .service-benefit-icon {
+  width: 2.25rem; aspect-ratio: 1; display: grid; place-items: center; margin-bottom: .45rem;
+  background: color-mix(in srgb, var(--tucs-primary) 14%, var(--tucs-surface)); color: var(--headline-ink); border-radius: .55rem;
+}
+.service-benefits h3 { font-size: 1rem; font-weight: 800; }
+.service-benefits li p, .service-faq-heading > p:not(.eyebrow) { color: var(--tucs-muted); line-height: 1.45; margin-top: .35rem; }
+.service-landing .service-plan-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.service-landing .service-plan { padding: clamp(1rem, 2vw, 1.75rem); gap: .55rem; }
+.service-landing .service-plan[data-recommended] {
+  border-color: color-mix(in srgb, var(--tucs-primary) 40%, var(--brochure-rule));
+  background: color-mix(in srgb, var(--tucs-primary) 8%, var(--tucs-surface));
+}
+.service-plan-heading { display: flex; flex-wrap: wrap; gap: .35rem .6rem; justify-content: space-between; align-items: start; width: 100%; }
+.service-plan-badge { padding: .2rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--tucs-primary) 15%, var(--tucs-surface)); font-size: .75rem; color: var(--headline-ink); font-weight: 800; }
+.service-landing .service-plan .plan-consult, .service-landing .plan-consult a { width: 100%; }
+.service-landing .service-plan ul { list-style: none; padding: 0; }
+.service-landing .service-plan ul li { position: relative; padding-inline-start: 1.25rem; }
+.service-landing .service-plan ul li::before {
+  content: ""; width: .65rem; height: .36rem; position: absolute; inset: .42rem auto auto .05rem;
+  border: solid var(--headline-ink); border-width: 0 0 2px 2px; rotate: -45deg;
+}
+.service-landing .service-faq-list { display: grid; gap: .35rem; }
+.service-landing .service-faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem; list-style: none;
+  padding: .65rem .85rem; border: 0;
+}
+.service-landing .service-faq summary::-webkit-details-marker { display: none; }
+.service-landing .service-faq summary svg { flex: none; color: var(--headline-ink); }
+.service-landing .service-faq details[open] summary svg { rotate: 180deg; }
+.service-landing .service-faq details > :not(summary) { padding-inline: .85rem; }
+.service-landing .service-related h2 { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+.service-landing .service-closing {
+  display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: clamp(.75rem, 2.5vw, 2rem);
+  background: linear-gradient(115deg, #241139, #3b1b58); color: #fff; border-radius: 1.1rem;
+  padding: clamp(1rem, 2.4vw, 2rem); margin-top: clamp(1.25rem, 2.5vw, 2.6rem);
+}
+.service-closing h2 { font-size: clamp(1.35rem, 2.35vw, 2.2rem); letter-spacing: -.04em; line-height: 1.12; font-weight: 750; }
+.service-closing p { border-inline-start: 1px solid #bca4d480; padding-inline-start: clamp(.65rem, 2vw, 2rem); line-height: 1.4; }
+@media (max-width: 48rem) {
+  .service-landing :is(.service-landing-hero,.service-presentation,.service-faq,.service-closing) { grid-template-columns: minmax(0, 1fr); }
+  .service-landing :is(.service-hero-copy,.service-presentation-copy,.service-closing p) { border-inline-start: 0; padding-inline-start: 0; }
+  .service-landing .service-hero-cover { aspect-ratio: 2.7; }
+  .service-landing .service-related ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 39rem) {
+  .service-landing .service-highlights { grid-template-columns: minmax(0, 1fr); }
+  .service-highlights li { padding-inline: 0; }
+  .service-highlights li + li { border-inline-start: none; border-block-start: 1px solid var(--brochure-rule); padding-top: .65rem; }
+}

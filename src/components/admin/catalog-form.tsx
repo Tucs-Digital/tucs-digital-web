@@ -20,8 +20,9 @@ import { ServicePageFields } from "./service-page-fields";
 const iconOptions = [{ value: "", label: "Automático" }, ...Object.entries(serviceIcons).map(([value, label]) => ({ value, label }))];
 const areaOptions = [{ value: "", label: "Sin preselección" }, ...serviceDefaults.map(item => ({ value: item.id, label: item.title }))];
 
-export function ServiceForm({ entry, imagesEnabled, related = [] }: {
+export function ServiceForm({ entry, imagesEnabled, related = [], publishedPlans = [] }: {
   entry?: EditorEntry<ServiceContent>; imagesEnabled: boolean; related?: { slug: string; title: string }[];
+  publishedPlans?: { id: string; title: string }[];
 }) {
   const service = entry?.fields;
   const editor = useCatalogEditor({ kind: "servicios", entry, schema: serviceChange,
@@ -113,7 +114,7 @@ export function ServiceForm({ entry, imagesEnabled, related = [] }: {
         options={areaOptions} onValueChange={value => { setBriefArea(value); editor.markDirty(); }} />
       <CheckboxField name="featured" label="Mostrar también en la home" defaultChecked={service?.featured ?? true} onCheckedChange={editor.markDirty} />
     </EditorSection>
-    <ServicePageFields value={page} related={related.filter(item => item.slug !== entry?.slug)} disabled={editor.busy || uploading}
+    <ServicePageFields value={page} related={related.filter(item => item.slug !== entry?.slug)} publishedPlans={publishedPlans} disabled={editor.busy || uploading}
       onChange={value => { setPage(value); editor.markDirty(); }} />
   </EditorFrame>;
 }
