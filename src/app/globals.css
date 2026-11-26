@@ -119,7 +119,8 @@ html[data-theme="light"] .theme-switch-thumb { transform: translateX(var(--theme
 .eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--tucs-accent); }
 .section-page h1 {
   font-weight: 750; letter-spacing: -.067em; line-height: 1.02;
-  font-size: clamp(3.6rem, 5.8vw, 6.85rem); margin: 1.55rem 0 0;
+  font-size: clamp(2.25rem, 1.35rem + 3.65vw, 5rem); margin: 1.55rem 0 0;
+  overflow-wrap: anywhere;
 }
 .section-lead {
   font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.55; letter-spacing: -.018em;

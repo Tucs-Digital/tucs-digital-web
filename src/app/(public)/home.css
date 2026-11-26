@@ -42,7 +42,6 @@
   --home-gap: clamp(1.6rem, 3.5vw, 4rem);
   --home-heading-gap: clamp(.75rem, 1.12vw, 1.05rem);
 }
-.site-frame:has(.cinematic-home) .site-footer :is(.footer-discipline, .footer-links a, .footer-bottom) { font-size: var(--ce-caption); }
 .hero {
   position: relative; isolation: isolate; overflow: clip; background-color: var(--tucs-bg);
   background-image: linear-gradient(90deg, var(--tucs-bg) 22%, transparent 95%), var(--orbit);
