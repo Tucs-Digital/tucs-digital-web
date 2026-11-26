@@ -1,5 +1,75 @@
 import { expect, test } from "@playwright/test";
 
+test("el escenario móvil aprovecha el ancho sin cortar la notebook ni los CTA", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    for (const width of [320, 390, 430, 600]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/");
+      const geometry = await page.locator("#inicio").evaluate(hero => {
+        const box = (selector: string) => hero.querySelector(selector)!.getBoundingClientRect();
+        const img = box(".hero-art-tilt img");
+        const primary = box(".hero-actions .action-solid");
+        const secondary = box(".hero-actions .action-text");
+        const copy = box(".hero-copy");
+        return {
+          artWidth: img.width, artFits: img.left >= 0 && img.right <= innerWidth,
+          artRatio: img.width / img.height, floor: hero.getBoundingClientRect().bottom - img.bottom,
+          copyFits: copy.left >= 0 && copy.right <= innerWidth,
+          sameRow: primary.top === secondary.top, controlHeight: Math.min(primary.height, secondary.height),
+          width: document.documentElement.scrollWidth, fillsViewport: hero.getBoundingClientRect().bottom >= innerHeight - 1,
+        };
+      });
+      expect(geometry.width).toBe(width);
+      expect(geometry.copyFits).toBe(true);
+      expect(geometry.fillsViewport).toBe(true);
+      expect(geometry.artFits).toBe(true);
+      expect(geometry.artRatio).toBeCloseTo(545 / 289, 2);
+      expect(geometry.artWidth).toBeGreaterThanOrEqual(Math.min(width - 25, 510));
+      expect(geometry.floor).toBeGreaterThanOrEqual(72);
+      expect(geometry.controlHeight).toBeGreaterThanOrEqual(44);
+      if (width >= 390) expect(geometry.sameRow).toBe(true);
+      await expect(page.locator(".hero-mobile-ribbons")).toBeVisible();
+      await expect(page.locator(".hero-actions .action-text")).toHaveCSS("border-top-width", "1px");
+    }
+  } finally { await context.close(); }
+});
+
+for (const touch of [false, true]) {
+  test(`la notebook repite el flote y descansa fuera de pantalla en ${touch ? "móvil" : "escritorio"}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, hasTouch: touch, isMobile: touch, reducedMotion: touch ? "reduce" : "no-preference",
+      viewport: touch ? { width: 390, height: 844 } : { width: 1440, height: 900 } });
+    try {
+      const page = await context.newPage();
+      await page.goto("/");
+      await expect(page.locator("[data-motion-state=ready]")).toHaveCount(1);
+      const floatLayer = page.locator(".hero-art-float");
+      const floatY = () => floatLayer.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42);
+      await expect.poll(floatY).toBeLessThan(-4);
+      await expect.poll(floatY).toBeGreaterThan(-1);
+      await expect.poll(floatY).toBeLessThan(-4);
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await expect(page.locator(".hero-stage")).not.toBeInViewport();
+      const drift = () => floatLayer.evaluate(async el => {
+        const y = () => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42;
+        const start = y();
+        let delta = 0;
+        for (let i = 0; i < 16; i++) {
+          await new Promise(requestAnimationFrame);
+          delta = Math.max(delta, Math.abs(y() - start));
+        }
+        return delta;
+      });
+      await expect.poll(drift).toBe(0);
+      const resting = await floatY();
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      await expect(page.locator(".hero-stage")).toBeInViewport();
+      await expect.poll(async () => Math.abs(await floatY() - resting)).toBeGreaterThan(2);
+    } finally { await context.close(); }
+  });
+}
+
 for (const touch of [false, true]) {
   test(`Hero 2.0: profundidad, relevo y reversa iguales en ${touch ? "touch" : "escritorio"}`, async ({ browser, baseURL }) => {
     const samples: number[][] = [];

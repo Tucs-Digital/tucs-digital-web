@@ -1,5 +1,6 @@
 /* Keep the next scene's projected geometry behind the hero until its reveal. */
 .hero { z-index: 1; }
+.hero-mobile-ribbons { display: none; }
 
 /* The line mask never moves. Its overscan leaves the settled descenders and accent intact. */
 .hero-line {
@@ -50,8 +51,52 @@
 }
 
 @media (max-width: 43rem) {
-  .hero-stage { width: min(100%, 25rem); justify-self: center; perspective: 730px; }
-  .stage-orbit { top: -8%; left: 12%; width: 90%; aspect-ratio: 1.1; }
-  .hero-stage::after { inset: 61% -5% -2%; }
+  .hero {
+    --hero-ribbon-ink: #6332c4;
+    --hero-ribbon-line: #b481ff8c;
+    min-height: calc(100svh - var(--header-height) - 1px);
+    background-image:
+      radial-gradient(ellipse at 50% 76%, #5b24ac2e, transparent 56%),
+      linear-gradient(168deg, #120b21, var(--tucs-bg) 55%);
+  }
+  [data-theme="light"] .hero {
+    --hero-ribbon-ink: #af83f3;
+    --hero-ribbon-line: #fff;
+    background-image:
+      radial-gradient(ellipse at 52% 74%, #c29cfb40, transparent 57%),
+      linear-gradient(168deg, #f7f2ff, #fcfaff 65%, #f6f0ff);
+  }
+  .hero-mobile-ribbons {
+    display: block; position: absolute; z-index: -1; inset: 0;
+    width: 100%; height: 100%; pointer-events: none;
+  }
+  .hero-stage {
+    --hero-floor: clamp(4.5rem, 18vw, 8.5rem);
+    width: min(100% + 1rem, 32rem); justify-self: center; perspective: 860px;
+    padding-block: .65rem var(--hero-floor);
+  }
+  .hero-art-scroll { width: 100%; }
+  .stage-orbit {
+    top: 0; left: 5%; width: 88%; aspect-ratio: 1.13;
+    transform: rotate(-12deg);
+    background: radial-gradient(ellipse at 50% 15%, var(--wash), transparent 60%);
+    mask-image: linear-gradient(155deg, black 6%, black 46%, transparent 72%);
+  }
+  .hero-stage::before, .hero-stage::after {
+    position: absolute; content: ""; z-index: -1; pointer-events: none;
+  }
+  .hero-stage::before {
+    inset: auto 4% calc(var(--hero-floor) - .4rem);
+    height: 1.65rem;
+    background: radial-gradient(ellipse, color-mix(in srgb, var(--tucs-primary) 35%, #171027), transparent 71%);
+    opacity: .52;
+  }
+  .hero-stage::after {
+    inset: auto -10% calc(var(--hero-floor) - 2rem);
+    height: 5.25rem;
+    background: radial-gradient(ellipse, color-mix(in srgb, var(--hero-ribbon-ink) 34%, transparent), transparent 71%);
+    opacity: .88;
+    z-index: -2;
+  }
   .hero-handoff { transform-origin: 68% center; }
 }

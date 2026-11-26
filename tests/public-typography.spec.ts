@@ -12,8 +12,8 @@ function footerType(page: Page) {
 
 test("los H1 interiores comparten escala y el footer mantiene su tipografía entre rutas", async ({ page }) => {
   const profiles = [
-    { width: 320, interior: 36, hero: 44, footerLink: "14px" },
-    { width: 390, interior: 36, hero: 44, footerLink: "14px" },
+    { width: 320, interior: 36, hero: 39.2, footerLink: "14px" },
+    { width: 390, interior: 36, hero: 47.775, footerLink: "14px" },
     { width: 768, interior: 49.632, hero: 44.8, footerLink: "13px" },
     { width: 1440, interior: 74.16, hero: 81.36, footerLink: "13px" },
   ];

@@ -41,12 +41,11 @@ export function heroScene(hero: HTMLElement, desktop: boolean) {
     .from(hero.querySelectorAll(".hero-actions a"), { y: 8, opacity: .8, duration: .32, stagger: .055 }, .47);
 
   const float = gsap.to(ambient, {
-    y: desktop ? -8 : -4, rotationZ: desktop ? -.8 : -.55,
-    ease: "sine.inOut", duration: 1.7, repeat: 1, yoyo: true, paused: true,
+    y: desktop ? -10 : -7, rotationZ: desktop ? -.8 : -.6,
+    ease: "sine.inOut", duration: 2.1, repeat: -1, yoyo: true, paused: true,
   });
-  let inView = hero.getBoundingClientRect().bottom > 0;
+  let inView = false;
   const syncAmbient = () => float.paused(!inView || document.hidden);
-  syncAmbient();
 
   let bounds: DOMRect | null = null;
   gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
@@ -65,12 +64,12 @@ export function heroScene(hero: HTMLElement, desktop: boolean) {
   const settle = () => { xTilt(0); yTilt(0); };
   const clamp = gsap.utils.clamp(-1, 1);
   const point = (event: PointerEvent) => {
-    if (!desktop || event.pointerType !== "mouse" || event.buttons !== 0) return;
+    if (event.pointerType !== "mouse" || event.buttons !== 0) return;
     // The untransformed grid includes the art and the controls. Moving across
     // the copy/CTA boundary never resets the tilt or moves the hitboxes.
     bounds ??= inputPlane.getBoundingClientRect();
-    xTilt(-9 * clamp(2 * (event.clientY - bounds.top) / bounds.height - 1));
-    yTilt(14 * clamp(2 * (event.clientX - bounds.left) / bounds.width - 1));
+    xTilt((desktop ? -9 : -6) * clamp(2 * (event.clientY - bounds.top) / bounds.height - 1));
+    yTilt((desktop ? 14 : 10) * clamp(2 * (event.clientX - bounds.left) / bounds.width - 1));
   };
   const enter = () => { bounds = null; };
   const leave = () => { bounds = null; settle(); };
@@ -91,7 +90,7 @@ export function heroScene(hero: HTMLElement, desktop: boolean) {
     syncAmbient();
     if (!inView) { finger = null; settle(); }
   });
-  observation.observe(hero);
+  observation.observe(stage);
 
   // Focus and direct landings must not wait for the intro.
   const finishIntro = () => { intro.progress(1).pause(); };

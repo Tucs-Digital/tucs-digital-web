@@ -160,20 +160,30 @@
   .section-technology .home-row, .section-process .home-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 43rem) {
-  .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; padding-block: 2.25rem 1rem; }
-  .hero { background-image: linear-gradient(180deg, var(--tucs-bg) 35%, transparent), var(--orbit); }
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr); gap: clamp(1.4rem, 7.8vw, 2.75rem);
+    min-height: 0; padding-block: clamp(2rem, 10vw, 3rem) 0;
+  }
+  .hero-copy { padding-inline: min(1.45vw, .5rem); overflow-wrap: anywhere; }
   .site-frame:has(.cinematic-home) {
-    --ce-hero-display: clamp(2.75rem, 10.5vw, 3.5rem);
+    --ce-hero-display: clamp(2.25rem, 12.25vw, 3.75rem);
     --ce-section-heading: clamp(2.25rem, 9.5vw, 2.75rem);
     --ce-cinematic-display: clamp(2.5rem, 11vw, 3.25rem);
     --ce-featured-heading: clamp(2.375rem, 10vw, 2.95rem);
     --ce-technology-heading: clamp(2.125rem, 9vw, 2.65rem);
-    --ce-hero-action-label: .8rem;
+    --ce-hero-action-label: .84rem;
   }
-  .hero h1 { margin-block: .85rem; }
-  .hero-actions { margin-top: 1.15rem; gap: .6rem 1rem; }
-  .hero-actions .action { gap: .4rem; min-height: 44px; }
-  .hero-actions .action-solid { padding: .7rem 1rem; }
+  .hero h1 { margin-block: clamp(1.05rem, 4.7vw, 1.35rem); }
+  .hero-actions { margin-top: 1.25rem; gap: .65rem clamp(.5rem, 2.7vw, .8rem); }
+  .hero-actions .action {
+    --cta-gap: .45rem; min-height: 44px;
+    padding: .65rem clamp(.625rem, 2.9vw, 1rem);
+    border: 1px solid transparent;
+  }
+  .hero-actions .action-text {
+    background: color-mix(in srgb, var(--tucs-surface) 54%, transparent);
+    border-color: color-mix(in srgb, var(--tucs-accent) 48%, var(--tucs-border));
+  }
   .section-studio .home-row, .section-projects .home-row, .section-faq .home-row, .section-contact .home-row,
   .section-pricing .section-heading { grid-template-columns: 1fr; }
   .section-pricing .section-description { margin-top: .85rem; }
