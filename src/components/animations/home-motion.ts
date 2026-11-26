@@ -105,7 +105,7 @@ export function mountHomeMotion(root: HTMLElement) {
     const h = height();
     switch (section.dataset.motion) {
       case "studio": return (layout.stairRoom && stairsFit(section, h)) !== pinned;
-      case "services": return section.matches("[data-stack], [data-service-deck]") && servicesStackFits(section, h) !== pinned;
+      case "services": return section.hasAttribute("data-stack") && (!servicesStackFits(section, h) || flowBox(section).hasAttribute("data-services-windowed"));
       case "technology": return section.hasAttribute("data-tech") && (fonts || technologyFits(section, h) !== pinned);
       case "process": return section.hasAttribute("data-process") && processFits(section, h) !== pinned;
       case "benefits": return section.hasAttribute("data-decision") && decisionFits(section, h, layout.narrow) !== pinned;
@@ -159,8 +159,9 @@ export function mountHomeMotion(root: HTMLElement) {
       ? preserveReadingPosition(sections, ranges) : undefined;
     layout = next;
     const rebuild = first || modeChanged || (widthChanged && !next.desktop)
-      ? sections : !next.desktop && (geometryChanged || fontChanged)
-        ? measureUnpinned(sections, () => sections.filter(section => needsRebuild(section, fontChanged))) : [];
+      ? sections : geometryChanged || fontChanged
+        ? measureUnpinned(sections, () => sections.filter(section =>
+          (!next.desktop || section.dataset.motion === "services") && needsRebuild(section, fontChanged))) : [];
     contentChanged = fontChanged = false;
     const resetInput = first || modeChanged;
     for (const section of rebuild.slice().reverse()) scenes.get(section)?.context.revert();

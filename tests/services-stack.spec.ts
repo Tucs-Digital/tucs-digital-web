@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 const phone = { width: 390, height: 844 };
 const section = (page: Page) => page.locator("#servicios");
 const stack = (page: Page) => page.locator(".pin-spacer-tucs-services > #servicios[data-stack]");
+const windowed = (page: Page) => page.locator('[data-scene-rail="services"][data-services-windowed]');
 const sync = (page: Page) => page.evaluate(() => new Promise<void>(resolve =>
   requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 async function scroll(page: Page, top: number) {
@@ -108,32 +109,74 @@ test("Servicios: gesto táctil nativo, salida a Planes y regreso a la misma tarj
   } finally { await context.close(); }
 });
 
-test("Servicios mantiene sus enlaces nativos cuando no cabe la pila o no hay JavaScript", async ({ browser, baseURL }) => {
-  for (const javaScriptEnabled of [false, true]) {
-    const context = await browser.newContext({ baseURL, viewport: phone, hasTouch: true, isMobile: true, javaScriptEnabled });
+test("Servicios conserva la pila, los destinos y la reversa a baja altura y en paisaje", async ({ browser, baseURL }) => {
+  for (const viewport of [{ width: 390, height: 530 }, { width: 844, height: 390 }]) {
+    const context = await browser.newContext({ baseURL, viewport, hasTouch: true, isMobile: true });
     try {
       const page = await context.newPage();
       await page.goto("/#servicios");
-      if (javaScriptEnabled) {
-        await range(page);
-        await page.setViewportSize({ width: 844, height: 390 });
-        await expect(section(page)).toHaveAttribute("data-service-deck", "");
+      const rail = windowed(page);
+      await expect(rail).toHaveCount(1);
+      await page.evaluate(() => document.fonts.ready);
+      await sync(page);
+      await expect(stack(page)).toHaveCount(0);
+      await expect(section(page)).toHaveAttribute("data-stack", "pinned");
+      await expect(page.locator("html.lenis")).toHaveCount(0);
+      const lane = await rail.evaluate(el => {
+        const header = document.querySelector(".site-header")!.getBoundingClientRect().height;
+        return { start: el.getBoundingClientRect().top + scrollY - header,
+          travel: parseFloat(getComputedStyle(el).getPropertyValue("--scene-travel")),
+          window: el.querySelector(".services-window")!.getBoundingClientRect().height, header };
+      });
+      expect(lane.window + lane.header).toBeCloseTo(viewport.height, 0);
+      const cards = section(page).locator(".feature-card");
+      const order = await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute("data-service-id")));
+      const poses = new Set<string | null>(), links = new Set<string | null>();
+      let travelled = false;
+      for (let i = 0; i <= 74; i++) {
+        await scroll(page, lane.start + lane.travel * i / 74);
+        const sample = await section(page).evaluate(el => {
+          const idx = [...el.querySelectorAll(".stack-marks i")].findIndex(mark => mark.classList.contains("current"));
+          const card = el.querySelectorAll(".feature-card")[idx];
+          const action = el.querySelector("[data-service-action]")!;
+          const frame = el.closest(".services-window")!.getBoundingClientRect();
+          const css = getComputedStyle(card), matrix = new DOMMatrixReadOnly(css.transform);
+          const title = card.querySelector("h3")!.getBoundingClientRect();
+          const link = action.getBoundingClientRect();
+          const within = (box: DOMRect) => box.top >= frame.top - 1 && box.bottom <= Math.min(frame.bottom, innerHeight) + 1;
+          const href = action.getAttribute("href");
+          return { id: card.getAttribute("data-service-id"), depth: matrix.m43, opacity: css.opacity,
+            read: within(title), link: within(link), href };
+        });
+        expect(sample.href).toBe(`/servicios/${sample.id}`);
+        if (sample.depth === 0 && sample.opacity === "1" && sample.read) poses.add(sample.id);
+        if (sample.link) links.add(sample.id);
+        travelled ||= sample.depth < -1 && sample.opacity === "1";
       }
-      await expect(page.locator(".pin-spacer-tucs-services")).toHaveCount(0);
-      await expect(section(page).locator("li").getByRole("link")).toHaveCount(5);
-      await expect(section(page).locator(".feature-card .service-card-cta").first()).toHaveAttribute("href", "/servicios/web");
-      if (javaScriptEnabled) {
-        await page.setViewportSize(phone);
-        await range(page);
-        await page.setViewportSize({ width: 390, height: 530 });
-        await expect(section(page)).toHaveAttribute("data-service-deck", "");
-        await page.setViewportSize(phone);
-        await range(page);
-        const action = section(page).locator("[data-service-action]");
-        await action.focus();
-        await page.keyboard.press("Tab");
-        await expect(section(page).getByRole("link", { name: "Ver catálogo" })).toBeFocused();
-      }
+      expect([...poses]).toEqual(order);
+      expect([...links]).toEqual(order);
+      expect(travelled).toBe(true);
+      const action = section(page).locator("[data-service-action]");
+      await action.focus();
+      await expect(action).toBeInViewport({ ratio: 1 });
+      await expect(action).toHaveAttribute("href", `/servicios/${order.at(-1)}`);
+      await scroll(page, lane.start);
+      await expect(action).toHaveAttribute("href", `/servicios/${order[0]}`);
+      await page.setViewportSize(phone);
+      await range(page);
+      await expect(rail).toHaveCount(0);
     } finally { await context.close(); }
   }
+});
+
+test("Servicios mantiene sus enlaces nativos sin JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, viewport: phone, hasTouch: true, isMobile: true, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/#servicios");
+    await expect(windowed(page)).toHaveCount(0);
+    await expect(stack(page)).toHaveCount(0);
+    await expect(section(page).locator("li").getByRole("link")).toHaveCount(5);
+    await expect(section(page).locator(".feature-card .service-card-cta").first()).toHaveAttribute("href", "/servicios/web");
+  } finally { await context.close(); }
 });

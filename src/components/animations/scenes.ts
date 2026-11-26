@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { flowBox, mountNativeStage, restoreScroll } from "./home-geometry";
 import { homeMotionPolicy } from "./home-motion-policy";
 
 const headerHeight = () => document.querySelector("header")?.offsetHeight ?? 0;
@@ -37,22 +38,33 @@ export function stairsScene(section: HTMLElement, { desktop, stairRoom, height }
 export function servicesScene(section: HTMLElement, desktop: boolean, height: () => number) {
   const cards = Array.from(section.querySelectorAll<HTMLElement>(".feature-card"));
   if (!cards.length) return;
-  if (cards.length > 1) section.dataset.stack = "pinned";
-  if (!section.hasAttribute("data-stack") || !fits(section, height())) {
-    delete section.dataset.stack;
-    const shortDeck = !desktop && cards.length > 1;
-    if (shortDeck) section.dataset.serviceDeck = "";
+  if (cards.length === 1) {
     for (const [i, card] of cards.entries()) {
-      gsap.from(card, shortDeck ? {
-        xPercent: 5, yPercent: 12, z: -52, rotationX: 8, rotationY: -3, rotationZ: 2, scale: .96,
-        ease: "power2.out", scrollTrigger: { trigger: card, start: "clamp(top 99%)", end: "clamp(top 73%)", scrub: true },
-      } : { x: i % 2 ? 8 : -8, y: 24, rotationX: 8, scale: .975, ease: "none", scrollTrigger: entry(card) });
+      gsap.from(card, { x: i % 2 ? 8 : -8, y: 24, rotationX: 8, scale: .975, ease: "none", scrollTrigger: entry(card) });
     }
-    return () => { delete section.dataset.serviceDeck; };
+    return;
   }
+  section.dataset.stack = "pinned";
   const marks = [...section.querySelectorAll(".stack-marks i")];
   const titles = [...section.querySelectorAll(".stack-titles > span")];
   const action = section.querySelector<HTMLAnchorElement>("[data-service-action]");
+  const index = section.querySelector<HTMLElement>(".stack-index");
+  const deck = section.querySelector<HTMLElement>(".feature-grid");
+  const frameElement = section.closest<HTMLElement>(".services-window");
+  const rail = flowBox(section);
+  const distance = () => desktop ? Math.min(height() * .36, 315) : homeMotionPolicy.compactTravel.serviceCard(height());
+  // On a short viewport only the reading window is sticky: the stage inside
+  // keeps its original layout and travels enough to expose the full content.
+  const passage = !fits(section, height()) && frameElement && index && deck && rail !== section
+    ? servicesPassage(section, index, deck, height(), distance()) : null;
+  let releaseRail: (() => void) | undefined;
+  if (passage) {
+    releaseRail = mountNativeStage(section);
+    rail.dataset.servicesWindowed = "";
+    rail.style.setProperty("--scene-top", `${headerHeight()}px`);
+    rail.style.setProperty("--services-window-height", `${passage.height}px`);
+    rail.style.setProperty("--scene-travel", `${passage.distance(cards.length)}px`);
+  }
   const targets = cards.map(card => card.querySelector<HTMLAnchorElement>(".service-card-cta"));
   const syncAction = (index: number) => {
     const target = targets[index];
@@ -62,6 +74,7 @@ export function servicesScene(section: HTMLElement, desktop: boolean, height: ()
     if (href && label) { action.setAttribute("href", href); action.setAttribute("aria-label", label); }
   };
   const handoffs = [0];
+  const reading = [passage?.lead ?? 0];
   let last = -1;
   const mark = (time: number) => {
     // Use the incoming card's actual handoff time, also when seeking backwards.
@@ -77,16 +90,23 @@ export function servicesScene(section: HTMLElement, desktop: boolean, height: ()
   };
   mark(0);
   const tl = gsap.timeline({ scrollTrigger: {
-    id: "tucs-services", trigger: section, start: pinStart, pin: true, scrub: true, invalidateOnRefresh: true,
-    ...(!desktop && { pinType: "transform" as const }),
-    end: () => `+=${(cards.length - 1) * (desktop ? Math.min(height() * .36, 315) : homeMotionPolicy.compactTravel.serviceCard(height()))}`,
+    id: "tucs-services", trigger: passage ? rail : section, start: pinStart, pin: !passage, scrub: true, invalidateOnRefresh: true,
+    ...(!desktop && !passage && { pinType: "transform" as const }),
+    end: () => `+=${passage ? passage.distance(cards.length) : (cards.length - 1) * distance()}`,
     // Refresh temporarily seeks to zero and restores with callbacks suppressed.
     // Sync the caption from the measured position even when there is no next wheel event.
     onRefresh: self => mark(self.progress * (self.animation?.duration() ?? 0)),
   } });
+  let cursor = 0;
+  if (passage) {
+    tl.to(section, { y: -passage.front, duration: passage.lead, ease: "none" }, 0);
+    cursor = passage.lead;
+    if (passage.read) tl.to(section, { y: -passage.back, duration: passage.read, ease: "none" }, cursor);
+    cursor += passage.read;
+  }
   cards.forEach((card, i) => {
     if (i) {
-      const at = (i - 1) + .08;
+      const at = cursor + .08;
       handoffs.push(at + .46);
       // La tarjeta entrante es opaca. Una tarjeta invisible no debe interceptar el puntero.
       gsap.set(card, { opacity: 0, pointerEvents: "none" });
@@ -98,25 +118,56 @@ export function servicesScene(section: HTMLElement, desktop: boolean, height: ()
         z: n => -Math.min(i - n, 3) * 15, scale: n => 1 - Math.min(i - n, 3) * .025,
         rotationX: -3, rotationZ: n => Math.min(i - n, 3) * -.9, duration: .74, ease: "power2.inOut",
       }, at);
+      if (passage?.read) tl.to(section, { y: -passage.front, duration: .78, ease: "power2.inOut" }, at);
+      cursor += 1;
+      reading.push(cursor);
+      if (passage?.read) {
+        tl.to(section, { y: -passage.back, duration: passage.read, ease: "none" }, cursor);
+        cursor += passage.read;
+      }
     }
   });
+  if (passage) {
+    tl.to(section, { y: -passage.overflow, duration: passage.exit, ease: "none" }, cursor);
+  }
   tl.eventCallback("onUpdate", () => mark(tl.time()));
+  const revealFocus = (event: FocusEvent) => {
+    const target = event.target;
+    if (!passage || !frameElement || !tl.scrollTrigger || !(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+    const frame = frameElement.getBoundingClientRect(), box = target.getBoundingClientRect();
+    if (box.top >= Math.max(frame.top, headerHeight()) && box.bottom <= Math.min(frame.bottom, innerHeight)) return;
+    const { start, end } = tl.scrollTrigger;
+    restoreScroll(start + (end - start) * (reading[Math.max(last, 0)] / tl.duration()));
+  };
+  if (passage) index?.addEventListener("focusin", revealFocus);
   return () => {
     delete section.dataset.stack;
+    if (passage) {
+      index?.removeEventListener("focusin", revealFocus);
+      delete rail.dataset.servicesWindowed;
+      rail.style.removeProperty("--services-window-height");
+      releaseRail?.();
+    }
     [...marks, ...titles].forEach(el => el.classList.remove("past", "current"));
     syncAction(0);
   };
 }
 
-export function servicesStackFits(section: HTMLElement, height: number) {
-  if (!section.hasAttribute("data-service-deck")) return fits(section, height);
-  // Measure the shared deck layout, not the height of the accessibility fallback.
-  delete section.dataset.serviceDeck;
-  section.dataset.stack = "pinned";
-  const canPin = fits(section, height);
-  delete section.dataset.stack;
-  section.dataset.serviceDeck = "";
-  return canPin;
+export const servicesStackFits = fits;
+
+function servicesPassage(section: HTMLElement, index: HTMLElement, deck: HTMLElement, viewport: number, step: number) {
+  const height = Math.max(1, viewport - headerHeight());
+  const overflow = Math.max(0, section.offsetHeight - height);
+  const top = section.getBoundingClientRect().top;
+  const indexBox = index.getBoundingClientRect(), deckBox = deck.getBoundingClientRect();
+  const deckEnd = deckBox.bottom - parseFloat(getComputedStyle(deck).paddingBottom);
+  const back = gsap.utils.clamp(0, overflow, Math.max(indexBox.bottom, deckEnd) - top - height + 10);
+  const front = gsap.utils.clamp(0, back, Math.min(indexBox.top, deckBox.top) - top - 10);
+  const lead = Math.max(.04, front / step);
+  const read = (back - front) / step;
+  const exit = Math.max(.04, (overflow - back) / step);
+  return { height, overflow, front, back, lead, read, exit,
+    distance: (cards: number) => Math.round(step * (cards - 1 + lead + cards * read + exit)) };
 }
 
 export function processScene(section: HTMLElement, narrow: boolean) {

@@ -14,6 +14,13 @@
     display: block;
     block-size: var(--scene-travel, 0px);
   }
+  .scene-rail[data-services-windowed] > .services-window {
+    position: sticky;
+    top: var(--scene-top, var(--header-height));
+    block-size: var(--services-window-height);
+    overflow: clip;
+    background: var(--tucs-bg);
+  }
 }
 .work-window { min-width: 0; overflow-x: auto; scroll-snap-type: x proximity; }
 .work-window .work-grid { display: flex; gap: 1rem; }
@@ -114,19 +121,19 @@
     perspective-origin: 55% 36%; overflow: clip; counter-reset: service;
   }
   [data-stack] .feature-card { grid-area: 1 / 1; min-height: clamp(17rem, 36svh, 22rem); }
-  :is([data-stack], [data-service-deck]) .feature-card {
+  [data-stack] .feature-card {
     position: relative;
     padding: clamp(1.6rem, 2.8vw, 2.8rem); overflow: clip; isolation: isolate;
     background: linear-gradient(128deg, var(--panel) 36%, color-mix(in srgb, var(--film-edge) 38%, var(--panel)));
     border-color: var(--deck-rim); box-shadow: inset 0 1px var(--tucs-border), 0 7px 15px -10px var(--depth-shadow), 0 22px 42px -26px var(--depth-shadow);
     counter-increment: service;
   }
-  :is([data-stack], [data-service-deck]) .feature-card::before {
+  [data-stack] .feature-card::before {
     content: ""; position: absolute; z-index: -1; width: 78%; aspect-ratio: 1; right: -38%; bottom: -74%;
     border: 1px solid var(--deck-rim); border-radius: 50%;
     box-shadow: 0 0 0 1.25rem var(--wash), 0 0 0 1.3rem var(--tucs-border), 0 0 0 3.4rem var(--wash);
   }
-  :is([data-stack], [data-service-deck]) .feature-card::after {
+  [data-stack] .feature-card::after {
     content: counter(service, decimal-leading-zero); position: absolute; right: 2rem; top: 2.2rem;
     font: 500 .85rem/1 ui-monospace, monospace; color: var(--tucs-muted);
   }
@@ -138,13 +145,7 @@
     padding-block: clamp(1rem, 3svh, 2.25rem);
     background: radial-gradient(ellipse at 77% 32%, var(--wash), transparent 59%), var(--tucs-bg);
   }
-  [data-service-deck] .feature-grid {
-    grid-template-columns: minmax(0, 1fr); counter-reset: service; padding-inline: 0 min(4%, 1.3rem); overflow: clip;
-  }
-  [data-service-deck] .feature-card { display: block; }
-  [data-service-deck] .feature-card::after { right: 1.25rem; top: 1.25rem; }
-  [data-service-deck] .feature-card h3 { margin-block: .85rem .35rem; }
-  :is([data-stack], [data-service-deck]) .feature-card h3 { overflow-wrap: anywhere; }
+  [data-stack] .feature-card h3 { overflow-wrap: anywhere; }
   @media (max-width: 48rem) {
     [data-cinema="compact"] [data-stack] .home-row { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
     [data-cinema="compact"] [data-stack] .section-heading h2 { max-width: none; }

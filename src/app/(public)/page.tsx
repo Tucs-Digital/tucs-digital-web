@@ -43,6 +43,9 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
     } : section;
     const content = <Section key={section.id} section={displaySection} index={index} projects={projects}
       serviceFeed={highlights} plans={plans} planServices={visible} />;
+    if (section.kind === "services") return <div key={section.id} className="scene-rail" data-scene-rail="services">
+      <div className="services-window">{content}</div>
+    </div>;
     return section.kind === "technology" || section.kind === "process" || section.kind === "benefits"
       ? <div key={section.id} className="scene-rail" data-scene-rail={section.kind}>{content}</div> : content;
   })}</CinematicHome></BriefSelection>;
