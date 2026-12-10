@@ -11,6 +11,17 @@ export function ServiceImagePreview({ slug, image, className }: { slug: string; 
   return <Image src={serviceImagePath(slug, image.id, true)} width={480} height={270} alt={image.alt} className={className} unoptimized />;
 }
 
+function ImageCaptionFields({ image, name, onChange }: {
+  image: ServiceImage; name: string; onChange: (patch: Partial<ServiceImage>) => void;
+}) {
+  return <div className="cms-field">
+    <label>Título de {name}<Input maxLength={120} value={image.label ?? ""}
+      onChange={event => onChange({ label: event.target.value })} /></label>
+    <label>Pie de {name}<Input maxLength={320} value={image.caption ?? ""}
+      onChange={event => onChange({ caption: event.target.value })} /></label>
+  </div>;
+}
+
 export function ServiceImageEditor({ slug, enabled, media, uploading, onUploading, onChange }: {
   slug?: string; enabled: boolean; media: ServiceMedia; uploading: boolean; onUploading: (value: boolean) => void;
   onChange: (media: ServiceMedia) => void;
@@ -75,17 +86,25 @@ export function ServiceImageEditor({ slug, enabled, media, uploading, onUploadin
     </div>
     {media.cover && <div className="cms-media-row">
       <ServiceImagePreview slug={service} image={media.cover} />
-      <label>Texto alternativo de la portada<Input maxLength={180} value={media.cover.alt}
-        onChange={event => onChange({ ...media, cover: { id: media.cover!.id, alt: event.target.value } })} />
-        <small>Opcional · Describí la imagen si aporta información.</small></label>
+      <div className="cms-field">
+        <label>Texto alternativo de la portada<Input maxLength={180} value={media.cover.alt}
+          onChange={event => onChange({ ...media, cover: { ...media.cover!, alt: event.target.value } })} />
+          <small>Opcional · Describí la imagen si aporta información.</small></label>
+        <ImageCaptionFields name="portada" image={media.cover}
+          onChange={patch => onChange({ ...media, cover: { ...media.cover!, ...patch } })} />
+      </div>
       <button type="button" className="cms-action-secondary" aria-label="Quitar portada"
         onClick={() => onChange({ gallery: media.gallery })}><Trash2 size={16} aria-hidden="true" /></button>
     </div>}
     {media.gallery.map((image, i) => <div key={image.id} className="cms-media-row">
       <ServiceImagePreview slug={service} image={image} />
-      <label>Texto alternativo de la imagen {i + 1}<Input maxLength={180} value={image.alt}
-        onChange={event => onChange({ ...media, gallery: media.gallery.map(row => row.id === image.id ? { ...row, alt: event.target.value } : row) })} />
-        <small>Opcional · Describí la imagen si aporta información.</small></label>
+      <div className="cms-field">
+        <label>Texto alternativo de la imagen {i + 1}<Input maxLength={180} value={image.alt}
+          onChange={event => onChange({ ...media, gallery: media.gallery.map(row => row.id === image.id ? { ...row, alt: event.target.value } : row) })} />
+          <small>Opcional · Describí la imagen si aporta información.</small></label>
+        <ImageCaptionFields name={`imagen ${i + 1}`} image={image}
+          onChange={patch => onChange({ ...media, gallery: media.gallery.map(row => row.id === image.id ? { ...row, ...patch } : row) })} />
+      </div>
       <div className="cms-media-actions">
         <button type="button" className="cms-action-secondary" aria-label={`Subir imagen ${i + 1} de posición`} disabled={i === 0}
           onClick={() => move(i, -1)}><ArrowUp size={16} aria-hidden="true" /></button>

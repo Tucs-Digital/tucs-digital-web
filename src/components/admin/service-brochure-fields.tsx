@@ -14,7 +14,7 @@ export function ServiceBrochureFields({ value, onChange, publishedPlans, disable
   publishedPlans: readonly { id: string; title: string }[]; disabled: boolean;
 }) {
   const set = (patch: Partial<ServiceBrochure>) => onChange({ ...value, ...patch });
-  const { presentation, benefits, closing, recommendedPlan } = value;
+  const { presentation, benefits, closing, recommendedPlan, process } = value;
   const highlights = value.highlights ?? [];
   return <>
     <EditorSection title="Destacados de la ficha" hint="Hasta tres puntos breves debajo de la portada. Se numeran automáticamente.">
@@ -56,6 +56,34 @@ export function ServiceBrochureFields({ value, onChange, publishedPlans, disable
         })}
         <button type="button" className="cms-action-secondary" disabled={benefits.cards.length >= 6}
           onClick={() => set({ benefits: { ...benefits, cards: [...benefits.cards, emptyCard] } })}>Agregar tarjeta de beneficio</button>
+      </>}
+    </EditorSection>
+    <EditorSection title="Galería y proceso">
+      <label>Antetítulo de galería<Input maxLength={120} value={value.galleryEyebrow ?? ""}
+        onChange={e => set({ galleryEyebrow: e.target.value })} /></label>
+      <label>Introducción de galería<Textarea maxLength={600} value={value.galleryIntro ?? ""}
+        onChange={e => set({ galleryIntro: e.target.value })} /></label>
+      <CheckboxField label="Mostrar pasos del proceso" checked={!!process}
+        onCheckedChange={checked => set({ process: checked ? { title: "", eyebrow: "", steps: [{ title: "", text: "" }] } : undefined })} />
+      {process && <>
+        <label>Antetítulo del proceso<Input maxLength={120} value={process.eyebrow}
+          onChange={e => set({ process: { ...process, eyebrow: e.target.value } })} /></label>
+        <label>Título del proceso<Input required maxLength={120} value={process.title}
+          onChange={e => set({ process: { ...process, title: e.target.value } })} /></label>
+        {process.steps.map((step, i) => {
+          const change = (patch: Partial<typeof step>) => set({ process: { ...process, steps: process.steps.map((row, j) =>
+            j === i ? { ...row, ...patch } : row) } });
+          return <div key={i} className="cms-faq-editor">
+            <label>Título del paso {i + 1}<Input required maxLength={120} value={step.title}
+              onChange={e => change({ title: e.target.value })} /></label>
+            <label>Descripción del paso {i + 1}<Textarea required maxLength={600} value={step.text}
+              onChange={e => change({ text: e.target.value })} /></label>
+            <button type="button" className="cms-row-link" disabled={process.steps.length === 1}
+              onClick={() => set({ process: { ...process, steps: process.steps.filter((_, j) => i !== j) } })}>Quitar paso {i + 1}</button>
+          </div>;
+        })}
+        <button type="button" className="cms-action-secondary" disabled={process.steps.length >= 6}
+          onClick={() => set({ process: { ...process, steps: [...process.steps, { title: "", text: "" }] } })}>Agregar paso</button>
       </>}
     </EditorSection>
     <EditorSection title="Recomendación, preguntas y cierre">

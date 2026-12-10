@@ -8,6 +8,9 @@ export const serviceImageId = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-
 export const serviceImage = z.strictObject({
   id: serviceImageId,
   alt: z.string().trim().max(180).default(""),
+  caption: z.string().trim().max(320).optional(),
+  label: z.string().trim().max(120).optional(),
+  dimensions: z.strictObject({ width: z.number().int().min(1).max(1920), height: z.number().int().min(1).max(1600) }).optional(),
 });
 export const serviceMedia = z.strictObject({
   cover: serviceImage.optional(),

@@ -3,8 +3,9 @@ import { editorialText, validEditorialLink } from "./service-rich-text.ts";
 import { tourism, tourismOfferDefaults } from "./tourism.ts";
 import type { PublishedPlan } from "./plans";
 
-export const serviceSections = ["detail", "gallery", "plans", "faq", "related"] as const;
-export const serviceSectionNames = { detail: "Detalle", gallery: "Galería", plans: "Planes y precio", faq: "Preguntas frecuentes", related: "Servicios relacionados" };
+const existingSections = ["detail", "gallery", "plans", "faq", "related"] as const;
+export const serviceSections = ["detail", "gallery", "process", "plans", "faq", "related"] as const;
+export const serviceSectionNames = { detail: "Detalle", gallery: "Galería", process: "Proceso", plans: "Planes y precio", faq: "Preguntas frecuentes", related: "Servicios relacionados" };
 const section = z.enum(serviceSections);
 export type ServiceSection = z.output<typeof section>;
 const unique = (values: readonly string[]) => new Set(values).size === values.length;
@@ -24,6 +25,11 @@ export const serviceBrochure = z.strictObject({
   benefits: z.strictObject({ eyebrow: optionalLabel, title: label, cards: z.array(z.strictObject({
     icon: z.enum(brochureIcons), title: label, text: brochureBody,
   })).min(1).max(6) }).optional(),
+  galleryEyebrow: optionalLabel.optional(),
+  galleryIntro: z.string().trim().max(600).optional(),
+  process: z.strictObject({ eyebrow: optionalLabel, title: label, steps: z.array(z.strictObject({
+    title: label, text: brochureBody,
+  })).min(1).max(6) }).optional(),
   faqEyebrow: optionalLabel.optional(),
   faqIntro: z.string().trim().max(600).optional(),
   recommendedPlan: slug.optional(),
@@ -38,7 +44,9 @@ export const servicePage = z.strictObject({
     useDescription: z.boolean(), useNameAsEyebrow: z.boolean(), accent: z.boolean(), iconStyle: z.enum(["service", "compass", "none"]),
     backLabel: optionalLabel, backHref: destination, contact: action, plansAction: action,
   }),
-  order: z.array(section).length(serviceSections.length).refine(unique, "No repitas secciones."),
+  order: z.array(section).max(serviceSections.length)
+    .refine(unique, "No repitas secciones.")
+    .refine(order => existingSections.every(key => order.includes(key)), "Incluí todas las secciones de la ficha."),
   hidden: z.array(section).max(serviceSections.length).refine(unique, "No repitas secciones."),
   headings: z.strictObject({
     detail: optionalLabel, audience: optionalLabel, scope: optionalLabel, benefits: optionalLabel,
@@ -57,6 +65,12 @@ export const servicePage = z.strictObject({
   brochure: serviceBrochure.optional(),
 });
 export type ServicePageCopy = z.output<typeof servicePage>;
+
+// Las fichas guardadas antes del bloque Proceso conservan el orden de las demás secciones.
+export function orderedServiceSections(order: readonly ServiceSection[]): readonly ServiceSection[] {
+  return order.includes("process") ? order : order.flatMap<ServiceSection>(key =>
+    key === "plans" ? ["process", key] : [key]);
+}
 
 // Compatibility for existing records without an editorial page. The first save makes these values editable data.
 export function servicePageDefaults(id?: string): ServicePageCopy {

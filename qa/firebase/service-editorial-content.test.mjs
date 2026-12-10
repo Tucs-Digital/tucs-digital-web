@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { editorialText } from "../../src/lib/content/service-rich-text.ts";
-import { servicePage, servicePageDefaults, servicePlansIntro } from "../../src/lib/content/service-page.ts";
+import { orderedServiceSections, servicePage, servicePageDefaults, servicePlansIntro } from "../../src/lib/content/service-page.ts";
 import { serviceImage } from "../../src/lib/content/service-media.ts";
 
 test("el formato editorial conserva texto anterior, admite marcas acotadas y rechaza HTML o URL no permitidos", () => {
@@ -47,4 +47,22 @@ test("los bloques nuevos son opcionales y validan contenido editorial, iconos y 
   assert.equal(servicePage.safeParse({ ...base, brochure: { benefits: { ...brochure.benefits, cards: [{ ...brochure.benefits.cards[0], icon: "svg" }] } } }).success, false);
   assert.equal(servicePage.safeParse({ ...base, brochure: { closing: { ...brochure.closing,
     action: { ...brochure.closing.action, href: "//example.org/" } } } }).success, false);
+});
+
+test("proceso y galería conservan compatibilidad con fichas de cinco secciones e imágenes sin pie", () => {
+  const order = ["detail", "gallery", "plans", "faq", "related"];
+  const process = { eyebrow: "", title: "Cómo trabajamos", steps: [{ title: "Diseñamos", text: "Revisamos las pantallas." }] };
+  const brochure = { process, galleryEyebrow: "Galería", galleryIntro: "Concepto ilustrativo" };
+  const earlierPage = servicePage.parse({ ...servicePageDefaults(), order, brochure });
+  assert.deepEqual(orderedServiceSections(earlierPage.order), ["detail", "gallery", "process", "plans", "faq", "related"]);
+  assert.deepEqual(earlierPage.brochure, brochure);
+  const explicitOrder = ["process", ...order];
+  assert.deepEqual(orderedServiceSections(servicePage.parse({ ...earlierPage, order: explicitOrder }).order), explicitOrder);
+  assert.equal(servicePage.safeParse({ ...earlierPage, brochure: { process: { ...process, steps: [] } } }).success, false);
+  assert.equal(servicePage.safeParse({ ...earlierPage, order: ["process", ...order.slice(1)] }).success, false);
+
+  const id = "12345678-1234-4123-8abc-123456789012";
+  const image = { id, alt: "Dos dispositivos", label: "Maqueta", caption: "Diseño de escritorio y móvil", dimensions: { width: 1600, height: 900 } };
+  assert.deepEqual(serviceImage.parse(image), image);
+  assert.equal(serviceImage.safeParse({ ...image, dimensions: { width: 1600 } }).success, false);
 });

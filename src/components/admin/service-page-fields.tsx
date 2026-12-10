@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { CheckboxField, SelectField, Textarea } from "@/components/ui/form-controls";
-import { serviceSectionNames, type ServicePageCopy, type ServiceSection } from "@/lib/content/service-page";
+import { orderedServiceSections, serviceSectionNames, type ServicePageCopy, type ServiceSection } from "@/lib/content/service-page";
 import { EditorSection } from "./editor-frame";
 import { RichTextField } from "./rich-text-field";
 import { ServiceBrochureFields } from "./service-brochure-fields";
@@ -32,10 +32,11 @@ export function ServicePageFields({ value, onChange, related, publishedPlans, di
 }) {
   const hero = value.hero;
   const plans = value.plans;
+  const sections = orderedServiceSections(value.order);
   const setHero = (fields: Partial<typeof hero>) => onChange({ ...value, hero: { ...hero, ...fields } });
   const setPlans = (fields: Partial<typeof plans>) => onChange({ ...value, plans: { ...plans, ...fields } });
   function move(index: number, direction: number) {
-    const order = [...value.order], next = index + direction;
+    const order = [...sections], next = index + direction;
     if (next < 0 || next >= order.length) return;
     [order[index], order[next]] = [order[next], order[index]];
     onChange({ ...value, order });
@@ -72,12 +73,12 @@ export function ServicePageFields({ value, onChange, related, publishedPlans, di
     </EditorSection>
     <EditorSection title="Secciones de la ficha" hint="Reordená los bloques o elegí cuáles se ven. Las secciones sin contenido no aparecen.">
       <ol className="cms-section-order">
-        {value.order.map((key, i) => <li key={key}>
+        {sections.map((key, i) => <li key={key}>
           <CheckboxField label={serviceSectionNames[key]} checked={!value.hidden.includes(key)}
             onCheckedChange={checked => visible(key, checked === true)} />
           <button type="button" className="cms-icon-button" disabled={!i} aria-label={`Subir ${serviceSectionNames[key]}`}
             onClick={() => move(i, -1)}><ArrowUp size={16} aria-hidden="true" /></button>
-          <button type="button" className="cms-icon-button" disabled={i === value.order.length - 1} aria-label={`Bajar ${serviceSectionNames[key]}`}
+          <button type="button" className="cms-icon-button" disabled={i === sections.length - 1} aria-label={`Bajar ${serviceSectionNames[key]}`}
             onClick={() => move(i, 1)}><ArrowDown size={16} aria-hidden="true" /></button>
         </li>)}
       </ol>

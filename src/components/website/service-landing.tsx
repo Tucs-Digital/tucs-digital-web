@@ -7,7 +7,7 @@ import { EditorialCopy } from "./editorial-copy";
 import { ServicePlans } from "./service-plans";
 import { FeatureIcon } from "./home/primitives";
 import { serviceImagePath } from "@/lib/content/service-media";
-import { servicePageDefaults, servicePlansIntro, type ServiceSection } from "@/lib/content/service-page";
+import { orderedServiceSections, servicePageDefaults, servicePlansIntro, type ServiceSection } from "@/lib/content/service-page";
 import type { PublishedService } from "@/lib/content/services";
 import type { PlanFeed } from "@/lib/content/plans";
 import { ServiceLandingMotion } from "./service-landing-motion";
@@ -21,7 +21,7 @@ export function ServiceLanding({ service, plans, catalog, preview = false }: {
   const copy = service.page ?? servicePageDefaults(service.id);
   const { hero, headings } = copy;
   const brochure = copy.brochure;
-  const { presentation, benefits, highlights, closing } = brochure ?? {};
+  const { presentation, benefits, highlights, closing, process } = brochure ?? {};
   const related = copy.related.automatic ? catalog.filter(item => item.id !== service.id).slice(0, 3)
     : copy.related.ids.flatMap(id => catalog.filter(item => item.id === id && item.id !== service.id));
   const detail = (!hero.useDescription && service.longDescription) || service.audience || service.scope ||
@@ -58,10 +58,26 @@ export function ServiceLanding({ service, plans, catalog, preview = false }: {
       </div>}
     </div>,
     gallery: !!gallery.length && <section className="service-gallery" aria-labelledby="service-gallery-title" data-service-section="gallery">
+      {brochure?.galleryEyebrow && <p className="eyebrow">{brochure.galleryEyebrow}</p>}
       <h2 id="service-gallery-title">{headings.gallery}</h2>
-      <ul role="list">{gallery.map(image => <li key={image.id}>
-        <Image src={serviceImagePath(service.id, image.id, preview)} alt={image.alt} width={640} height={480} unoptimized />
-      </li>)}</ul>
+      {brochure?.galleryIntro && <p className="service-gallery-intro">{brochure.galleryIntro}</p>}
+      <ul role="list">{gallery.map(image => {
+        const src = serviceImagePath(service.id, image.id, preview);
+        const art = <Image src={src} alt={image.alt} width={image.dimensions?.width ?? 640} height={image.dimensions?.height ?? 480} unoptimized />;
+        return image.label || image.caption ? <li key={image.id} className="service-gallery-captioned">
+          <figure>
+            <a href={src} aria-label={`Ampliar ilustración: ${image.label || image.alt || image.caption}`}>{art}</a>
+            <figcaption>{image.label && <strong>{image.label}</strong>}{image.caption && <p>{image.caption}</p>}</figcaption>
+          </figure>
+        </li> : <li key={image.id}>{art}</li>;
+      })}</ul>
+    </section>,
+    process: process && <section className="service-process service-brochure-block" aria-labelledby="service-process-title" data-service-section="process">
+      {process.eyebrow && <p className="eyebrow">{process.eyebrow}</p>}
+      <h2 id="service-process-title">{process.title}</h2>
+      <ol>{process.steps.map(({ title, text }, i) => <li key={i}>
+        <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p>
+      </li>)}</ol>
     </section>,
     plans: <ServicePlans feed={plans} directPrice={service.price} title={copy.plans.title} label={copy.plans.eyebrow}
       intro={servicePlansIntro(copy.plans, plans.plans)} included={copy.plans.included} excluded={copy.plans.excluded}
@@ -108,16 +124,22 @@ export function ServiceLanding({ service, plans, catalog, preview = false }: {
         </div>}
       </div>
     </header>
-    {cover ? <div className="service-hero-cover" data-accent={hero.accent}>
-      <Image src={serviceImagePath(service.id, cover.id, preview)} alt={cover.alt} width={1600} height={450} loading="eager" unoptimized />
-    </div> : hero.iconStyle !== "none" && <div className="service-hero-cover service-hero-mark" data-accent={hero.accent} aria-hidden="true">
+    {cover ? <figure>
+      <div className="service-hero-cover" data-accent={hero.accent} data-illustrated={!!cover.dimensions}>
+        <Image src={serviceImagePath(service.id, cover.id, preview)} alt={cover.alt}
+          width={cover.dimensions?.width ?? 1600} height={cover.dimensions?.height ?? 450} loading="eager" unoptimized />
+      </div>
+      {(cover.label || cover.caption) && <figcaption className="service-cover-caption">
+        {cover.label && <span>{cover.label}</span>}{cover.caption && <span>{cover.caption}</span>}
+      </figcaption>}
+    </figure> : hero.iconStyle !== "none" && <div className="service-hero-cover service-hero-mark" data-accent={hero.accent} aria-hidden="true">
       {hero.iconStyle === "compass" ? <Compass strokeWidth={1.2} /> : brochure ? <ImageIcon strokeWidth={1.2} /> : <FeatureIcon icon={service.icon} />}
     </div>}
     {!!highlights?.length && <ol className="service-highlights" role="list">{highlights.map(({ title, text }, i) => <li key={i}>
       <p><span aria-hidden="true">{String(i + 1).padStart(2, "0")} / </span><strong>{title}</strong></p><p>{text}</p>
     </li>)}</ol>}
-    {copy.order.filter(key => !copy.hidden.includes(key)).map(key => <Fragment key={key}>{sections[key]}</Fragment>)}
-    {closing && <section className="service-closing">
+    {orderedServiceSections(copy.order).filter(key => !copy.hidden.includes(key)).map(key => <Fragment key={key}>{sections[key]}</Fragment>)}
+    {closing && <section className="service-closing" id="consulta">
       <h2>{closing.title}</h2><p>{closing.text}</p>
       <a href={closing.action.href} className="action action-solid" data-cta="soft"><ActionContent>{closing.action.label}</ActionContent></a>
     </section>}
