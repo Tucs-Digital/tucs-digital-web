@@ -56,7 +56,7 @@
 .service-rich-copy ul, .service-rich-copy ol { padding-inline-start: 1.4rem; }
 .service-rich-copy ul { list-style: disc; }
 .service-rich-copy ol { list-style: decimal; }
-.service-rich-copy a { color: var(--tucs-primary); text-decoration: underline; }
+.service-rich-copy a { color: var(--headline-ink); text-decoration: underline; }
 
 .service-landing { padding-block: clamp(2rem, 5.5vw, 5.5rem) clamp(3rem, 9vw, 8rem); }
 .service-back { margin-bottom: .9rem; }
