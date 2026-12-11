@@ -61,8 +61,8 @@ export function ServiceBrochureFields({ value, onChange, publishedPlans, disable
     <EditorSection title="Galería y proceso">
       <label>Antetítulo de galería<Input maxLength={120} value={value.galleryEyebrow ?? ""}
         onChange={e => set({ galleryEyebrow: e.target.value })} /></label>
-      <label>Introducción de galería<Textarea maxLength={600} value={value.galleryIntro ?? ""}
-        onChange={e => set({ galleryIntro: e.target.value })} /></label>
+      <RichTextField label="Introducción de galería y enlaces a ejemplos" max={1800} disabled={disabled}
+        value={value.galleryIntro} onChange={galleryIntro => set({ galleryIntro: galleryIntro || undefined })} />
       <CheckboxField label="Mostrar pasos del proceso" checked={!!process}
         onCheckedChange={checked => set({ process: checked ? { title: "", eyebrow: "", steps: [{ title: "", text: "" }] } : undefined })} />
       {process && <>

@@ -32,6 +32,7 @@ export function ServicePageFields({ value, onChange, related, publishedPlans, di
 }) {
   const hero = value.hero;
   const plans = value.plans;
+  const quoteOptions = plans.options ?? [];
   const sections = orderedServiceSections(value.order);
   const setHero = (fields: Partial<typeof hero>) => onChange({ ...value, hero: { ...hero, ...fields } });
   const setPlans = (fields: Partial<typeof plans>) => onChange({ ...value, plans: { ...plans, ...fields } });
@@ -114,6 +115,23 @@ export function ServicePageFields({ value, onChange, related, publishedPlans, di
       <label>Destino del botón de cada plan<Input maxLength={400} value={plans.contactHref} onChange={e => setPlans({ contactHref: e.target.value })} />
         <small>Si queda vacío, abre el brief con ese plan preseleccionado.</small></label>
       <label>Introducción general de planes<Textarea rows={3} maxLength={1200} value={plans.intro} onChange={e => setPlans({ intro: e.target.value })} /></label>
+      <p>Modalidades orientativas. Se muestran junto al precio directo si todavía no hay planes publicados.</p>
+      {quoteOptions.map((option, i) => {
+        const change = (patch: Partial<typeof option>) => setPlans({
+          options: quoteOptions.map((item, j) => i === j ? { ...item, ...patch } : item),
+        });
+        return <div key={i} className="cms-faq-editor">
+          <label>Título de modalidad {i + 1}<Input required maxLength={120} value={option.title}
+            onChange={e => change({ title: e.target.value })} /></label>
+          <label>Descripción de modalidad {i + 1}<Textarea required maxLength={600} value={option.text}
+            onChange={e => change({ text: e.target.value })} /></label>
+          <button type="button" className="cms-row-link" onClick={() => setPlans({
+            options: quoteOptions.filter((_, j) => j !== i),
+          })}>Quitar modalidad {i + 1}</button>
+        </div>;
+      })}
+      <button type="button" className="cms-action-secondary" disabled={quoteOptions.length >= 4}
+        onClick={() => setPlans({ options: [...quoteOptions, { title: "", text: "" }] })}>Agregar modalidad</button>
       <CheckboxField label="Usar una introducción distinta para la oferta completa" checked={!!plans.completeOffer}
         onCheckedChange={checked => setPlans({ completeOffer: checked ? { intro: "", planSlugs: [], sharedTerm: "" } : undefined })} />
       {plans.completeOffer && <div className="cms-field">

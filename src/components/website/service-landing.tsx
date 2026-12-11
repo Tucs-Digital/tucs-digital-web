@@ -26,7 +26,7 @@ export function ServiceLanding({ service, plans, catalog, preview = false }: {
     : copy.related.ids.flatMap(id => catalog.filter(item => item.id === id && item.id !== service.id));
   const detail = (!hero.useDescription && service.longDescription) || service.audience || service.scope ||
     service.features?.length || service.exclusions?.length;
-  const availablePlans = plans.plans.length > 0;
+  const availablePlans = plans.plans.length > 0 || (plans.state === "ready" && !!copy.plans.options?.length);
   const showPlansButton = hero.plansAction.label && availablePlans &&
     (hero.plansAction.href !== "#planes-del-servicio" || !copy.hidden.includes("plans"));
   const cover = service.media?.cover;
@@ -60,7 +60,7 @@ export function ServiceLanding({ service, plans, catalog, preview = false }: {
     gallery: !!gallery.length && <section className="service-gallery" aria-labelledby="service-gallery-title" data-service-section="gallery">
       {brochure?.galleryEyebrow && <p className="eyebrow">{brochure.galleryEyebrow}</p>}
       <h2 id="service-gallery-title">{headings.gallery}</h2>
-      {brochure?.galleryIntro && <p className="service-gallery-intro">{brochure.galleryIntro}</p>}
+      {brochure?.galleryIntro && <EditorialCopy className="service-gallery-intro" value={brochure.galleryIntro} />}
       <ul role="list">{gallery.map(image => {
         const src = serviceImagePath(service.id, image.id, preview);
         const art = <Image src={src} alt={image.alt} width={image.dimensions?.width ?? 640} height={image.dimensions?.height ?? 480} unoptimized />;
@@ -81,7 +81,7 @@ export function ServiceLanding({ service, plans, catalog, preview = false }: {
     </section>,
     plans: <ServicePlans feed={plans} directPrice={service.price} title={copy.plans.title} label={copy.plans.eyebrow}
       intro={servicePlansIntro(copy.plans, plans.plans)} included={copy.plans.included} excluded={copy.plans.excluded}
-      contact={copy.plans.contact} contactHref={copy.plans.contactHref}
+      contact={copy.plans.contact} contactHref={copy.plans.contactHref} options={copy.plans.options}
       recommendedPlan={brochure?.recommendedPlan} recommendedLabel={brochure?.recommendedLabel} />,
     faq: !!service.faq?.length && <section className="service-faq" aria-labelledby="servicio-faq" data-service-section="faq">
       <div className="service-faq-heading">

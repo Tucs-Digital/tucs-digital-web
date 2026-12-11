@@ -26,7 +26,7 @@ export const serviceBrochure = z.strictObject({
     icon: z.enum(brochureIcons), title: label, text: brochureBody,
   })).min(1).max(6) }).optional(),
   galleryEyebrow: optionalLabel.optional(),
-  galleryIntro: z.string().trim().max(600).optional(),
+  galleryIntro: z.union([z.string().trim().max(1800), editorialText(1800)]).optional(),
   process: z.strictObject({ eyebrow: optionalLabel, title: label, steps: z.array(z.strictObject({
     title: label, text: brochureBody,
   })).min(1).max(6) }).optional(),
@@ -55,6 +55,7 @@ export const servicePage = z.strictObject({
   plans: z.strictObject({
     title: label, eyebrow: optionalLabel, intro: z.string().trim().max(1200),
     included: optionalLabel, excluded: optionalLabel, contact: optionalLabel, contactHref: z.union([z.literal(""), destination]),
+    options: z.array(z.strictObject({ title: label, text: brochureBody })).max(4).optional(),
     completeOffer: z.strictObject({
       intro: z.string().trim().min(1).max(1200), planSlugs: z.array(slug).min(1).max(12).refine(unique, "No repitas planes."),
       sharedTerm: z.string().trim().min(1).max(180),

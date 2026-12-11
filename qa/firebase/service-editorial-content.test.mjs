@@ -66,3 +66,14 @@ test("proceso y galería conservan compatibilidad con fichas de cinco secciones 
   assert.deepEqual(serviceImage.parse(image), image);
   assert.equal(serviceImage.safeParse({ ...image, dimensions: { width: 1600 } }).success, false);
 });
+
+test("las fichas pueden citar ejemplos públicos y proponer modalidades sin crear planes", () => {
+  const page = servicePageDefaults("web");
+  const options = [{ title: "Landing", text: "Una página para presentar un servicio." }];
+  const galleryIntro = { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Ejemplo",
+    marks: [{ type: "link", attrs: { href: "https://example.org/" } }] }] }] };
+  const fields = { ...page, plans: { ...page.plans, options }, brochure: { galleryIntro } };
+  assert.deepEqual(servicePage.parse(fields), fields);
+  assert.equal(servicePage.safeParse({ ...fields, plans: { ...fields.plans, options: Array(5).fill(options[0]) } }).success, false);
+  assert.equal(servicePage.parse({ ...page, brochure: { galleryIntro: "" } }).brochure.galleryIntro, "");
+});
