@@ -34,7 +34,7 @@ export const services: readonly Feature[] = serviceDefaults;
 
 const sections: HomeSection[] = [
   { kind: "hero", id: "inicio", enabled: true, content: {
-    label: site.discipline, lines: ["Desarrollo web", "que impulsa"], accent: "negocios.", description: site.description,
+    label: site.discipline, lines: ["sale ese", "VLV o"], accent: "no te da", description: site.description,
   } },
   { kind: "studio", id: "estudio", enabled: true, content: {
     label: "El estudio", title: "Soluciones digitales", accent: "de punta a punta.",
