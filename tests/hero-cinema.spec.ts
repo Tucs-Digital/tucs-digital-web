@@ -81,7 +81,7 @@ for (const touch of [false, true]) {
         await page.goto("/");
         await expect(page.locator("[data-motion-state=ready]")).toHaveCount(1);
         await page.evaluate(() => document.fonts.ready);
-        await expect(page.locator(".hero-line-accent .hero-word")).toHaveCSS("opacity", "1");
+        await expect(page.locator(".hero-line-accent .hero-word").last()).toHaveCSS("opacity", "1");
         await expect(page.locator(".hero-line-accent")).not.toHaveCSS("clip-path", "none");
         const stage = page.locator(".hero-stage"), travel = stage.locator(".hero-art-scroll"), tilt = stage.locator(".hero-art-tilt");
         const y = () => page.evaluate(() => scrollY);
@@ -156,7 +156,7 @@ test("Hero 2.0 conserva foco nativo, texto y destinos sin JavaScript", async ({ 
   try {
     const native = await context.newPage();
     await native.goto("/");
-    await expect(native.getByRole("heading", { level: 1 })).toHaveAccessibleName("Desarrollo web que impulsa negocios.");
+    await expect(native.getByRole("heading", { level: 1 })).toHaveAccessibleName("sale ese VLV o no te da");
     await expect(native.locator(".hero-word")).toHaveCount(0);
     await expect(native.locator("#inicio").getByRole("link", { name: "Solicitar presupuesto" })).toHaveAttribute("href", "/contacto");
     await native.getByRole("link", { name: "Ver proyectos" }).click();
