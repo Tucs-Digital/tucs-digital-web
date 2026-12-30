@@ -230,7 +230,7 @@ test("SplitText, escalera reversible y pila: el pin libera el contenido siguient
   await expect(page.locator("[data-cinema=desktop]")).toBeVisible();
   await expect(page.locator("html")).toHaveClass(/lenis/);
   await expect(page.locator(".hero-word")).not.toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("sale ese VLV o no te da");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Desarrollo web que impulsa negocios.");
   await page.mouse.wheel(0, 220);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
   await expect.poll(() => readY(page, ".hero-art-scroll")).toBeGreaterThan(5);
@@ -274,7 +274,7 @@ test("la preferencia de Windows no sustituye la coreografía original de escrito
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator("[data-motion-state=ready][data-cinema=desktop]")).toHaveCount(1);
-  await expect(page.locator(".hero-word")).toHaveCount(7);
+  await expect(page.locator(".hero-word")).toHaveCount(5);
   await expect(page.locator(".pin-spacer")).toHaveCount(5);
   await page.mouse.move(600, 380);
   await page.mouse.wheel(0, 300);
@@ -283,9 +283,9 @@ test("la preferencia de Windows no sustituye la coreografía original de escrito
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await word!.evaluate(el => el.isConnected)).toBe(true);
-  await expect(page.locator(".hero-word")).toHaveCount(7);
+  await expect(page.locator(".hero-word")).toHaveCount(5);
   await expect(page.locator(".pin-spacer")).toHaveCount(5);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("sale ese VLV o no te da");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Desarrollo web que impulsa negocios.");
 });
 
 test("pila editorial: nombre, indicador y tarjeta coinciden al avanzar y retroceder", async ({ page }) => {
